@@ -44,7 +44,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@catppuccin/daisyui": "^2.1.1",
     "@catppuccin/palette": "^1.8.0",
-    "@jsonresume/schema": "^1.10.0",
+    "@jsonresume/schema": "^1.11.0",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@rm-industries/markdownlint-frontmatter": "^0.1.1",
