@@ -57,7 +57,7 @@
     "editorconfig": "^3.0.2",
     "knip": "^6.48.0",
     "markdownlint-cli2": "^0.24.2",
-    "oxfmt": "0.80.0",
+    "oxfmt": "0.78.0",
     "oxlint": "^1.94.0",
     "oxlint-tsgolint": "^7.0.2009",
     "pagefind": "^1.5.2",
