@@ -50,7 +50,9 @@ const config = {
   output: {
     omit_empty_optional_fields: true,
   },
-  collections: createSveltiaCollections(contentModels, collectionOptions),
+  collections: createSveltiaCollections(contentModels, collectionOptions).map((collection) =>
+    collection.slug === '{{fields._slug}}' ? { ...collection, slug: { editable: true } } : collection,
+  ),
 } satisfies CmsConfig;
 
 // Sveltia validates JSON data and rejects undefined properties from the content-model adapter.

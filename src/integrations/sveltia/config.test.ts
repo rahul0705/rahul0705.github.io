@@ -162,7 +162,7 @@ describe('Sveltia CMS configuration', () => {
         format: 'json',
         extension: 'json',
         identifier_field: 'name',
-        slug: '{{fields._slug}}',
+        slug: { editable: true },
         sortable_fields: { fields: ['name'], default: { field: 'name', direction: 'ascending' } },
       });
     }
