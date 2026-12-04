@@ -26,7 +26,7 @@ const collectionOptions = (model: ContentCollectionModel): SveltiaCollectionOpti
   return undefined;
 };
 
-export const sveltiaConfig = {
+const config = {
   load_config_file: false,
   publish_mode: 'editorial_workflow',
   app_title: `${siteConfig.title} Content Manager`,
@@ -52,3 +52,6 @@ export const sveltiaConfig = {
   },
   collections: createSveltiaCollections(contentModels, collectionOptions),
 } satisfies CmsConfig;
+
+// Sveltia validates JSON data and rejects undefined properties from the content-model adapter.
+export const sveltiaConfig = JSON.parse(JSON.stringify(config)) as typeof config;

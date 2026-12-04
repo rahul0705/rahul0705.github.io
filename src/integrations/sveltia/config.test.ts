@@ -12,6 +12,10 @@ import { skillCategories } from '../../config/skill-categories';
 import { sveltiaConfig } from './config';
 
 describe('Sveltia CMS configuration', () => {
+  it('omits undefined values from the configuration passed to Sveltia', () => {
+    expect(sveltiaConfig).toStrictEqual(JSON.parse(JSON.stringify(sveltiaConfig)));
+  });
+
   it('registers every shared content model', () => {
     expect(sveltiaConfig.collections.map((collection) => collection.name)).toEqual(
       contentModels.map((model) => model.name),
