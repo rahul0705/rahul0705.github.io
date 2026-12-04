@@ -12,6 +12,10 @@ import { skillCategories } from '../../config/skill-categories';
 import { sveltiaConfig } from './config';
 
 describe('Sveltia CMS configuration', () => {
+  it('omits undefined values from the configuration passed to Sveltia', () => {
+    expect(sveltiaConfig).toStrictEqual(JSON.parse(JSON.stringify(sveltiaConfig)));
+  });
+
   it('registers every shared content model', () => {
     expect(sveltiaConfig.collections.map((collection) => collection.name)).toEqual(
       contentModels.map((model) => model.name),
@@ -158,7 +162,7 @@ describe('Sveltia CMS configuration', () => {
         format: 'json',
         extension: 'json',
         identifier_field: 'name',
-        slug: '{{fields._slug}}',
+        slug: { editable: true },
         sortable_fields: { fields: ['name'], default: { field: 'name', direction: 'ascending' } },
       });
     }

@@ -26,7 +26,7 @@ const collectionOptions = (model: ContentCollectionModel): SveltiaCollectionOpti
   return undefined;
 };
 
-export const sveltiaConfig = {
+const config = {
   load_config_file: false,
   publish_mode: 'editorial_workflow',
   app_title: `${siteConfig.title} Content Manager`,
@@ -50,5 +50,10 @@ export const sveltiaConfig = {
   output: {
     omit_empty_optional_fields: true,
   },
-  collections: createSveltiaCollections(contentModels, collectionOptions),
+  collections: createSveltiaCollections(contentModels, collectionOptions).map((collection) =>
+    collection.slug === '{{fields._slug}}' ? { ...collection, slug: { editable: true } } : collection,
+  ),
 } satisfies CmsConfig;
+
+// Sveltia validates JSON data and rejects undefined properties from the content-model adapter.
+export const sveltiaConfig = JSON.parse(JSON.stringify(config)) as typeof config;
