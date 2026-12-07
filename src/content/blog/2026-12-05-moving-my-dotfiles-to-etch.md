@@ -1,6 +1,6 @@
 ---
 title: 'Why I Built Etch: Clone Your Dotfiles Repo and Go'
-draft: true
+draft: false
 description: Why I pinned Etch inside my dotfiles repo so I can preview my setup on a fresh machine with stock Python.
 tableOfContents: false
 section: Projects
