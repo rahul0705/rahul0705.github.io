@@ -104,3 +104,41 @@ test('About mobile hero appears before the lede and reserves space while its ima
     releaseImage();
   }
 });
+
+test('public page content starts close to the navigation on mobile and desktop', async ({ page }) => {
+  for (const { width, gap } of [
+    { width: 390, gap: 24 },
+    { width: 1280, gap: 32 },
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const { path, start, content } of [
+      { path: '/', start: 'body > header', content: 'main .hero-content > div' },
+      { path: '/about/', start: 'body > header', content: 'main article > header' },
+      { path: '/blog/', start: 'body > header', content: 'main .hero-content > div' },
+      { path: '/blog/2018-10-08-peer-reviews/', start: 'body > header', content: 'main article > header' },
+      { path: '/dotfiles/', start: 'body > header', content: 'main h1' },
+      { path: '/privacy/', start: 'body > header', content: 'main h1' },
+      { path: '/resume/', start: 'main .no-print:has(button[popovertarget])', content: 'main .hero-content > div' },
+    ]) {
+      await test.step(`${path} at ${width}px`, async () => {
+        await page.goto(sitePath(path));
+        const startBounds = await page.locator(start).boundingBox();
+        const contentBounds = await page.locator(content).boundingBox();
+        assert(startBounds && contentBounds, 'Expected the navigation or export bar and opening content');
+        expect(contentBounds.y - (startBounds.y + startBounds.height)).toBeCloseTo(gap, 0);
+
+        if (path === '/resume/') {
+          const navbar = await page.locator('body > header').boundingBox();
+          assert(navbar, 'Expected the navigation above the export bar');
+          expect(startBounds.y).toBeCloseTo(navbar.y + navbar.height, 0);
+          await page.emulateMedia({ media: 'print' });
+          const printView = await page.locator('.resume-print').boundingBox();
+          assert(printView, 'Expected the print résumé');
+          expect(printView.y).toBeCloseTo(0, 0);
+          await page.emulateMedia({ media: 'screen' });
+        }
+      });
+    }
+  }
+});
