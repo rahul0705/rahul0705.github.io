@@ -24,14 +24,14 @@ I learned that workflow from [Dotbot](https://github.com/anishathalye/dotbot). M
 installer in the repo alongside the files it linked. Etch takes a lot of inspiration from Dotbot, and I'd still
 recommend Dotbot if it fits your setup.
 
-## What I kept from Dotbot
+## From Dotbot to Etch
 
 When the `dotbot-vscode` plugin disappeared from its original home, I reconsidered how I set up the rest of my
-machine. I wanted to keep the repo-local launcher and use the same workflow for packages, editor setup, and
-dotfiles, including on native Windows. I also wanted to see what would change before applying it.
+machine. I wanted the workflow I'd learned from Dotbot to cover packages and editor setup as well as dotfiles,
+including on native Windows. I also wanted to preview the changes before applying them.
 
-Keeping Etch in a Git submodule preserves the bootstrap I liked. I can clone the same dotfiles commit on macOS,
-Linux, or Windows and get the same engine version.
+[chezmoi](https://www.chezmoi.io/) is easy to install as a single binary. For my setup, I wanted the dotfiles repo to
+record the exact engine revision so that cloning the same config commit also gets the same version of Etch.
 
 Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it.
 Updating Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine
@@ -55,7 +55,7 @@ applying changes. If the launcher can't find `python`, it stops and tells me tha
 For configuration, I wanted something that felt like JSON, with comments and trailing commas. I'd spent time
 fiddling with indentation and quoting home-directory paths in my old Dotbot YAML. TOML would have meant bringing
 a parser for Python 3.9, since Python added its built-in TOML reader in 3.11. Python's literal syntax gave me the
-format I wanted and could be read as plain data with the standard library.
+format I wanted, and the standard library can read it as plain data.
 [Python's TOML reader](https://docs.python.org/3/library/tomllib.html)
 
 ## What I manage with Etch
