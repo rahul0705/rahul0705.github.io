@@ -20,16 +20,18 @@ launcher can preview my setup as soon as the checkout is ready.
 
 That first plan needs Git to fetch the repo and Python 3.9 or newer on PATH. Etch needs nothing from PyPI.
 
-I used [Dotbot](https://github.com/anishathalye/dotbot) for years. It made linking my dotfiles straightforward, and
-I'd still recommend it if its setup fits yours. When the `dotbot-vscode` plugin disappeared from its original home,
-I wanted the tool itself to travel with the repo.
+I learned that workflow from [Dotbot](https://github.com/anishathalye/dotbot). My Dotbot setup already kept the
+installer in the repo alongside the files it linked. Etch takes a lot of inspiration from Dotbot, and I'd still
+recommend Dotbot if it fits your setup.
 
-## Why keep the tool in the repo?
+## What I kept from Dotbot
 
-Chezmoi ships as a single binary and is easy to install. GNU Stow, Nix Home Manager, and Ansible are good options
-for their own workflows. I was optimizing for the first run from my dotfiles repo. Its Git submodule records the
-exact Etch revision alongside my configuration. I can clone the same commit on macOS, Linux, or native Windows and
-get the same engine version.
+When the `dotbot-vscode` plugin disappeared from its original home, I reconsidered how I set up the rest of my
+machine. I wanted to keep the repo-local launcher and use the same workflow for packages, editor setup, and
+dotfiles, including on native Windows. I also wanted to see what would change before applying it.
+
+Keeping Etch in a Git submodule preserves the bootstrap I liked. I can clone the same dotfiles commit on macOS,
+Linux, or Windows and get the same engine version.
 
 Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it.
 Updating Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine
