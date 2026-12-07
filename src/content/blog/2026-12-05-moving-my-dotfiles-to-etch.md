@@ -14,15 +14,15 @@ coverImage: ../../assets/covers/git.jpg
 coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
-Setting up a new machine should start with my dotfiles repo. I clone it and run `./etch` on macOS or Linux, or
-`.\etch.cmd` on Windows. The repo pins a copy of [Etch](https://www.rm-industries.com/etch/), so the launcher can
-preview my setup as soon as the checkout is ready.
+Setting up a new machine should start with my dotfiles repo. I clone it with its submodules and run `./etch` on macOS or
+Linux, or `.\etch.cmd` on Windows. The repo pins a copy of [Etch](https://www.rm-industries.com/etch/), so the
+launcher can preview my setup as soon as the checkout is ready.
 
 That first plan needs Git to fetch the repo and Python 3.9 or newer on PATH. Etch needs nothing from PyPI.
 
 I used [Dotbot](https://github.com/anishathalye/dotbot) for years. It made linking my dotfiles straightforward, and
 I'd still recommend it if its setup fits yours. When the `dotbot-vscode` plugin disappeared from its original home,
-I took the opportunity to rethink how I set up a machine.
+I wanted the tool itself to travel with the repo.
 
 ## Why keep the tool in the repo?
 
@@ -47,18 +47,18 @@ installer may need network access. [Etch compatibility policy](https://www.rm-in
 
 **Run on native Windows.** I wanted to configure the Windows environment from PowerShell or Command Prompt without
 requiring WSL. That meant accounting for Windows paths and checking whether the session can create symlinks before
-applying changes. If the launcher can’t find `python`, it stops and tells me that Python 3.9 or newer must be on PATH.
+applying changes. If the launcher can't find `python`, it stops and tells me that Python 3.9 or newer must be on PATH.
 [Windows support](https://www.rm-industries.com/etch/docs/windows/)
 
 For configuration, I wanted something that felt like JSON, with comments and trailing commas. I'd spent time
 fiddling with indentation and quoting home-directory paths in my old Dotbot YAML. TOML would have meant bringing
 a parser for Python 3.9, since Python added its built-in TOML reader in 3.11. Python's literal syntax gave me the
 format I wanted and could be read as plain data with the standard library.
-[Python’s TOML reader](https://docs.python.org/3/library/tomllib.html)
+[Python's TOML reader](https://docs.python.org/3/library/tomllib.html)
 
 ## What I manage with Etch
 
-[My dotfiles](https://github.com/rahul0705/dotfiles) show what that looks like in practice. The
+[My dotfiles](https://github.com/rahul0705/dotfiles) show what an Etch repo looks like in practice. The
 [Git module](https://github.com/rahul0705/dotfiles/blob/main/modules/git/module.conf) is a short map of files to link.
 The [VS Code module](https://github.com/rahul0705/dotfiles/blob/main/modules/vscode/module.conf) links the same settings
 and keybindings to different paths on macOS, Linux, and Windows. It also declares the Homebrew cask on macOS and
