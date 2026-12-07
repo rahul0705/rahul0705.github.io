@@ -1,7 +1,7 @@
 ---
-title: Why I Built Etch for My Developer Setup
+title: 'Why I Built Etch: Clone Your Dotfiles Repo and Go'
 draft: true
-description: Why I built Etch to manage my developer setup across macOS, Linux, and native Windows with stock Python.
+description: Why I pinned Etch inside my dotfiles repo so I can preview my setup on a fresh machine with stock Python.
 tableOfContents: false
 section: Projects
 tags:
@@ -14,13 +14,22 @@ coverImage: ../../assets/covers/git.jpg
 coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
-I built [Etch](https://www.rm-industries.com/etch/) because I wanted one Git repo to describe how I set up a
-development machine. For me, that means linking dotfiles, installing packages, and configuring editors. I wanted to
-review those changes before applying them and run the same tool on macOS, Linux, and native Windows.
+On a fresh machine, I want to clone my dotfiles repo with its submodules and run the launcher. The repo brings the
+version of [Etch](https://www.rm-industries.com/etch/) I've pinned, so I can preview my developer setup without
+installing Etch separately or matching versions by hand. For that first plan, I need Git to fetch the checkout and
+Python 3.9 or newer on PATH. The core needs nothing from PyPI. If the Windows launcher can't find `python`, it stops
+with a message about that requirement.
 
 The immediate trigger was `dotbot-vscode`, the plugin I used to install VS Code extensions, disappearing from its
 original home. I mirrored it under my personal account, but the experience made me reconsider how much of my setup
 depended on separate pieces I had to keep working together.
+
+## Why keep the tool in the repo?
+
+Chezmoi ships as a single binary and is easy to install. GNU Stow, Nix Home Manager, and Ansible are good options
+for their own workflows. I was optimizing for the first run from my dotfiles repo. Its Git submodule records the
+exact Etch revision alongside my configuration. I can clone the same commit on macOS, Linux, or native Windows and
+get the same engine version.
 
 ## What I wanted to keep together
 
@@ -35,14 +44,9 @@ The [VS Code module](https://github.com/rahul0705/dotfiles/blob/main/modules/vsc
 and keybindings to different paths on macOS, Linux, and Windows. It also declares the Homebrew cask on macOS and
 installs missing extensions on macOS and Linux when `code` is available.
 
-I moved the Git module first and kept the files I'd already been using. During the switch, the plan could show that
-a link would change or flag a regular file in its way. Here's the conflict line from a Linux run with an existing Git
-config in a temporary home directory. I'd rather see that before setup starts changing files.
+I moved the Git module first and kept the files I'd already been using. Before applying changes, I could preview which
+links would change and see if a regular file was in the way.
 [How Etch plans changes](https://www.rm-industries.com/etch/docs/planning/)
-
-```text
-  ERROR — git:action[0]: action provider 'link' from Etch core: inspect failed: refusing to replace file or directory: <demo-home>/.gitconfig
-```
 
 ## The constraints I chose
 
@@ -60,10 +64,14 @@ requiring WSL. That meant accounting for Windows paths and checking whether the 
 applying changes. My own modules still vary by platform, as the VS Code extension step shows.
 [Windows support](https://www.rm-industries.com/etch/docs/windows/)
 
-Those constraints also shaped the configuration format. When I started building Etch in September 2026, I remembered
-spending too much time on YAML indentation and quotation around home-directory paths. Python literals give me explicit
-braces and brackets, comments, and trailing commas. The standard library can read the configuration as data with
-`ast.literal_eval`, so Etch can keep the format without adding a parser dependency or executing the declarations as code.
+Those constraints shaped the configuration format. Python added `tomllib` in 3.11, so reading TOML on 3.9 would
+require bringing a parser. Standard JSON lacks the comments and trailing commas I wanted for hand-edited config.
+I still remembered working through YAML indentation and quoting around home-directory paths when I started Etch in
+September 2026. Python literals gave me explicit braces and brackets and a parser already in the standard library.
+Etch reads them as data using `ast.literal_eval`.
+[Python documentation for `tomllib`](https://docs.python.org/3/library/tomllib.html)
+
+Etch is MIT-licensed and pre-1.0. Plugin and provider APIs can change, and apply has no automatic rollback.
 
 ## Start with the Etch template
 
@@ -72,3 +80,6 @@ on GitHub to get a small configuration repo with a pinned Etch checkout. Pick on
 Git or your editor, and use [my dotfiles](https://github.com/rahul0705/dotfiles) as a reference when you build your own
 module. The [getting started guide](https://www.rm-industries.com/etch/docs/getting-started/) walks through setup and
 your first plan.
+
+I'd especially like to hear from Windows users and anyone whose setup gets stuck before the first plan.
+[Report a bootstrap issue](https://github.com/rm-industries/etch/issues/new)
