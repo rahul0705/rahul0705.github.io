@@ -15,7 +15,7 @@ coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
 I moved my developer setup from Dotbot, a YAML-driven dotfiles installer, to
-[Etch](https://github.com/rm-industries/etch), a tool I'm building to preview and apply local setup changes.
+[Etch](https://www.rm-industries.com/etch/), a tool I'm building to preview and apply local setup changes.
 I wanted one Git repo to describe links, packages, and editor settings in reusable modules. Etch runs on
 macOS, Linux, and native Windows using only the Python 3.9+ standard library.
 
@@ -139,7 +139,7 @@ to create symbolic links. Before it runs Etch, the launcher tries creating tempo
 With an approved Python interpreter and a copy of the source, the core needs no `pip install` step or PyPI access.
 That matters where installing software or reaching a package registry requires approval. Individual actions still need
 the tools, permissions, and network access they use.
-[Windows setup guide](https://github.com/rm-industries/etch/blob/main/docs/windows.md)
+[Windows setup guide](https://www.rm-industries.com/etch/docs/windows/)
 
 ## Where Etch fits
 
@@ -171,12 +171,13 @@ checked a first apply and a second apply with no changes on Ubuntu and macOS.
   stay in place. Etch has no automatic rollback.
 
 [Etch CI](https://github.com/rm-industries/etch/blob/main/.github/workflows/project.yml) ·
-[Planning docs](https://github.com/rm-industries/etch/blob/main/docs/planning.md) ·
-[Apply failure behavior](https://github.com/rm-industries/etch/blob/main/docs/applying.md)
+[Planning docs](https://www.rm-industries.com/etch/docs/planning/) ·
+[Apply failure behavior](https://www.rm-industries.com/etch/docs/applying/)
 
 Create your own repo from the [Etch template](https://github.com/rm-industries/etch-template), then try planning one
 module from your setup. If you hit a conflict or the plan leaves
 you guessing, open an issue with your OS, the command you ran, and a redacted excerpt of the output.
+[Getting started](https://www.rm-industries.com/etch/docs/getting-started/) ·
 [Open an Etch issue](https://github.com/rm-industries/etch/issues/new)
 
 ### Migration references
