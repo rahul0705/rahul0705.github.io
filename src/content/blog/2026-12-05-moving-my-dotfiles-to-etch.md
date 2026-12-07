@@ -14,15 +14,15 @@ coverImage: ../../assets/covers/git.jpg
 coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
-On a fresh machine, I want to clone my dotfiles repo with its submodules and run the launcher. The repo brings the
-version of [Etch](https://www.rm-industries.com/etch/) I've pinned, so I can preview my developer setup without
-installing Etch separately or matching versions by hand. For that first plan, I need Git to fetch the checkout and
-Python 3.9 or newer on PATH. The core needs nothing from PyPI. If the Windows launcher can't find `python`, it stops
-with a message about that requirement.
+Setting up a new machine should start with my dotfiles repo. I clone it and run `./etch` on macOS or Linux, or
+`.\etch.cmd` on Windows. The repo pins a copy of [Etch](https://www.rm-industries.com/etch/), so the launcher can
+preview my setup as soon as the checkout is ready.
 
-The immediate trigger was `dotbot-vscode`, the plugin I used to install VS Code extensions, disappearing from its
-original home. I mirrored it under my personal account, but the experience made me reconsider how much of my setup
-depended on separate pieces I had to keep working together.
+That first plan needs Git to fetch the repo and Python 3.9 or newer on PATH. Etch needs nothing from PyPI.
+
+I used [Dotbot](https://github.com/anishathalye/dotbot) for years. It made linking my dotfiles straightforward, and
+I'd still recommend it if its setup fits yours. When the `dotbot-vscode` plugin disappeared from its original home,
+I took the opportunity to rethink how I set up a machine.
 
 ## Why keep the tool in the repo?
 
@@ -31,12 +31,32 @@ for their own workflows. I was optimizing for the first run from my dotfiles rep
 exact Etch revision alongside my configuration. I can clone the same commit on macOS, Linux, or native Windows and
 get the same engine version.
 
-## What I wanted to keep together
+Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it.
+Updating Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine
+on the versions I tested together.
 
-Dotbot had been useful for putting files in the right place. My VS Code setup was a good example of the larger job I
-wanted Etch to handle. I wanted to keep my settings, keybindings, and extension list together, even though the paths
-and available tools differ by OS. In Etch, I can group that work into one module and let it select the steps that apply
-to the current machine.
+## The constraints I chose
+
+**Keep Python 3.9 as the floor.** On a managed machine, the practical question is which interpreter I'm allowed to
+use. I wanted Etch to fit the Python already approved there. For a fresh setup, I'd use a maintained Python release.
+
+**Keep the core in the standard library.** With Python and a copy of the source, Etch can start without a virtual
+environment, a `pip install` step, or PyPI access. That removes a package-install step from the bootstrap on a
+restricted machine. Actions still need their own tools and permissions. A Homebrew action needs Homebrew, and an
+installer may need network access. [Etch compatibility policy](https://www.rm-industries.com/etch/docs/compatibility/)
+
+**Run on native Windows.** I wanted to configure the Windows environment from PowerShell or Command Prompt without
+requiring WSL. That meant accounting for Windows paths and checking whether the session can create symlinks before
+applying changes. If the launcher can’t find `python`, it stops and tells me that Python 3.9 or newer must be on PATH.
+[Windows support](https://www.rm-industries.com/etch/docs/windows/)
+
+For configuration, I wanted something that felt like JSON, with comments and trailing commas. I'd spent time
+fiddling with indentation and quoting home-directory paths in my old Dotbot YAML. TOML would have meant bringing
+a parser for Python 3.9, since Python added its built-in TOML reader in 3.11. Python's literal syntax gave me the
+format I wanted and could be read as plain data with the standard library.
+[Python’s TOML reader](https://docs.python.org/3/library/tomllib.html)
+
+## What I manage with Etch
 
 [My dotfiles](https://github.com/rahul0705/dotfiles) show what that looks like in practice. The
 [Git module](https://github.com/rahul0705/dotfiles/blob/main/modules/git/module.conf) is a short map of files to link.
@@ -48,30 +68,9 @@ I moved the Git module first and kept the files I'd already been using. Before a
 links would change and see if a regular file was in the way.
 [How Etch plans changes](https://www.rm-industries.com/etch/docs/planning/)
 
-## The constraints I chose
-
-**Keep Python 3.9 as the floor.** On a managed machine, the practical question is which interpreter I'm allowed to
-use. I wanted Etch to fit the Python already approved there. Keeping 3.9 compatible is a decision about what Etch can
-run on. For a fresh setup, I'd use a maintained Python release.
-
-**Keep the core in the standard library.** With Python and a copy of the source, Etch can start without a virtual
-environment, a `pip install` step, or PyPI access. That removes a package-install step from the bootstrap on a
-restricted machine. Actions still need their own tools and permissions. A Homebrew action needs Homebrew, and an
-installer may need network access. [Etch compatibility policy](https://www.rm-industries.com/etch/docs/compatibility/)
-
-**Run on native Windows.** I wanted to configure the Windows environment from PowerShell or Command Prompt without
-requiring WSL. That meant accounting for Windows paths and checking whether the session can create symlinks before
-applying changes. My own modules still vary by platform, as the VS Code extension step shows.
-[Windows support](https://www.rm-industries.com/etch/docs/windows/)
-
-Those constraints shaped the configuration format. Python added `tomllib` in 3.11, so reading TOML on 3.9 would
-require bringing a parser. Standard JSON lacks the comments and trailing commas I wanted for hand-edited config.
-I still remembered working through YAML indentation and quoting around home-directory paths when I started Etch in
-September 2026. Python literals gave me explicit braces and brackets and a parser already in the standard library.
-Etch reads them as data using `ast.literal_eval`.
-[Python documentation for `tomllib`](https://docs.python.org/3/library/tomllib.html)
-
 Etch is MIT-licensed and pre-1.0. Plugin and provider APIs can change, and apply has no automatic rollback.
+The core has no secret-manager integration today. If that's central to your dotfiles setup, I'd look at
+[chezmoi's password manager integrations](https://www.chezmoi.io/user-guide/password-managers/).
 
 ## Start with the Etch template
 
