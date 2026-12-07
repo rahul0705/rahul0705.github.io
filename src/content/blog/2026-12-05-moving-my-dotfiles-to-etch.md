@@ -15,14 +15,14 @@ coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
 Setting up a new machine should start with my dotfiles repo. I clone it with its submodules and run `./etch` on macOS or
-Linux, or `.\etch.cmd` on Windows. The repo pins a copy of [Etch](https://www.rm-industries.com/etch/), so the
-launcher can preview my setup as soon as the checkout is ready.
+Linux, or `.\etch.cmd` on Windows. The repo pins [Etch](https://www.rm-industries.com/etch/), a tool that uses
+declarative modules to link dotfiles, install packages, and configure editors. The launcher shows me a plan before I
+apply changes.
 
 That first plan needs Git to fetch the repo and Python 3.9 or newer on PATH. Etch needs nothing from PyPI.
 
 I learned that workflow from [Dotbot](https://github.com/anishathalye/dotbot). My Dotbot setup already kept the
-installer in the repo alongside the files it linked. Etch takes a lot of inspiration from Dotbot, and I'd still
-recommend Dotbot if it fits your setup.
+installer in the repo alongside the files it linked, and I'd still recommend Dotbot if it fits your setup.
 
 ## From Dotbot to Etch
 
@@ -30,8 +30,8 @@ When the `dotbot-vscode` plugin disappeared from its original home, I reconsider
 machine. I wanted the workflow I'd learned from Dotbot to cover packages and editor setup as well as dotfiles,
 including on native Windows. I also wanted to preview the changes before applying them.
 
-[chezmoi](https://www.chezmoi.io/) is easy to install as a single binary. For my setup, I wanted the dotfiles repo to
-record the exact engine revision so that cloning the same config commit also gets the same version of Etch.
+**Why not chezmoi?** [chezmoi](https://www.chezmoi.io/) is easy to install as a single binary. I wanted my dotfiles
+repo to record the exact engine revision, so cloning the same config commit gets the same version of Etch.
 
 Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it.
 Updating Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine
