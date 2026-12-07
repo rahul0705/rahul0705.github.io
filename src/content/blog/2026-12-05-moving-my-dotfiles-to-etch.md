@@ -14,6 +14,8 @@ coverImage: ../../assets/covers/git.jpg
 coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
 ---
 
+<!-- cspell:words Dotbot chezmoi -->
+
 Setting up a new machine should start with my dotfiles repo. I clone it with its submodules and run `./etch` on macOS or
 Linux, or `.\etch.cmd` on Windows. The repo pins [Etch](https://www.rm-industries.com/etch/), a tool that uses
 declarative modules to link dotfiles, install packages, and configure editors. The launcher shows me a plan before I
@@ -26,21 +28,21 @@ installer in the repo alongside the files it linked, and I'd still recommend Dot
 
 ## From Dotbot to Etch
 
-When the `dotbot-vscode` plugin disappeared from its original home, I reconsidered how I set up the rest of my
-machine. I wanted the workflow I'd learned from Dotbot to cover packages and editor setup as well as dotfiles,
-including on native Windows. I also wanted to preview the changes before applying them.
+When the `dotbot-vscode` plugin disappeared from its original home, I reconsidered how I set up the rest of my machine.
+I wanted the workflow I'd learned from Dotbot to cover packages and editor setup as well as dotfiles, including on
+native Windows. I also wanted to preview the changes before applying them.
 
-**Why not chezmoi?** [chezmoi](https://www.chezmoi.io/) is easy to install as a single binary. I wanted my dotfiles
-repo to record the exact engine revision, so cloning the same config commit gets the same version of Etch.
+**Why not chezmoi?** [chezmoi](https://www.chezmoi.io/) is easy to install as a single binary. I wanted my dotfiles repo
+to record the exact engine revision, so cloning the same config commit gets the same version of Etch.
 
-Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it.
-Updating Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine
-on the versions I tested together.
+Submodules add a step to cloning. If I forget to initialize Etch, the template launcher tells me how to do it. Updating
+Etch means deliberately bumping the pin in my dotfiles repo. That's how I keep the configuration and engine on the
+versions I tested together.
 
 ## The constraints I chose
 
-**Keep Python 3.9 as the floor.** On a managed machine, the practical question is which interpreter I'm allowed to
-use. I wanted Etch to fit the Python already approved there. For a fresh setup, I'd use a maintained Python release.
+**Keep Python 3.9 as the floor.** On a managed machine, the practical question is which interpreter I'm allowed to use.
+I wanted Etch to fit the Python already approved there. For a fresh setup, I'd use a maintained Python release.
 
 **Keep the core in the standard library.** With Python and a copy of the source, Etch can start without a virtual
 environment, a `pip install` step, or PyPI access. That removes a package-install step from the bootstrap on a
@@ -52,10 +54,10 @@ requiring WSL. That meant accounting for Windows paths and checking whether the 
 applying changes. If the launcher can't find `python`, it stops and tells me that Python 3.9 or newer must be on PATH.
 [Windows support](https://www.rm-industries.com/etch/docs/windows/)
 
-For configuration, I wanted something that felt like JSON, with comments and trailing commas. I'd spent time
-fiddling with indentation and quoting home-directory paths in my old Dotbot YAML. TOML would have meant bringing
-a parser for Python 3.9, since Python added its built-in TOML reader in 3.11. Python's literal syntax gave me the
-format I wanted, and the standard library can read it as plain data.
+For configuration, I wanted something that felt like JSON, with comments and trailing commas. I'd spent time fiddling
+with indentation and quoting home-directory paths in my old Dotbot YAML. TOML would have meant bringing a parser for
+Python 3.9, since Python added its built-in TOML reader in 3.11. Python's literal syntax gave me the format I wanted,
+and the standard library can read it as plain data.
 [Python's TOML reader](https://docs.python.org/3/library/tomllib.html)
 
 ## What I manage with Etch
@@ -70,8 +72,8 @@ I moved the Git module first and kept the files I'd already been using. Before a
 links would change and see if a regular file was in the way.
 [How Etch plans changes](https://www.rm-industries.com/etch/docs/planning/)
 
-Etch is MIT-licensed and pre-1.0. Plugin and provider APIs can change, and apply has no automatic rollback.
-The core has no secret-manager integration today. If that's central to your dotfiles setup, I'd look at
+Etch is MIT-licensed and pre-1.0. Plugin and provider APIs can change, and apply has no automatic rollback. The core has
+no secret-manager integration today. If that's central to your dotfiles setup, I'd look at
 [chezmoi's password manager integrations](https://www.chezmoi.io/user-guide/password-managers/).
 
 ## Start with the Etch template
