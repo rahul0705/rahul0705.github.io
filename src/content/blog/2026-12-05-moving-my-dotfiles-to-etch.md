@@ -10,8 +10,8 @@ tags:
   - dotfiles
   - etch
   - dotbot
-coverImage: ../../assets/covers/git.jpg
-coverImageAlt: Close-up of syntax-highlighted Python code on a dark screen
+coverImage: ../../assets/covers/moving-my-dotfiles-to-etch.jpg
+coverImageAlt: A laptop and external monitor on a wooden desk in a dimly lit workspace
 ---
 
 <!-- cspell:words Dotbot chezmoi -->

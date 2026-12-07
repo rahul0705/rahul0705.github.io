@@ -15,3 +15,4 @@ These article covers are downloaded from Unsplash and are used under the
 - `the-best-code-you-dont-write.jpg`: <https://unsplash.com/photos/Fcpkcee77Pw>
 - `make-the-wrong-thing-hard-to-do.jpg`: <https://unsplash.com/photos/qqPOevsRH94>
 - `optimize-for-reversibility.jpg`: <https://unsplash.com/photos/0urGOJxRcmk>
+- `moving-my-dotfiles-to-etch.jpg`: <https://unsplash.com/photos/wycXe2BrKz8>
