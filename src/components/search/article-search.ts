@@ -53,18 +53,16 @@ function initializeSearch(search: HTMLElement) {
   const results = search.querySelector('[data-search-results]');
   const error = search.querySelector('[data-search-error]');
   const modulePath = search.dataset.module;
-  if (
-    !(
-      form instanceof HTMLFormElement &&
-      input instanceof HTMLInputElement &&
-      section instanceof HTMLSelectElement &&
-      tag instanceof HTMLSelectElement &&
-      status instanceof HTMLElement &&
-      results instanceof HTMLOListElement &&
-      error instanceof HTMLElement &&
-      modulePath
-    )
-  )
+  if (!(
+    form instanceof HTMLFormElement &&
+    input instanceof HTMLInputElement &&
+    section instanceof HTMLSelectElement &&
+    tag instanceof HTMLSelectElement &&
+    status instanceof HTMLElement &&
+    results instanceof HTMLOListElement &&
+    error instanceof HTMLElement &&
+    modulePath
+  ))
     return;
 
   const dialog = search.closest('dialog');
