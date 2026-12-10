@@ -33,7 +33,7 @@
     "@fontsource/fira-code": "^5.3.0",
     "@fontsource/fira-sans": "^5.3.0",
     "@lucide/astro": "^1.84.0",
-    "@rm-industries/browser-oxfmt": "^0.1.4",
+    "@rm-industries/browser-oxfmt": "^0.1.5",
     "@rm-industries/content-model": "^1.1.15",
     "@sveltia/cms": "^5.4.0"
   },
@@ -57,7 +57,7 @@
     "editorconfig": "^4.0.3",
     "knip": "^6.49.0",
     "markdownlint-cli2": "^0.24.2",
-    "oxfmt": "0.78.0",
+    "oxfmt": "0.82.0",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "pagefind": "^1.5.2",
