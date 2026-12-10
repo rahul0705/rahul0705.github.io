@@ -104,3 +104,44 @@ test('About mobile hero appears before the lede and reserves space while its ima
     releaseImage();
   }
 });
+
+test('public page content starts close to the navigation on mobile and desktop', async ({ page }) => {
+  const navbar = page.locator('body > header');
+
+  for (const { width, gap } of [
+    { width: 390, gap: 24 },
+    { width: 1280, gap: 32 },
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const { path, content } of [
+      { path: '/', content: 'main .hero-content > div' },
+      { path: '/about/', content: 'main article > header' },
+      { path: '/blog/', content: 'main .hero-content > div' },
+      { path: '/blog/2018-10-08-peer-reviews/', content: 'main article > header' },
+      { path: '/dotfiles/', content: 'main h1' },
+      { path: '/privacy/', content: 'main h1' },
+      { path: '/resume/', content: 'main .hero-content > div' },
+    ]) {
+      await test.step(`${path} at ${width}px`, async () => {
+        await page.goto(sitePath(path));
+        const toolbar = path === '/resume/' ? page.locator('main .no-print:has(button[popovertarget])') : undefined;
+        const startBounds = await (toolbar ?? navbar).boundingBox();
+        const contentBounds = await page.locator(content).boundingBox();
+        assert(startBounds && contentBounds, 'Expected the navigation or export bar and opening content');
+        expect(contentBounds.y - (startBounds.y + startBounds.height)).toBeCloseTo(gap, 0);
+
+        if (toolbar) {
+          const navbarBounds = await navbar.boundingBox();
+          assert(navbarBounds, 'Expected the navigation above the export bar');
+          expect(startBounds.y).toBeCloseTo(navbarBounds.y + navbarBounds.height, 0);
+          await page.emulateMedia({ media: 'print' });
+          const printView = await page.locator('.resume-print').boundingBox();
+          assert(printView, 'Expected the print résumé');
+          expect(printView.y).toBeCloseTo(0, 0);
+          await page.emulateMedia({ media: 'screen' });
+        }
+      });
+    }
+  }
+});
