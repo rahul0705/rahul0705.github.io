@@ -60,7 +60,10 @@ const {
     <Navbar />
 
     <main>
-      <slot />
+      <slot name="toolbar" />
+      <div class="pt-6 md:pt-8 print:pt-0">
+        <slot />
+      </div>
     </main>
 
     <Footer />

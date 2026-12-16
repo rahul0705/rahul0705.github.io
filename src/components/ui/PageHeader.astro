@@ -5,16 +5,14 @@ interface Props {
   eyebrow?: string;
   title: string;
   description?: string;
-  size?: 'default' | 'compact';
 }
 
-const { eyebrow, title, description, size = 'default' } = Astro.props;
-const spacing = size === 'compact' ? 'py-12 md:py-16' : 'py-16 md:py-24';
+const { eyebrow, title, description } = Astro.props;
 const hasActions = Astro.slots.has('actions');
 ---
 
 <header class="hero">
-  <div class={`hero-content w-full max-w-none px-0 ${spacing}`}>
+  <div class="hero-content w-full max-w-none px-0 pt-0 pb-16 md:pb-24">
     <Container>
       <div class="max-w-3xl">
       {eyebrow && <p class="mb-4 font-mono text-sm font-medium uppercase tracking-[0.12em] text-primary">{eyebrow}</p>}
