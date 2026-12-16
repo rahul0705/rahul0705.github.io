@@ -125,7 +125,10 @@ test('public page content starts close to the navigation on mobile and desktop',
     ]) {
       await test.step(`${path} at ${width}px`, async () => {
         await page.goto(sitePath(path));
-        const toolbar = path === '/resume/' ? page.locator('main .no-print:has(button[popovertarget])') : undefined;
+        const toolbar =
+          path === '/resume/'
+            ? page.locator('main .no-print').filter({ has: page.getByRole('button', { name: 'Export Resume' }) })
+            : undefined;
         const startBounds = await (toolbar ?? navbar).boundingBox();
         const contentBounds = await page.locator(content).boundingBox();
         assert(startBounds && contentBounds, 'Expected the navigation or export bar and opening content');
@@ -137,7 +140,7 @@ test('public page content starts close to the navigation on mobile and desktop',
           expect(startBounds.y).toBeCloseTo(navbarBounds.y + navbarBounds.height, 0);
           await page.emulateMedia({ media: 'print' });
           const printView = await page.locator('.resume-print').boundingBox();
-          assert(printView, 'Expected the print résumé');
+          assert(printView, 'Expected the printable resume');
           expect(printView.y).toBeCloseTo(0, 0);
           await page.emulateMedia({ media: 'screen' });
         }
