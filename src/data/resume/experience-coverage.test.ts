@@ -11,6 +11,7 @@ import {
   skillLevel,
   yearsOfExperience,
 } from './experience-coverage';
+import { formatExpertise } from './index';
 import type { SkillId } from './skills';
 
 const role = (title: string, startDate: string, endDate?: string, skills?: SkillId[]): ExperienceRole => ({
@@ -48,13 +49,7 @@ describe('experience coverage', () => {
     expect(yearsOfExperience(experience, new Date('2024-06-15T00:00:00Z'))).toBe(2);
   });
   it('derives ongoing-role coverage', () => {
-    expect(
-      deriveSkillExperienceCoverage(
-        experience,
-        new Set<SkillId>(['typescript', 'python']),
-        new Date('2024-06-15T00:00:00Z'),
-      ),
-    ).toMatchObject([
+    expect(deriveSkillExperienceCoverage(experience, new Date('2024-06-15T00:00:00Z'))).toMatchObject([
       { name: 'TypeScript', category: 'languages-frameworks', months: 30, lastUse: '2024-06' },
       { name: 'Python', category: 'languages-frameworks', months: 24, lastUse: '2023-12' },
     ]);
@@ -74,12 +69,11 @@ describe('experience coverage', () => {
       },
     ];
     const today = new Date('2024-06-15T00:00:00Z');
-    const skills = new Set<SkillId>(['typescript', 'python']);
     expect(yearsOfExperience(undated, today)).toBe(0);
-    expect(deriveSkillExperienceCoverage(undated, skills, today)).toEqual([]);
+    expect(deriveSkillExperienceCoverage(undated, today)).toEqual([]);
     expect(yearsOfExperience([...experience, ...undated], today)).toBe(yearsOfExperience(experience, today));
-    expect(deriveSkillExperienceCoverage([...experience, ...undated], skills, today)).toEqual(
-      deriveSkillExperienceCoverage(experience, skills, today),
+    expect(deriveSkillExperienceCoverage([...experience, ...undated], today)).toEqual(
+      deriveSkillExperienceCoverage(experience, today),
     );
   });
   it('maps coverage to five levels', () => {
@@ -117,11 +111,7 @@ it('reproduces the December 2026 calibration', () => {
     gccs('2025-06', '2026-07'),
     gccs('2026-07'),
   ];
-  const coverage = deriveSkillExperienceCoverage(
-    snapshot,
-    new Set(['aws', 'typescript', 'python', 'java', 'terraform', 'kubernetes']),
-    new Date('2026-12-01'),
-  );
+  const coverage = deriveSkillExperienceCoverage(snapshot, new Date('2026-12-01'));
   expect(coverage.map((s) => [s.id, s.months, Number(s.score.toFixed(1))])).toEqual([
     ['aws', 102, 99.6],
     ['typescript', 65, 90.2],
@@ -138,8 +128,10 @@ it('renders a stronger meter for Core use without changing duration', async () =
     const copy = structuredClone(experience);
     const current = flattenExperienceRoles(copy)[0];
     current.skillUsage = [{ skill: 'typescript', startDate: '2024-01', involvement }];
-    const skills = deriveSkillExperienceCoverage(copy, new Set(['typescript']), new Date('2024-06-01'));
-    return container.renderToString(Coverage, { props: { groups: [{ name: 'Languages & frameworks', skills }] } });
+    const skills = deriveSkillExperienceCoverage(copy, new Date('2024-06-01'));
+    return container.renderToString(Coverage, {
+      props: { groups: formatExpertise([{ name: 'Languages & frameworks', skills }]) },
+    });
   };
   const occasional = await render('Occasional');
   const core = await render('Core');
@@ -151,7 +143,7 @@ it('renders a stronger meter for Core use without changing duration', async () =
 function coverageFor(roles: ExperienceRole[]) {
   const copy = structuredClone(experience);
   copy[0].projects[0].roles = roles;
-  return deriveSkillExperienceCoverage(copy, new Set(['python']), new Date('2026-12-01'));
+  return deriveSkillExperienceCoverage(copy, new Date('2026-12-01'));
 }
 
 it.each([
@@ -182,11 +174,7 @@ it('keeps the strongest overlap, retirement and resumed use, excluding future ev
 });
 
 it('keeps EKS evidence distinct from Kubernetes in recorded work', () => {
-  const coverage = deriveSkillExperienceCoverage(
-    recorded,
-    new Set(['amazon-eks', 'kubernetes']),
-    new Date('2026-12-01'),
-  );
-  expect(coverage.map((skill) => skill.id)).toEqual(['amazon-eks']);
-  expect(coverage[0].roleIds).toHaveLength(3);
+  const coverage = deriveSkillExperienceCoverage(recorded, new Date('2026-12-01'));
+  expect(coverage.map((skill) => skill.id)).not.toContain('kubernetes');
+  expect(coverage.find((skill) => skill.id === 'amazon-eks')?.roleIds).toHaveLength(3);
 });

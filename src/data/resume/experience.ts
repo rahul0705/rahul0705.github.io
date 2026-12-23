@@ -11,6 +11,7 @@ export interface ExperienceRole {
   endDate?: string;
   description?: string;
   highlights?: string[];
+  badges?: SkillId[];
   skills?: SkillId[];
   skillUsage?: { skill: SkillId; involvement: string; startDate: string; endDate?: string }[];
 }
@@ -54,7 +55,8 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
     endDate: entry.data.endDate ? toResumeMonth(entry.data.endDate) : undefined,
     description: entry.data.description,
     highlights: entry.data.highlights,
-    skills: badges,
+    skills: entry.data.skills,
+    badges,
     skillUsage: entry.data.skills.map((skill) => {
       const detail = details.get(skill);
       const start = detail?.startDate ?? entry.data.startDate;

@@ -39,3 +39,57 @@ it('exports only published evidence across formats in December 2026', async () =
     vi.doUnmock('astro:content');
   }
 });
+
+it('updates both toolkit and expertise when featured skills and published evidence change', async () => {
+  const skills = await getCollection('skills');
+  const entries = await getCollection('experience');
+  const container = await AstroContainer.create();
+  const render = async (featured: string[], hidden: boolean) => {
+    vi.resetModules();
+    vi.doMock('astro:content', () => ({
+      getCollection: (name: Parameters<typeof getCollection>[0]) => {
+        if (name === 'skills')
+          return skills.map(({ id, data }) => ({ id, data: { ...data, featured: featured.includes(id) } }));
+        if (name === 'experience')
+          return entries.map((entry) =>
+            hidden && entry.data.project === 'GCCS'
+              ? { ...entry, data: { ...entry.data, publication: 'Hidden' } }
+              : entry,
+          );
+        return getCollection(name);
+      },
+    }));
+    const { home } = await import('../home');
+    const { expertise } = await import('./index');
+    const { default: Coverage } = await import('../../components/resume/ExperienceSkillCoverage.astro');
+    const { default: Toolkit } = await import('../../components/home/ToolkitSection.astro');
+    return Promise.all([
+      container.renderToString(Coverage, { props: { groups: expertise } }),
+      container.renderToString(Toolkit, { props: home.toolkit }),
+    ]);
+  };
+  vi.setSystemTime(new Date('2026-12-01'));
+  try {
+    const picks = ['aws', 'typescript', 'python'];
+    const [resume, toolkit] = await render(picks, false);
+    for (const html of [resume, toolkit]) {
+      expect(html).toMatch(/TypeScript.*Python/s);
+      expect(html).toContain('AWS');
+    }
+    expect(resume).toContain('<svg');
+    const withoutGccs = await render(picks, true);
+    for (const html of withoutGccs) {
+      expect(html).toMatch(/Python.*TypeScript/s);
+      expect(html).not.toContain('GCCS');
+    }
+    for (const html of await render(['python'], false)) {
+      expect(html).toContain('Python');
+      expect(html).not.toContain('TypeScript');
+      expect(html).not.toContain('AWS');
+    }
+  } finally {
+    vi.useRealTimers();
+    vi.doUnmock('astro:content');
+    vi.resetModules();
+  }
+});

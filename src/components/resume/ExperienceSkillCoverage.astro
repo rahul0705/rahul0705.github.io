@@ -1,14 +1,14 @@
 ---
-import { experienceEntries } from '../../data/resume/experience';
-import { type groupFeaturedSkills, skillLevel } from '../../data/resume/experience-coverage';
+import { Cloud, Container, Boxes } from '@lucide/astro';
+import type { expertise } from '../../data/resume';
 import { skillCatalog } from '../../data/resume/skills';
 
 interface Props {
-  groups: ReturnType<typeof groupFeaturedSkills>;
+  groups: typeof expertise;
 }
 
 const { groups } = Astro.props;
-const duration = new Intl.DurationFormat('en', { style: 'narrow' });
+const icons = new Map([['aws', Cloud], ['docker', Container], ['amazon-eks', Boxes]]);
 ---
 
 {groups.length > 0 && (
@@ -19,27 +19,29 @@ const duration = new Intl.DurationFormat('en', { style: 'narrow' });
       {groups.map(group => (
         <section aria-label={group.name} class="min-w-0">
           <h3 class="mb-2 font-semibold">{group.name}</h3>
-          {group.skills.map(skill => (
+          {group.skills.map(skill => {
+            const Icon = icons.get(skill.id);
+            return (
             <details class="border-b border-base-300">
               <summary class="cursor-pointer py-3 text-sm">
                 <span class="inline-grid w-[90%] grid-cols-[minmax(0,2fr)_3fr_5rem] items-center gap-2 align-middle">
-                  <span class="font-medium wrap-anywhere">{skill.name}</span>
+                  <span class="flex min-w-0 items-center gap-1 font-medium wrap-anywhere">{Icon && <Icon class="size-4 shrink-0" aria-hidden="true" />}{skill.name}</span>
                   <span class="h-2 overflow-hidden rounded-full bg-base-300" role="meter"
                     aria-label={`${skill.name} familiarity`} aria-valuemin="0" aria-valuemax="100"
-                    aria-valuenow={skill.score} aria-valuetext={skillLevel(skill.score)}>
+                    aria-valuenow={skill.score} aria-valuetext={skill.level}>
                     <span class="block h-full bg-primary" style={{width:`${skill.score}%`}}></span>
                   </span>
-                  <span class="text-right text-base-content/75">{duration.format({years:Math.floor(skill.months/12),months:skill.months%12})}</span>
+                  <span class="text-right text-base-content/75">{skill.duration}</span>
                 </span>
               </summary>
               <ul class="space-y-2 pb-3 pl-4 text-sm">
-                {experienceEntries.filter(entry=>skill.roleIds.includes(entry.id)).map(({id,data})=>(
-                  <li><a class="link" href={`#${id}`}>{data.organization} · {data.project} · {data.title}</a></li>
+                {skill.references.map(({id,organization,project,title})=>(
+                  <li><a class="link" href={`#${id}`}>{organization} · {project} · {title}</a></li>
                 ))}
                 {skillCatalog[skill.id].href && <li><a class="link link-primary" href={skillCatalog[skill.id].href}>{skill.name} documentation</a></li>}
               </ul>
             </details>
-          ))}
+          );})}
         </section>
       ))}
     </div>

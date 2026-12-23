@@ -3,6 +3,5 @@
   "category": "cloud-infrastructure",
   "description": "Cloud Service Provider",
   "href": "https://aws.amazon.com/",
-  "featured": true,
-  "trackExperienceCoverage": true
+  "featured": true
 }

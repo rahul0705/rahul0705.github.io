@@ -3,6 +3,5 @@
   "category": "languages-frameworks",
   "description": "JavaScript Runtime",
   "href": "https://nodejs.org/",
-  "featured": true,
-  "trackExperienceCoverage": true
+  "featured": true
 }

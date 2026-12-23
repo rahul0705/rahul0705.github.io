@@ -3,6 +3,5 @@
   "category": "languages-frameworks",
   "description": "Programming Language",
   "href": "https://www.typescriptlang.org/",
-  "featured": true,
-  "trackExperienceCoverage": true
+  "featured": true
 }

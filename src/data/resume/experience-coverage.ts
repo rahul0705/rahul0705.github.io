@@ -37,25 +37,26 @@ const retention = (age: number) => 0.5 ** (Math.max(0, age - 11) / 48);
 
 export const deriveSkillExperienceCoverage = (
   experience: ExperienceOrganization[],
-  trackedSkills: ReadonlySet<SkillId>,
   currentDate: Date,
 ): SkillExperienceCoverage[] => {
   const current = currentDate.getUTCFullYear() * 12 + currentDate.getUTCMonth();
   const evidence = new Map<SkillId, { weights: Map<number, number>; roleIds: string[] }>();
   for (const role of flattenExperienceRoles(experience).filter(hasStartDate)) {
     for (const skill of new Set([...(role.skills ?? []), ...(role.skillUsage ?? []).map((item) => item.skill)])) {
-      if (!trackedSkills.has(skill)) continue;
       const usage = role.skillUsage?.find((item) => item.skill === skill);
       const start = monthIndex(usage?.startDate ?? role.startDate);
       const endDate = usage?.endDate ?? role.endDate;
       const end = endDate ? Math.min(current, monthIndex(endDate)) : current;
       if (start > end) continue;
       const weight = usage?.involvement === 'Core' ? 1.5 : usage?.involvement === 'Occasional' ? 0.5 : 1;
-      const data = evidence.get(skill) ?? { weights: new Map<number, number>(), roleIds: [] as string[] };
+      let data = evidence.get(skill);
+      if (!data) {
+        data = { weights: new Map(), roleIds: [] };
+        evidence.set(skill, data);
+      }
       if (role.id) data.roleIds.push(role.id);
       for (let month = start; month <= end; month++)
         data.weights.set(month, Math.max(weight, data.weights.get(month) ?? 0));
-      evidence.set(skill, data);
     }
   }
   return [...evidence]

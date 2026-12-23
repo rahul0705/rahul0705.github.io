@@ -11,7 +11,7 @@ import {
 import { interests } from './interests';
 import { toResumeJson } from './json';
 import { peakEngineers, scopeCount } from './leadership';
-import { skillCatalog, type SkillId, validateSkillIds } from './skills';
+import { skillCatalog, validateSkillIds } from './skills';
 import { toResumeMarkdown, toResumeText } from './text';
 
 export interface SkillGroup {
@@ -70,15 +70,8 @@ export const resume = {
 
 for (const entry of education) validateSkillIds(entry.skills ?? [], `education entry ${entry.title}`);
 
-const trackedSkills = new Set<SkillId>(
-  Object.entries(skillCatalog)
-    .filter(([, skill]) => skill.trackExperienceCoverage || skill.featured)
-    .map(([skillId]) => skillId),
-);
-
 export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(
   allExperience,
-  trackedSkills,
   new Date(),
 );
 
@@ -100,17 +93,20 @@ export const resumeJson = toResumeJson({
 });
 
 const duration = new Intl.DurationFormat('en', { style: 'narrow' });
-export const expertise = featuredSkillGroups.map((group) => ({
-  name: group.name,
-  skills: group.skills.map((skill) => ({
-    ...skill,
-    level: skillLevel(skill.score),
-    duration: duration.format({ years: Math.floor(skill.months / 12), months: skill.months % 12 }),
-    references: experienceEntries
-      .filter((entry) => skill.roleIds.includes(entry.id))
-      .map(({ id, data }) => ({ id, project: data.project })),
-  })),
-}));
+export const formatExpertise = (groups: typeof featuredSkillGroups) =>
+  groups.map((group) => ({
+    name: group.name,
+    skills: group.skills.map((skill) => ({
+      ...skill,
+      level: skillLevel(skill.score),
+      duration: duration.format({ years: Math.floor(skill.months / 12), months: skill.months % 12 }),
+      references: experienceEntries
+        .filter((entry) => skill.roleIds.includes(entry.id))
+        .map(({ id, data }) => ({ id, project: data.project, organization: data.organization, title: data.title })),
+    })),
+  }));
+
+export const expertise = formatExpertise(featuredSkillGroups);
 
 const resumeTextInput = {
   expertise,

@@ -143,7 +143,7 @@ describe('published experience', () => {
       },
       { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
     ]);
-    const coverage = deriveSkillExperienceCoverage(experience, new Set(['git', 'c', 'python']), new Date('2020-04-01'));
+    const coverage = deriveSkillExperienceCoverage(experience, new Date('2020-04-01'));
     expect(selectToolkit(groupFeaturedSkills(coverage, new Set(['git', 'c'])))).toEqual(['C', 'Git']);
     expect(coverage).toMatchObject([
       { name: 'Git', months: 4 },

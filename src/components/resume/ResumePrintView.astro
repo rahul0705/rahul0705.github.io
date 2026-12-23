@@ -120,8 +120,8 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
             {role.highlights.map((highlight) => <li>{highlight}</li>)}
           </ul>
         )}
-        {role.skills && role.skills.length > 0 && (
-          <p class="resume-print-keywords"><strong>Skills:</strong> {role.skills.map((skill) => skillCatalog[skill].name).join(', ')}</p>
+        {role.badges && role.badges.length > 0 && (
+          <p class="resume-print-keywords"><strong>Skills:</strong> {role.badges.map((skill) => skillCatalog[skill].name).join(', ')}</p>
         )}
         <FinancialScopeLinks
           scopes={project.financialScopeIds.map(

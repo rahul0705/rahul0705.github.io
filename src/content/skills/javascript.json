@@ -3,6 +3,5 @@
   "category": "languages-frameworks",
   "description": "Programming Language",
   "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-  "featured": true,
-  "trackExperienceCoverage": true
+  "featured": true
 }

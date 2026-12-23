@@ -3,6 +3,5 @@
   "category": "cloud-infrastructure",
   "description": "Container build and runtime platform.",
   "href": "https://www.docker.com/",
-  "featured": true,
-  "trackExperienceCoverage": true
+  "featured": true
 }

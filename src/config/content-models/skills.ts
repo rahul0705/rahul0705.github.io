@@ -28,11 +28,5 @@ export const skillContentModel = defineModel({
     },
     href: { kind: 'string', label: 'URL' },
     featured: { kind: 'boolean', default: false, label: 'Feature in technical expertise' },
-    trackExperienceCoverage: {
-      kind: 'boolean',
-      default: false,
-      label: 'Track experience coverage',
-      help: 'Include this skill in the duration-based experience coverage summary.',
-    },
   },
 });

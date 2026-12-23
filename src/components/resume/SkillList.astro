@@ -7,12 +7,12 @@ interface Props {
   skills?: SkillId[];
   size?: 'sm' | 'md' | 'lg';
   label?: string;
-  initiallyVisible?: number;
+  badges?: SkillId[];
 }
 
-const { skills = [], size = 'md', label, initiallyVisible = 6 } = Astro.props;
-const visibleSkills = skills.slice(0, initiallyVisible);
-const additionalSkills = skills.slice(initiallyVisible);
+const { skills = [], size = 'md', label, badges } = Astro.props;
+const visibleSkills = badges ?? skills.slice(0, 6);
+const additionalSkills = skills.filter(skill => !visibleSkills.includes(skill));
 ---
 
 {skills.length > 0 && (

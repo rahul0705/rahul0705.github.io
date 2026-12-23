@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 import exploring from '../src/data/resume/exploring.json' with { type: 'json' };
 import { sitePath } from './support/site';
 
+const names = 'interests' in exploring && Array.isArray(exploring.interests) ? exploring.interests : [];
 for (const width of [390, 1280]) {
   test(`currently exploring follows editorial order at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -12,7 +13,6 @@ for (const width of [390, 1280]) {
     await page.reload();
     const headings = (await page.getByRole('heading').allTextContents()).map((text) => text.trim());
     const start = headings.indexOf('Currently exploring');
-    const names: string[] = 'interests' in exploring ? (exploring.interests as string[]) : [];
     if (!names.length) {
       expect(start).toBe(-1);
       return;
@@ -85,7 +85,7 @@ test('resume text endpoints provide plain text and Markdown', async ({ request }
   expect(await markdown.text()).toContain('## Experience');
   for (const output of [await markdown.text(), await plainText.text()]) {
     expect(output).toMatch(/TypeScript: .+?, \d+[ym]/);
-    if (!('interests' in exploring) || !exploring.interests.length) expect(output).not.toMatch(/currently exploring/i);
+    if (!names.length) expect(output).not.toMatch(/currently exploring/i);
   }
 });
 
@@ -101,6 +101,11 @@ test('resume role skills retain their documentation links and descriptions', asy
   const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
   expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
+  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead skills' });
+  const architecture = gccs.getByText('System Architecture', { exact: true });
+  await expect(architecture).toBeHidden();
+  await gccs.locator('summary').click();
+  await expect(architecture).toBeVisible();
   await expect(page.getByText('TCP/IP', { exact: true })).toBeVisible();
 });
 

@@ -50,3 +50,11 @@ it('retains the overlapping AWS and part-time RFIMS roles and their May transiti
     ]),
   );
 });
+
+it('exports evidence beyond featured skills and curated badges', () => {
+  const gccs = resumeJson.work.find((role) => role.position === 'Support Services Systems Lead');
+  expect(resumeJson.skillEvidence.map((skill) => skill.name)).toEqual(
+    expect.arrayContaining(['TCP/IP', 'OS Programming']),
+  );
+  expect(gccs?.skills).toContain('System Architecture');
+});
