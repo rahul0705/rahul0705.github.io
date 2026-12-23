@@ -118,6 +118,8 @@ describe('Sveltia CMS configuration', () => {
       'description',
       'highlights',
       'skills',
+      'skillDetails',
+      'draft',
     ]);
     expect(experience.fields.find((field) => field.name === 'skills')).toMatchObject({
       widget: 'relation',

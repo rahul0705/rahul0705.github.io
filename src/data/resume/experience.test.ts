@@ -1,8 +1,10 @@
+import { createAstroSchema } from '@rm-industries/content-model/astro';
 import { describe, expect, it } from 'vitest';
 
+import { experienceContentModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
 import { education } from './education';
-import { experienceEntries } from './experience';
+import { experienceEntries, publishedExperience } from './experience';
 import { createExperienceSlug } from './experience-slug';
 import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
@@ -80,5 +82,63 @@ describe('experience content', () => {
     const expectedSkills = gccsRoles[0]?.data.skills;
 
     gccsRoles.forEach((entry) => expect(entry.data.skills, entry.id).toEqual(expectedSkills));
+  });
+});
+
+describe('published experience', () => {
+  const schema = createAstroSchema(experienceContentModel, {
+    image: () => {
+      throw new Error('No images in experience');
+    },
+  });
+  const entry = experienceEntries[0];
+  const role = {
+    ...entry.data,
+    skills: ['git', 'c'],
+    startDate: new Date('2020-01-01'),
+    endDate: new Date('2021-01-01'),
+  };
+  it('inherits role dates unless narrowed and excludes draft roles', () => {
+    const entries = publishedExperience([
+      { ...entry, data: { ...role, draft: true } },
+      {
+        ...entry,
+        data: schema.parse(
+          JSON.parse(
+            JSON.stringify({
+              ...role,
+              skillDetails: [{ skill: 'git', involvement: 'Occasional', startDate: '2020-03-01' }],
+            }),
+          ),
+        ),
+      },
+    ]);
+    expect(entries.experience[0].projects[0].roles).toMatchObject([
+      {
+        skillUsage: [
+          { skill: 'git', involvement: 'Occasional', startDate: '2020-03', endDate: '2021-01' },
+          { skill: 'c', involvement: 'Regular', startDate: '2020-01', endDate: '2021-01' },
+        ],
+      },
+    ]);
+  });
+  it.each([
+    { skill: 'git', startDate: new Date('2019-12-31') },
+    { skill: 'git', endDate: new Date('2021-01-02') },
+    { skill: 'git', startDate: new Date('2020-05-01'), endDate: new Date('2020-04-30') },
+    { skill: 'unknown' },
+    { skill: 'python' },
+  ])('rejects invalid skill details %o', (detail) => {
+    expect(() =>
+      publishedExperience([
+        {
+          ...entry,
+          data: {
+            ...role,
+            skillDetails: [{ involvement: 'Regular', startDate: undefined, endDate: undefined, ...detail }],
+          },
+        },
+      ]),
+    ).toThrow(entry.id);
   });
 });

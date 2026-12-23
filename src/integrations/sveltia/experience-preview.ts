@@ -87,14 +87,14 @@ const relationLabels = (fieldsMetaData: ExperiencePreviewProps['fieldsMetaData']
   });
 };
 
-const getLinkList = (entry: PreviewEntry, field: string) => {
+const getObjects = (entry: PreviewEntry, field: string): unknown[] => {
   const value = entry.getIn(['data', field]);
   const items =
     value && typeof value === 'object' && 'toArray' in value && typeof value.toArray === 'function'
       ? value.toArray()
       : value;
 
-  return Array.isArray(items) ? items.map(toPlainValue).filter(isContentLink) : [];
+  return Array.isArray(items) ? items.map(toPlainValue) : [];
 };
 
 export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreviewData => ({
@@ -102,7 +102,7 @@ export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreview
   organization: getString(entry, 'organization'),
   project: getString(entry, 'project'),
   projectUrl: getString(entry, 'projectUrl'),
-  additionalInformation: getLinkList(entry, 'additionalInformation'),
+  additionalInformation: getObjects(entry, 'additionalInformation').filter(isContentLink),
   financialScopeIds: getStringList(entry, 'financialScopeIds'),
   startDate: getString(entry, 'startDate'),
   endDate: getString(entry, 'endDate'),
@@ -201,6 +201,20 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
 
   const h = getCreateElement(window.parent);
   const data = getExperiencePreviewData(entry);
+  const details = getObjects(entry, 'skillDetails');
+  const labels = relationLabels(fieldsMetaData, 'skills', data.skills).map((name, index) => {
+    const detail = details.find(
+      (item) => item && typeof item === 'object' && 'skill' in item && item.skill === data.skills[index],
+    );
+    const value = (key: string) => {
+      if (!detail || typeof detail !== 'object') return '';
+      const field: unknown = Reflect.get(detail, key);
+      return typeof field === 'string' ? field : '';
+    };
+    const start = value('startDate') || data.startDate;
+    const end = value('endDate') || data.endDate;
+    return `${name} · ${value('involvement') || 'Regular'} · ${formatDate(start)} to ${end ? formatDate(end) : 'Present'}`;
+  });
 
   return h(
     'article',
@@ -208,7 +222,7 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
     renderHeader(h, data),
     data.description ? h('p', { className: 'mt-5 leading-relaxed text-base-content/85' }, data.description) : null,
     renderHighlights(h, data.highlights),
-    renderBadges(h, 'Skills', relationLabels(fieldsMetaData, 'skills', data.skills)),
+    renderBadges(h, 'Skills', labels),
     renderLinks(h, 'Primary links', [
       ...(data.organizationUrl ? [{ label: 'Organization', url: data.organizationUrl }] : []),
       ...(data.projectUrl ? [{ label: 'Project homepage', url: data.projectUrl }] : []),
