@@ -23,6 +23,20 @@
     "Completed infrastructure work estimated at three months in less than one month, accelerating availability of the cloud processing environment.",
     "Served as deputy infrastructure lead and alternate team lead, supporting technical decisions, implementation coordination, and delivery continuity."
   ],
+  "skillDetails": [
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "typescript",
+      "involvement": "Core"
+    }
+  ],
   "skills": [
     "amazon-cloud-watch",
     "amazon-dynamo-db",
@@ -54,7 +68,6 @@
     "git",
     "helm",
     "jest",
-    "kubernetes",
     "nodejs",
     "postgresql",
     "powershell",
