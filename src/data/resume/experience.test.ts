@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { experienceContentModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
+import { selectToolkit } from '../home';
 import { education } from './education';
 import { experienceEntries, publishedExperience } from './experience';
 import { deriveSkillExperienceCoverage, groupFeaturedSkills } from './experience-coverage';
@@ -142,9 +143,9 @@ describe('published experience', () => {
       },
       { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
     ]);
-    expect(
-      deriveSkillExperienceCoverage(experience, new Set(['git', 'c', 'python']), new Date('2020-04-01')),
-    ).toMatchObject([
+    const coverage = deriveSkillExperienceCoverage(experience, new Set(['git', 'c', 'python']), new Date('2020-04-01'));
+    expect(selectToolkit(groupFeaturedSkills(coverage, new Set(['git', 'c'])))).toEqual(['C', 'Git']);
+    expect(coverage).toMatchObject([
       { name: 'Git', months: 4 },
       { name: 'C', months: 2 },
     ]);
@@ -216,8 +217,15 @@ it('groups editorial picks by raw score, duration and name and rejects unsupport
     'Java',
     'Python',
   ]);
+  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Java']);
   picks.delete('java');
+  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Python']);
+  expect(selectToolkit(groupFeaturedSkills(rows, new Set()))).toEqual([]);
   expect(groupFeaturedSkills(rows, picks)[0].skills).toHaveLength(3);
+  rows[1].score = 60;
+  const updated = groupFeaturedSkills(rows, picks);
+  expect(updated[0].skills[0].name).toBe('Python');
+  expect(selectToolkit(updated)).toEqual(['Python', 'TypeScript', 'React']);
   picks.add('aws');
   expect(() => groupFeaturedSkills(rows, picks)).toThrow('aws');
 });
