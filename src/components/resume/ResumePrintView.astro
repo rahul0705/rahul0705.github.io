@@ -66,6 +66,12 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
     </section>
   )}
 
+  {resume.leadership.length > 0 && (
+    <section aria-labelledby="print-leadership">
+      <h2 id="print-leadership">Technical leadership and delivery</h2>
+      <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
+    </section>
+  )}
   {roles.length > 0 && (
     <section aria-labelledby="print-experience-heading">
     <h2 id="print-experience-heading">Experience</h2>

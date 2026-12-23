@@ -129,6 +129,11 @@ describe('Sveltia CMS configuration', () => {
       'startDate',
       'endDate',
       'description',
+      'teamSize',
+      'directReports',
+      'teamsLed',
+      'engineersLed',
+      'leadershipHighlight',
       'highlights',
       'skills',
     ]);

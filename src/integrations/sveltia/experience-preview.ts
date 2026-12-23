@@ -24,6 +24,11 @@ export interface ExperiencePreviewData {
   financialScopeIds: string[];
   startDate: string;
   endDate: string;
+  teamSize: string;
+  directReports: string;
+  teamsLed: string;
+  engineersLed: string;
+  leadershipHighlight: string;
   description: string;
   highlights: string[];
   skills: string[];
@@ -106,6 +111,11 @@ export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreview
   financialScopeIds: getStringList(entry, 'financialScopeIds'),
   startDate: getString(entry, 'startDate'),
   endDate: getString(entry, 'endDate'),
+  teamSize: getString(entry, 'teamSize'),
+  directReports: getString(entry, 'directReports'),
+  teamsLed: getString(entry, 'teamsLed'),
+  engineersLed: getString(entry, 'engineersLed'),
+  leadershipHighlight: getString(entry, 'leadershipHighlight'),
   description: getString(entry, 'description'),
   highlights: getStringList(entry, 'highlights'),
   skills: getStringList(entry, 'skills'),
@@ -207,6 +217,11 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
     { className: 'mx-auto max-w-3xl rounded-box bg-base-200 p-6 text-base-content shadow-sm sm:p-8' },
     renderHeader(h, data),
     data.description ? h('p', { className: 'mt-5 leading-relaxed text-base-content/85' }, data.description) : null,
+    data.teamSize ? h('p', null, 'Team size: ', data.teamSize) : null,
+    data.directReports ? h('p', null, 'Direct reports: ', data.directReports) : null,
+    data.teamsLed ? h('p', null, 'Teams led: ', data.teamsLed) : null,
+    data.engineersLed ? h('p', null, 'Engineers led: ', data.engineersLed) : null,
+    data.leadershipHighlight ? h('p', null, 'Leadership highlight: ', data.leadershipHighlight) : null,
     renderHighlights(h, data.highlights),
     renderBadges(h, 'Skills', relationLabels(fieldsMetaData, 'skills', data.skills)),
     renderLinks(h, 'Primary links', [

@@ -9,6 +9,7 @@ import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
 
 interface ResumeJsonInput {
+  leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
   education: EducationEntry[];
@@ -19,6 +20,7 @@ interface ResumeJsonInput {
 }
 
 export const toResumeJson = ({
+  leadership = [],
   basics,
   experience,
   education,
@@ -27,6 +29,7 @@ export const toResumeJson = ({
   experienceSkillCoverage,
   interests,
 }: ResumeJsonInput) => ({
+  leadership,
   basics: {
     name: basics.name,
     label: basics.label,

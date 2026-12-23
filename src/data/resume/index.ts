@@ -1,10 +1,11 @@
 import { awards } from './awards';
 import { basics } from './basics';
 import { education } from './education';
-import { experience } from './experience';
+import { experience, experienceEntries } from './experience';
 import { deriveSkillExperienceCoverage, type SkillExperienceCoverage } from './experience-coverage';
 import { interests } from './interests';
 import { toResumeJson } from './json';
+import { peakEngineers, scopeCount } from './leadership';
 import { skillCatalog, type SkillId, validateSkillIds } from './skills';
 import { toResumeMarkdown, toResumeText } from './text';
 
@@ -39,7 +40,25 @@ const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const resume = { basics, experience, education, skills: skillGroups, awards, interests };
+for (const { data } of experienceEntries) {
+  for (const count of [data.teamSize, data.directReports, data.teamsLed]) if (count) scopeCount(count);
+}
+const leadership = experienceEntries
+  .filter(({ data }) => data.leadershipHighlight?.trim())
+  .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime())
+  .slice(0, 4)
+  .map(({ data }) => data.leadershipHighlight ?? '');
+const engineersLed = peakEngineers(experienceEntries.map(({ data }) => data.engineersLed));
+export const resume = {
+  leadership,
+  engineersLed,
+  basics,
+  experience,
+  education,
+  skills: skillGroups,
+  awards,
+  interests,
+};
 
 for (const entry of education) validateSkillIds(entry.skills ?? [], `education entry ${entry.title}`);
 
@@ -55,6 +74,7 @@ export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExp
 );
 
 export const resumeJson = toResumeJson({
+  leadership,
   basics,
   experience,
   education,
@@ -64,7 +84,7 @@ export const resumeJson = toResumeJson({
   interests,
 });
 
-const resumeTextInput = { basics, experience, education, skillGroups, recognitions: awards, interests };
+const resumeTextInput = { leadership, basics, experience, education, skillGroups, recognitions: awards, interests };
 
 export const resumeText = toResumeText(resumeTextInput);
 export const resumeMarkdown = toResumeMarkdown(resumeTextInput);
