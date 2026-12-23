@@ -13,6 +13,7 @@ const renderBlogPreview = ({ document, widgetFor }: CustomPreviewTemplateProps) 
 };
 
 export const registerSveltiaPreviews = () => {
+  registerPreviewTemplate('exploring', ({ widgetFor }: CustomPreviewTemplateProps) => widgetFor('interests'));
   registerPreviewTemplate('blog', renderBlogPreview);
   registerPreviewTemplate('experience', renderExperiencePreview);
 };

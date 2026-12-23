@@ -63,7 +63,7 @@ describe('resume serialization behavior', () => {
   ] as const)('omits empty optional sections and absent role metadata from %s', (_, serialize) => {
     const output = serialize(input);
 
-    expect(output).not.toMatch(/EDUCATION|## Education|AWARDS|## Awards|INTERESTS|## Interests/);
+    expect(output).not.toMatch(/EDUCATION|## Education|AWARDS|## Awards|CURRENTLY EXPLORING|## Currently exploring/);
     expect(output).not.toMatch(/Skills:|Additional information:|undefined|null/);
   });
 

@@ -52,6 +52,20 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
     )}
   </header>
 
+  {resume.interests.length > 0 && (
+    <section aria-labelledby="print-interests-heading" class="print-avoid-break">
+      <h2 id="print-interests-heading">Currently exploring</h2>
+      <dl class="resume-print-skills">
+        {resume.interests.map((interest) => (
+          <div>
+            <dt>{interest.name}</dt>
+            {interest.keywords && interest.keywords.length > 0 && <dd>{interest.keywords.join(', ')}</dd>}
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
   {roles.length > 0 && (
     <section aria-labelledby="print-experience-heading">
     <h2 id="print-experience-heading">Experience</h2>
@@ -118,20 +132,6 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
         </div>
       ))}
     </dl>
-    </section>
-  )}
-
-  {resume.interests.length > 0 && (
-    <section aria-labelledby="print-interests-heading" class="print-avoid-break">
-      <h2 id="print-interests-heading">Interests</h2>
-      <dl class="resume-print-skills">
-        {resume.interests.map((interest) => (
-          <div>
-            <dt>{interest.name}</dt>
-            {interest.keywords && interest.keywords.length > 0 && <dd>{interest.keywords.join(', ')}</dd>}
-          </div>
-        ))}
-      </dl>
     </section>
   )}
 

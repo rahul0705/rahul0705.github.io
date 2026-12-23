@@ -2,7 +2,25 @@ import assert from 'node:assert/strict';
 
 import { expect, test } from '@playwright/test';
 
+import exploring from '../src/data/resume/exploring.json' with { type: 'json' };
 import { sitePath } from './support/site';
+
+for (const width of [390, 1280]) {
+  test(`currently exploring follows editorial order at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(sitePath('/resume/'));
+    await page.reload();
+    const headings = (await page.getByRole('heading').allTextContents()).map((text) => text.trim());
+    const start = headings.indexOf('Currently exploring');
+    const names: string[] = 'interests' in exploring ? (exploring.interests as string[]) : [];
+    if (!names.length) {
+      expect(start).toBe(-1);
+      return;
+    }
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(headings.slice(start + 1, start + names.length + 2)).toEqual([...names, 'Experience']);
+  });
+}
 
 test('resume actions remain usable within the mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
