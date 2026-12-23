@@ -173,3 +173,19 @@ test.describe('technical expertise without JavaScript', () => {
       }
     });
 });
+
+for (const width of [360, 1280])
+  test(`homepage toolkit matches résumé expertise at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(sitePath('/resume/'));
+    const expected: string[] = [];
+    for (const name of ['Languages & frameworks', 'Platforms & infrastructure']) {
+      const meters = page.getByRole('region', { name }).getByRole('meter');
+      for (const meter of (await meters.all()).slice(0, 3))
+        expected.push(((await meter.getAttribute('aria-label')) ?? '').replace(/ familiarity$/, ''));
+    }
+    await page.goto(sitePath('/'));
+    const toolkit = page.getByRole('list', { name: 'Technical toolkit' });
+    await expect(toolkit.getByRole('listitem')).toHaveText(expected);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
