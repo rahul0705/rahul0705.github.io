@@ -3,7 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { type BrowserContext, expect, test as base } from '@playwright/test';
+import { type BrowserContext, type Page, expect, test as base } from '@playwright/test';
 import { parse } from 'yaml';
 
 import { sitePath } from './support/site';
@@ -169,7 +169,7 @@ for (const scenario of [
   });
 }
 
-test('CMS saves skill usage and previews it after reopening', async ({ page }) => {
+async function openLocalRepository(page: Page) {
   await page.addInitScript(() =>
     Object.defineProperty(window, 'showDirectoryPicker', {
       value: async () => (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test', { create: true }),
@@ -189,6 +189,18 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
       await writer.write(JSON.stringify(data));
       await writer.close();
     };
+    await write('organizations', 'org', { name: 'Example', organizationUrl: 'https://example.org/' });
+    await write('financial-scopes', 'budget', { name: 'Budget', amount: 100 });
+    await write('projects', 'shared', {
+      name: 'Shared',
+      organizationId: 'org',
+      mission: 'Original',
+      audience: 'Users',
+      constraints: 'Time',
+      projectUrl: 'https://example.org/project',
+      additionalInformation: [{ label: 'Report', url: 'https://example.org/report' }],
+      financialScopeIds: ['budget'],
+    });
     await write('skills', 'git', { name: 'Git' });
     await write('skills', 'python', { name: 'Python' });
     await write('experience', '2020-01-example-test-engineer', {
@@ -201,6 +213,46 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
       skillDetails: [{ skill: 'git', involvement: 'Regular', endDate: '2021-04-01' }],
     });
   });
+}
+
+test('CMS preserves shared project references and links across local edits', async ({ page }) => {
+  await openLocalRepository(page);
+  await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  const editor = page.getByRole('group', { name: 'Content Editor' });
+  for (const [collection, row, field, value] of [
+    [/^Organizations/, /Example/, 'Name', 'Renamed'],
+    [/^Projects/, /Shared/, 'Mission', 'Updated'],
+  ] as const) {
+    await page.getByRole('treeitem', { name: collection }).click();
+    await page.getByRole('row', { name: row }).click();
+    await editor.getByRole('textbox', { name: field, exact: true }).fill(value);
+    await editor.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(editor).not.toBeVisible();
+  }
+  const saved = await page.evaluate(async () => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test');
+    const content = await (await root.getDirectoryHandle('src')).getDirectoryHandle('content');
+    const read = async (folder: string, file: string) => {
+      const directory = await content.getDirectoryHandle(folder);
+      const handle = await directory.getFileHandle(file);
+      return JSON.parse(await (await handle.getFile()).text());
+    };
+    return [await read('organizations', 'org.json'), await read('projects', 'shared.json')];
+  });
+  expect(saved[0]).toMatchObject({ name: 'Renamed', organizationUrl: 'https://example.org/' });
+  expect(saved[1]).toMatchObject({
+    organizationId: 'org',
+    mission: 'Updated',
+    audience: 'Users',
+    constraints: 'Time',
+    projectUrl: 'https://example.org/project',
+    additionalInformation: [{ label: 'Report', url: 'https://example.org/report' }],
+    financialScopeIds: ['budget'],
+  });
+});
+
+test('CMS saves skill usage and previews it after reopening', async ({ page }) => {
+  await openLocalRepository(page);
   const open = async () => {
     await page.getByRole('button', { name: 'Work with Local Repository' }).click();
     await page.getByRole('treeitem', { name: /^Experience/ }).click();
@@ -208,10 +260,8 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   };
   await open();
   const editor = page.getByRole('group', { name: 'Content Editor' });
-  await editor.getByRole('textbox', { name: 'Role title' }).waitFor();
-  await editor.getByRole('textbox', { name: 'Resume summary' }).press('Tab');
   // Sveltia mounts the involvement controls as the editor scrolls.
-  await editor.getByRole('textbox', { name: 'Resume summary' }).hover();
+  await editor.getByRole('textbox', { name: 'Role title' }).hover();
   const core = editor.getByRole('radio', { name: 'Core', exact: true });
   await expect
     .poll(async () => {
