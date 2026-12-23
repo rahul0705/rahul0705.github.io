@@ -56,5 +56,13 @@
     "terraform",
     "unit-testing",
     "yaml"
+  ],
+  "badges": [
+    "aws",
+    "evms",
+    "python",
+    "react",
+    "system-architecture",
+    "terraform"
   ]
 }

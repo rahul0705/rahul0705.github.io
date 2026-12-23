@@ -112,6 +112,7 @@ const roleMarkdown = (organization: ExperienceOrganization, project: string, rol
       projectData?.href ? `[${project}](${siteURL(projectData.href)})` : project
     }${formatYearPeriod(role) ? ` (${formatYearPeriod(role)})` : ''}`,
     `Organization: **${organization.name}**`,
+    formatPeriod(role),
     role.description ? wrapMarkdown(role.description) : undefined,
     role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
     role.skills && role.skills.length > 0

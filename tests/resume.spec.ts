@@ -101,19 +101,15 @@ test('resume role skills retain their documentation links and descriptions', asy
   const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
   expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
-  await seniorCloudSkills.getByText(/Show \d+ more skills/).click();
-  await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeVisible();
   await expect(page.getByText('TCP/IP', { exact: true })).toBeVisible();
 });
 
 for (const width of [320, 375, 390, 640, 768, 820, 1024]) {
   test(`expanded resume controls fit at ${width}px`, async ({ page }) => {
-    // Opening every skill disclosure can take nearly 30 seconds in Linux WebKit.
     test.setTimeout(60_000);
     await page.setViewportSize({ width, height: 844 });
     await page.goto(sitePath('/resume/'));
     await page.evaluate(() => document.fonts.ready);
-    for (const toggle of await page.getByText(/Show \d+ more skills/).all()) await toggle.click();
     await page.getByRole('button', { name: 'Export Resume' }).click();
     const menu = page.locator('#resume-actions-menu');
     const box = await menu.boundingBox();

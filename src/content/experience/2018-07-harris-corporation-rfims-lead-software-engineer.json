@@ -53,5 +53,13 @@
     "system-hardening",
     "unit-testing",
     "yaml"
+  ],
+  "badges": [
+    "aws",
+    "mariadb",
+    "nodejs",
+    "python",
+    "react",
+    "system-architecture"
   ]
 }

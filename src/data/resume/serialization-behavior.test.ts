@@ -47,11 +47,6 @@ describe('resume serialization behavior', () => {
     expect(output.indexOf('Earlier role')).toBeLessThan(output.indexOf('Undated role'));
     expect(output).toContain('Delivered a useful result');
     expect(input).toEqual(original);
-  });
-
-  it('preserves month-level transitions and marks only dated ongoing roles as present in plain text', () => {
-    const output = toResumeText(input);
-
     expect(output).toContain('February 2023 - May 2024');
     expect(output).toContain('May 2024 - Present');
     expect(output.slice(output.indexOf('Undated role'))).not.toContain('Present');

@@ -32,11 +32,18 @@
     "nginx",
     "nist-risk-management-framework",
     "poam-management",
-    "presentation-proficiency",
     "python",
     "stigs",
     "system-hardening",
     "work-instructions",
     "yaml"
+  ],
+  "badges": [
+    "ansible",
+    "aws",
+    "nist-risk-management-framework",
+    "python",
+    "stigs",
+    "system-hardening"
   ]
 }

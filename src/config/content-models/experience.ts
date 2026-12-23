@@ -96,6 +96,17 @@ export const experienceContentModel = defineModel({
       label: 'Skills',
       help: 'Select skills you personally used. Regular involvement and role dates apply unless changed below.',
     },
+    badges: {
+      kind: 'reference',
+      default: [],
+      collection: skillContentModel.name,
+      multiple: true,
+      valueField: 'slug',
+      displayFields: ['name'],
+      searchFields: ['name', 'description'],
+      label: 'Role badges',
+      help: 'Choose four to six selected skills in alphabetical order. Leave empty to show all selected skills.',
+    },
     skillDetails: {
       kind: 'list',
       default: [],

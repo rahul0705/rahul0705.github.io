@@ -43,7 +43,7 @@ export const deriveSkillExperienceCoverage = (
   const current = currentDate.getUTCFullYear() * 12 + currentDate.getUTCMonth();
   const evidence = new Map<SkillId, { weights: Map<number, number>; roleIds: string[] }>();
   for (const role of flattenExperienceRoles(experience).filter(hasStartDate)) {
-    for (const skill of role.skills ?? []) {
+    for (const skill of new Set([...(role.skills ?? []), ...(role.skillUsage ?? []).map((item) => item.skill)])) {
       if (!trackedSkills.has(skill)) continue;
       const usage = role.skillUsage?.find((item) => item.skill === skill);
       const start = monthIndex(usage?.startDate ?? role.startDate);
