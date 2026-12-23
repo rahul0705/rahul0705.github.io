@@ -65,13 +65,15 @@ export const deriveSkillExperienceCoverage = (
   const careerMonths = careerEnd - careerStart + 1;
   const intervalsBySkill = new Map<SkillId, SkillInterval[]>();
   roles.forEach((role) => {
-    const interval = {
-      start: monthIndex(role.startDate),
-      end: role.endDate ? monthIndex(role.endDate) : currentMonth,
-    };
     role.skills
       ?.filter((skill) => trackedSkills.has(skill))
       .forEach((skill) => {
+        const usage = role.skillUsage?.find((detail) => detail.skill === skill);
+        const endDate = usage?.endDate ?? role.endDate;
+        const interval = {
+          start: monthIndex(usage?.startDate ?? role.startDate),
+          end: endDate ? monthIndex(endDate) : currentMonth,
+        };
         intervalsBySkill.set(skill, [...(intervalsBySkill.get(skill) ?? []), interval]);
       });
   });

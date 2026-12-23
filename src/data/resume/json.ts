@@ -12,6 +12,7 @@ interface ResumeJsonInput {
   leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
+  independentProjects?: ExperienceOrganization[];
   education: EducationEntry[];
   skillGroups: SkillGroup[];
   recognitions: Recognition[];
@@ -23,6 +24,7 @@ export const toResumeJson = ({
   leadership = [],
   basics,
   experience,
+  independentProjects = [],
   education,
   skillGroups,
   recognitions,
@@ -48,6 +50,21 @@ export const toResumeJson = ({
         summary: role.description,
         highlights: role.highlights,
         skills: role.skills?.map((skill) => skillCatalog[skill].name),
+      })),
+    ),
+  ),
+  projects: independentProjects.flatMap((org) =>
+    org.projects.flatMap((project) =>
+      project.roles.map((role) => ({
+        name: project.name,
+        entity: org.name,
+        roles: [role.title],
+        url: project.href,
+        startDate: role.startDate,
+        endDate: role.endDate,
+        description: role.description,
+        highlights: role.highlights,
+        keywords: role.skills?.map((skill) => skillCatalog[skill].name),
       })),
     ),
   ),

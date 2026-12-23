@@ -128,6 +128,19 @@ export const experienceContentModel = defineModel({
         },
       },
     },
+    classification: {
+      kind: 'string',
+      label: 'Classification',
+      default: 'Employment',
+      options: ['Employment', 'Business', 'Independent'].map((value) => ({ value, label: value })),
+    },
+    publication: {
+      kind: 'string',
+      label: 'Résumé publication',
+      default: 'Automatic',
+      options: ['Automatic', 'Selected', 'Hidden'].map((value) => ({ value, label: value })),
+      help: 'Automatic includes employment only. Select verified business and independent roles explicitly. Drafts are always excluded.',
+    },
     draft: { kind: 'boolean', default: false, label: 'Draft', help: 'Exclude this role from the public résumé.' },
   },
 });

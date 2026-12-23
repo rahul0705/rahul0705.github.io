@@ -23,6 +23,7 @@ export interface ExperienceProject {
 }
 
 export interface ExperienceOrganization {
+  classification?: string;
   name: string;
   href?: string;
   projects: ExperienceProject[];
@@ -76,9 +77,13 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
   const organizations: ExperienceOrganization[] = [];
 
   for (const entry of [...entries].sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime())) {
-    let organization = organizations.find((candidate) => candidate.name === entry.data.organization);
+    const classification = entry.data.classification ?? 'Employment';
+    let organization = organizations.find(
+      (candidate) => candidate.name === entry.data.organization && candidate.classification === classification,
+    );
     if (!organization) {
       organization = {
+        classification,
         name: entry.data.organization,
         href: entry.data.organizationUrl,
         projects: [],
@@ -116,7 +121,12 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
 };
 
 export const publishedExperience = (entries: ExperienceEntry[]) => {
-  const published = entries.filter((entry) => !entry.data.draft);
+  const published = entries.filter(
+    ({ data }) =>
+      !data.draft &&
+      (data.publication === 'Selected' ||
+        ((data.publication ?? 'Automatic') === 'Automatic' && (data.classification ?? 'Employment') === 'Employment')),
+  );
   return {
     experienceEntries: published,
     experienceFinancialScopeIds: financialScopeIdsFromEntries(published),

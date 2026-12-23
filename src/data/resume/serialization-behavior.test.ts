@@ -126,3 +126,11 @@ describe('resume serialization behavior', () => {
     );
   });
 });
+it('separates independent projects from professional roles', () => {
+  const sample = { ...input, experience: [], independentProjects: input.experience };
+  expect(toResumeText(sample)).toContain('SELECTED INDEPENDENT PROJECTS');
+  expect(toResumeMarkdown(sample)).toContain('## Selected Independent Projects');
+  const json = toResumeJson({ ...sample, experienceSkillCoverage: [] });
+  expect(json.work).toEqual([]);
+  expect(json.projects[0].name).toBe('Example Project');
+});
