@@ -160,6 +160,9 @@ test.describe('technical expertise without JavaScript', () => {
         for (const meter of await meters.all())
           await expect(meter).toHaveAttribute('aria-valuetext', /^(Limited|Developing|Established|Strong|Extensive)$/);
       }
+      const pipeline = platforms.locator('summary').filter({ hasText: 'CI/CD' });
+      await expect(pipeline.locator('svg[aria-hidden="true"]')).toBeVisible();
+      await expect(pipeline.getByRole('meter', { name: 'CI/CD familiarity' })).toBeVisible();
       const cloud = platforms.locator('summary').filter({ hasText: 'AWS Cloud' });
       const services = platforms.getByRole('list', { name: 'Related services' });
       await expect(services).toBeHidden();

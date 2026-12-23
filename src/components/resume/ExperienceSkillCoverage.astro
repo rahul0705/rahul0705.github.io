@@ -9,11 +9,12 @@ interface Props {
 
 const { groups } = Astro.props;
 const duration = new Intl.DurationFormat('en', { style: 'long' });
-// cspell:words amazonwebservices awslambda nodedotjs
+// cspell:words amazonwebservices awslambda githubactions nodedotjs
 const brandAliases = new Map([
   ['aws', 'amazonwebservices'],
   ['aws-lambda', 'awslambda'],
   ['cdk', 'amazonwebservices'],
+  ['continuous-integration', 'githubactions'],
   ['java', 'openjdk'],
   ['nodejs', 'nodedotjs'],
 ]);
