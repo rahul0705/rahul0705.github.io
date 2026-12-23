@@ -3,5 +3,5 @@
   "category": "delivery-automation",
   "description": "Automation Tool",
   "href": "https://www.ansible.com/",
-  "trackExperienceCoverage": true
+  "featured": true
 }

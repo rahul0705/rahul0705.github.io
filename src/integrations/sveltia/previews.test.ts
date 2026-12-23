@@ -11,7 +11,11 @@ describe('Sveltia CMS previews', () => {
     registerSveltiaPreviews();
   });
 
-  it('registers custom previews for articles and experience entries', () => {
-    expect(vi.mocked(registerPreviewTemplate).mock.calls.map(([name]) => name)).toEqual(['blog', 'experience']);
+  it('registers custom previews for exploring, articles and experience entries', () => {
+    expect(vi.mocked(registerPreviewTemplate).mock.calls.map(([name]) => name)).toEqual([
+      'exploring',
+      'blog',
+      'experience',
+    ]);
   });
 });

@@ -1,0 +1,6 @@
+{
+  "name": "Packer",
+  "category": "delivery-automation",
+  "description": "Build repeatable machine images for deployment.",
+  "href": "https://developer.hashicorp.com/packer"
+}

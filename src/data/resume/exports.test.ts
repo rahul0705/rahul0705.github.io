@@ -1,0 +1,108 @@
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { getCollection } from 'astro:content';
+import { expect, it, vi } from 'vitest';
+
+vi.mock('./financial-scopes', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./financial-scopes')>();
+  return { ...actual, getFinancialScopeCatalog: async () => actual.financialScopeCatalog };
+});
+
+it('exports only published evidence across formats in December 2026', async () => {
+  const entries = await getCollection('experience');
+  const hidden = {
+    ...entries[0],
+    id: 'withheld',
+    data: {
+      ...entries[0].data,
+      publication: 'Hidden',
+      project: 'withheld',
+      leadershipHighlight: 'withheld',
+      skills: ['typescript'],
+    },
+  };
+  vi.doMock('astro:content', () => ({
+    getCollection: (name: Parameters<typeof getCollection>[0]) =>
+      name === 'experience' ? [...entries, hidden] : getCollection(name),
+  }));
+  vi.setSystemTime(new Date('2026-12-01'));
+  try {
+    const { resumeJson, resumeMarkdown, resumeText } = await import('./index');
+    const { default: Print } = await import('../../components/resume/ResumePrintView.astro');
+    const print = await (await AstroContainer.create()).renderToString(Print);
+    for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
+      expect(output).not.toContain('withheld');
+    expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
+      featured: true,
+      months: 65,
+      lastUse: '2026-12',
+    });
+    expect(resumeText).toContain('TypeScript: Extensive, 5y 5m');
+    expect(resumeMarkdown).toContain('TypeScript: Extensive, 5y 5m');
+    expect(print).toContain('5y 5m');
+    const marketing = resumeJson.work.find((role) => role.position === 'Software Development Engineer');
+    expect(marketing?.skills).toContain('TypeScript');
+    expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);
+    for (const output of [print, resumeMarkdown, resumeText]) {
+      expect(output).not.toContain('Relevant Coursework');
+      expect(output).not.toContain('AWS Step Functions');
+    }
+    expect(marketing?.skills).toContain('AWS Step Functions');
+  } finally {
+    vi.useRealTimers();
+    vi.doUnmock('astro:content');
+  }
+});
+
+it('updates both toolkit and expertise when featured skills and published evidence change', async () => {
+  const skills = await getCollection('skills');
+  const entries = await getCollection('experience');
+  const container = await AstroContainer.create();
+  const render = async (featured: string[], hidden: boolean) => {
+    vi.resetModules();
+    vi.doMock('astro:content', () => ({
+      getCollection: (name: Parameters<typeof getCollection>[0]) => {
+        if (name === 'skills')
+          return skills.map(({ id, data }) => ({ id, data: { ...data, featured: featured.includes(id) } }));
+        if (name === 'experience')
+          return entries.map((entry) =>
+            hidden && entry.data.project === 'GCCS'
+              ? { ...entry, data: { ...entry.data, publication: 'Hidden' } }
+              : entry,
+          );
+        return getCollection(name);
+      },
+    }));
+    const { home } = await import('../home');
+    const { expertise } = await import('./index');
+    const { default: Coverage } = await import('../../components/resume/ExperienceSkillCoverage.astro');
+    const { default: Toolkit } = await import('../../components/home/ToolkitSection.astro');
+    return Promise.all([
+      container.renderToString(Coverage, { props: { groups: expertise } }),
+      container.renderToString(Toolkit, { props: home.toolkit }),
+    ]);
+  };
+  vi.setSystemTime(new Date('2026-12-01'));
+  try {
+    const picks = ['aws', 'typescript', 'python'];
+    const [resume, toolkit] = await render(picks, false);
+    for (const html of [resume, toolkit]) {
+      expect(html).toMatch(/TypeScript.*Python/s);
+      expect(html).toContain('AWS');
+    }
+    expect(resume).toContain('<svg');
+    const withoutGccs = await render(picks, true);
+    for (const html of withoutGccs) {
+      expect(html).toMatch(/Python.*TypeScript/s);
+      expect(html).not.toContain('GCCS');
+    }
+    for (const html of await render(['python'], false)) {
+      expect(html).toContain('Python');
+      expect(html).not.toContain('TypeScript');
+      expect(html).not.toContain('AWS');
+    }
+  } finally {
+    vi.useRealTimers();
+    vi.doUnmock('astro:content');
+    vi.resetModules();
+  }
+});

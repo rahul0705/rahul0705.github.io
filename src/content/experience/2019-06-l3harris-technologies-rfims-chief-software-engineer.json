@@ -15,46 +15,63 @@
   ],
   "startDate": "2019-06-29",
   "endDate": "2021-08-01",
-  "description": "Led an eight-person software team focused on turning the reusable Radio Frequency Interference Monitoring System (RFIMS) baseline from the original development effort, valued at up to $148.4 million, into an operational system. Owned technical direction, execution planning, security authorization, and deployment of the embedded collection and AWS classification system to operational sites.",
+  "description": "Led eight engineers taking the RFIMS pilot into operation. Managed CI/CD pipelines, deployed infrastructure and troubleshot issues while serving as software Control Account Manager.",
+  "leadershipHighlight": "Led eight engineers and used EVMS to manage the RFIMS software budget, absorbing additional security work without exceeding it.",
   "highlights": [
-    "Directed the engineering work required to turn the development baseline across embedded collection systems and AWS GovCloud into an operational capability.",
-    "Managed the software budget, schedule, and execution plan for an eight-person team using EVMS and Agile Scrum.",
-    "Worked through NIST security controls and audit evidence to obtain Authorization to Operate for deployed systems.",
-    "Coordinated internal teams and customer stakeholders to deliver software capabilities to operational sites.",
-    "Resolved cross-team technical blockers while providing hands-on implementation support for high-priority work."
+    "Configured VPN tunnels and routing on the AWS side of each site connection and designed DNS routing across commercial AWS and AWS GovCloud.",
+    "Defined requirements and reviewed Terraform changes as the team expanded beyond its original Ansible provisioning approach.",
+    "Managed staffing and tracked progress using EVMS. Delivered within budget after taking on additional security responsibilities.",
+    "Led the software work for Authorization to Operate and Authorization to Connect, including interpreting security findings and planning remediation.",
+    "Helped write factory and site acceptance tests and demonstrated how the system met customer requirements."
+  ],
+  "skillDetails": [
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "nodejs",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "react",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "system-architecture",
+      "involvement": "Core"
+    },
+    {
+      "skill": "team-leadership",
+      "involvement": "Core"
+    }
   ],
   "skills": [
-    "agile-scrum",
     "amazon-ec2",
-    "amazon-rds",
     "amazon-route53",
-    "amazon-s3",
     "amazon-vpc",
     "ansible",
     "aws",
-    "bash",
     "code-reviews",
-    "elastic-load-balancing",
+    "continuous-integration",
+    "control-account-management",
     "evms",
     "factory-acceptance-testing",
-    "git",
-    "hcl",
-    "javascript",
-    "mariadb",
-    "nginx",
-    "nist-risk-management-framework",
+    "mentoring",
     "nodejs",
+    "packer",
     "poam-management",
     "python",
     "react",
     "site-acceptance-testing",
-    "sql",
     "stigs",
     "system-architecture",
     "system-hardening",
-    "terraform",
-    "typescript",
-    "unit-testing",
-    "yaml"
+    "team-leadership",
+    "terraform"
   ]
 }

@@ -19,11 +19,18 @@ export interface ExperiencePreviewData {
   title: string;
   organization: string;
   project: string;
+  classification: string;
+  publication: string;
   projectUrl: string;
   additionalInformation: ContentLink[];
   financialScopeIds: string[];
   startDate: string;
   endDate: string;
+  teamSize: string;
+  directReports: string;
+  teamsLed: string;
+  engineersLed: string;
+  leadershipHighlight: string;
   description: string;
   highlights: string[];
   skills: string[];
@@ -87,25 +94,32 @@ const relationLabels = (fieldsMetaData: ExperiencePreviewProps['fieldsMetaData']
   });
 };
 
-const getLinkList = (entry: PreviewEntry, field: string) => {
+const getObjects = (entry: PreviewEntry, field: string): unknown[] => {
   const value = entry.getIn(['data', field]);
   const items =
     value && typeof value === 'object' && 'toArray' in value && typeof value.toArray === 'function'
       ? value.toArray()
       : value;
 
-  return Array.isArray(items) ? items.map(toPlainValue).filter(isContentLink) : [];
+  return Array.isArray(items) ? items.map(toPlainValue) : [];
 };
 
 export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreviewData => ({
   title: getString(entry, 'title'),
   organization: getString(entry, 'organization'),
   project: getString(entry, 'project'),
+  classification: getString(entry, 'classification') || 'Employment',
+  publication: getString(entry, 'publication') || 'Automatic',
   projectUrl: getString(entry, 'projectUrl'),
-  additionalInformation: getLinkList(entry, 'additionalInformation'),
+  additionalInformation: getObjects(entry, 'additionalInformation').filter(isContentLink),
   financialScopeIds: getStringList(entry, 'financialScopeIds'),
   startDate: getString(entry, 'startDate'),
   endDate: getString(entry, 'endDate'),
+  teamSize: getString(entry, 'teamSize'),
+  directReports: getString(entry, 'directReports'),
+  teamsLed: getString(entry, 'teamsLed'),
+  engineersLed: getString(entry, 'engineersLed'),
+  leadershipHighlight: getString(entry, 'leadershipHighlight'),
   description: getString(entry, 'description'),
   highlights: getStringList(entry, 'highlights'),
   skills: getStringList(entry, 'skills'),
@@ -129,7 +143,9 @@ const renderSection = (h: CreateElement, title: string, content: PreviewElement)
   );
 
 const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
-  const organizationAndProject = [data.organization, data.project].filter(Boolean).join(' · ');
+  const organizationAndProject = [data.organization, data.project, data.classification, data.publication]
+    .filter(Boolean)
+    .join(' · ');
   const dateRange = data.startDate
     ? `${formatDate(data.startDate)} to ${data.endDate ? formatDate(data.endDate) : 'Present'}`
     : data.endDate
@@ -201,14 +217,33 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
 
   const h = getCreateElement(window.parent);
   const data = getExperiencePreviewData(entry);
+  const details = getObjects(entry, 'skillDetails');
+  const labels = relationLabels(fieldsMetaData, 'skills', data.skills).map((name, index) => {
+    const detail = details.find(
+      (item) => item && typeof item === 'object' && 'skill' in item && item.skill === data.skills[index],
+    );
+    const value = (key: string) => {
+      if (!detail || typeof detail !== 'object') return '';
+      const field: unknown = Reflect.get(detail, key);
+      return typeof field === 'string' ? field : '';
+    };
+    const start = value('startDate') || data.startDate;
+    const end = value('endDate') || data.endDate;
+    return `${name} · ${value('involvement') || 'Regular'} · ${formatDate(start)} to ${end ? formatDate(end) : 'Present'}`;
+  });
 
   return h(
     'article',
     { className: 'mx-auto max-w-3xl rounded-box bg-base-200 p-6 text-base-content shadow-sm sm:p-8' },
     renderHeader(h, data),
     data.description ? h('p', { className: 'mt-5 leading-relaxed text-base-content/85' }, data.description) : null,
+    data.teamSize ? h('p', null, 'Team size: ', data.teamSize) : null,
+    data.directReports ? h('p', null, 'Direct reports: ', data.directReports) : null,
+    data.teamsLed ? h('p', null, 'Teams led: ', data.teamsLed) : null,
+    data.engineersLed ? h('p', null, 'Engineers led: ', data.engineersLed) : null,
+    data.leadershipHighlight ? h('p', null, 'Leadership highlight: ', data.leadershipHighlight) : null,
     renderHighlights(h, data.highlights),
-    renderBadges(h, 'Skills', relationLabels(fieldsMetaData, 'skills', data.skills)),
+    renderBadges(h, 'Competencies', labels),
     renderLinks(h, 'Primary links', [
       ...(data.organizationUrl ? [{ label: 'Organization', url: data.organizationUrl }] : []),
       ...(data.projectUrl ? [{ label: 'Project homepage', url: data.projectUrl }] : []),

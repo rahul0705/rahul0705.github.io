@@ -15,12 +15,17 @@ export const skillCatalog: Record<SkillId, SkillCatalogEntry> = Object.fromEntri
   }),
 );
 
+export const isTechnical = (id: SkillId) => {
+  const { category } = skillCatalog[id];
+  return category !== 'engineering-practices' && category !== 'leadership';
+};
+
 export const categorizedSkills = skillCategories.map((category) => ({
   ...category,
   skills: skillEntries.filter((entry) => entry.data.category === category.value),
 }));
 
 export const validateSkillIds = (ids: Iterable<string>, context: string): void => {
-  const invalidIds = [...ids].filter((id) => !(id in skillCatalog));
+  const invalidIds = [...ids].filter((id) => !Object.hasOwn(skillCatalog, id));
   if (invalidIds.length > 0) throw new Error(`Unknown skill ID in ${context}: ${[...new Set(invalidIds)].join(', ')}`);
 };

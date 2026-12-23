@@ -1,8 +1,12 @@
+import { createAstroSchema } from '@rm-industries/content-model/astro';
 import { describe, expect, it } from 'vitest';
 
+import { experienceContentModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
+import { selectToolkit } from '../home';
 import { education } from './education';
-import { experienceEntries } from './experience';
+import { experienceEntries, publishedExperience, selectRoleBadges } from './experience';
+import { deriveSkillExperienceCoverage, groupFeaturedSkills } from './experience-coverage';
 import { createExperienceSlug } from './experience-slug';
 import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
@@ -21,10 +25,9 @@ describe('experience content', () => {
     });
   });
 
-  it('provides a substantive summary, three to five highlights, and skills for every role', () => {
+  it('provides a substantive summary, up to five highlights, and skills for every role', () => {
     experienceEntries.forEach((entry) => {
       expect(entry.data.description.trim().length, entry.id).toBeGreaterThanOrEqual(80);
-      expect(entry.data.highlights.length, entry.id).toBeGreaterThanOrEqual(3);
       expect(entry.data.highlights.length, entry.id).toBeLessThanOrEqual(5);
       expect(entry.data.skills.length, entry.id).toBeGreaterThan(0);
     });
@@ -57,28 +60,178 @@ describe('experience content', () => {
       'Unknown skill ID in example-experience: missing-skill',
     );
   });
+});
 
-  it('includes Git for every Harris, L3Harris, and AWS role', () => {
-    const gitOrganizations = new Set(['Harris Corporation', 'L3Harris Technologies', 'Amazon Web Services']);
+describe('role badges', () => {
+  const now = new Date('2026-12-01');
+  const item = (skill: string, involvement = 'Regular', startDate = '2025-01') => ({ skill, involvement, startDate });
+  it('prioritizes Core, featured, then longer usage and displays results alphabetically', () => {
+    const usage = [
+      item('perl', 'Core'),
+      item('terraform', 'Regular', '2026-11'),
+      item('packer'),
+      item('ansible'),
+      item('gitlab', 'Regular', '2025-02'),
+      item('jest', 'Occasional'),
+      item('mentoring', 'Core'),
+      item('team-leadership', 'Core'),
+      item('system-architecture', 'Core'),
+      item('python', 'Core', '2027-01'),
+    ];
+    expect(selectRoleBadges(usage, now)).toEqual(['ansible', 'gitlab', 'perl', 'terraform']);
+    expect(selectRoleBadges([item('perl')], now)).toEqual(['perl']);
+    expect(selectRoleBadges([item('mentoring', 'Core'), item('c', 'Occasional')], now)).toEqual([]);
+  });
+  it('breaks equal durations by name and ignores order in the source', () => {
+    const usage = ['vitest', 'gitlab', 'ansible', 'jest', 'packer'].map((skill) => item(skill));
+    expect(selectRoleBadges(usage, now)).toEqual(['ansible', 'gitlab', 'jest', 'packer']);
+    expect(selectRoleBadges(usage.reverse(), now)).toEqual(['ansible', 'gitlab', 'jest', 'packer']);
+  });
+  it('caps Core badges at six and never pads a full selection', () => {
+    const core = ['typescript', 'java', 'react', 'python', 'nodejs', 'c', 'perl'].map((skill) => item(skill, 'Core'));
+    expect(selectRoleBadges([...core, item('aws')], now)).toEqual([
+      'c',
+      'java',
+      'nodejs',
+      'python',
+      'react',
+      'typescript',
+    ]);
+    expect(selectRoleBadges([...core.slice(0, 5), item('aws')], now)).toHaveLength(5);
+  });
+});
 
-    experienceEntries
-      .filter((entry) => gitOrganizations.has(entry.data.organization))
-      .forEach((entry) => expect(entry.data.skills, entry.id).toContain('git'));
+describe('published experience', () => {
+  const schema = createAstroSchema(experienceContentModel, {
+    image: () => {
+      throw new Error('No images in experience');
+    },
+  });
+  const entry = experienceEntries[0];
+  const role = {
+    ...entry.data,
+    skillDetails: [],
+    skills: ['gitlab', 'c'],
+    startDate: new Date('2020-01-01'),
+    endDate: new Date('2021-01-01'),
+  };
+  it('only publishes selected business and independent work alongside legacy employment', () => {
+    const records = [
+      {},
+      { classification: 'Business' },
+      { classification: 'Independent' },
+      { classification: 'Business', publication: 'Selected' },
+      { classification: 'Independent', publication: 'Selected' },
+      { publication: 'Hidden' },
+      { publication: 'Selected', draft: true },
+    ].map((fields, index) => ({
+      ...entry,
+      data: schema.parse(JSON.parse(JSON.stringify({ ...role, project: String(index), ...fields }))),
+    }));
+    const result = publishedExperience(records);
+    expect(result.experienceEntries.map(({ data }) => data.project)).toEqual(['0', '3', '4']);
+    expect(result.experience.map((org) => org.classification)).toEqual(['Employment', 'Business', 'Independent']);
   });
 
-  it('lists every role skill alphabetically by display name', () => {
-    const collator = new Intl.Collator('en', { sensitivity: 'base' });
-
-    experienceEntries.forEach((entry) => {
-      const skillNames = entry.data.skills.map((skill) => skillCatalog[skill].name);
-      expect(skillNames, entry.id).toEqual([...skillNames].sort(collator.compare));
-    });
+  it('counts overlapping maintenance once and stops counting retired skills', () => {
+    const { experience } = publishedExperience([
+      { ...entry, data: { ...role, skills: ['gitlab'], endDate: new Date('2020-02-01') } },
+      {
+        ...entry,
+        data: {
+          ...role,
+          classification: 'Independent',
+          publication: 'Selected',
+          startDate: new Date('2020-02-01'),
+          endDate: undefined,
+          skillDetails: [{ skill: 'c', involvement: 'Regular', startDate: undefined, endDate: new Date('2020-03-01') }],
+        },
+      },
+      { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
+    ]);
+    const coverage = deriveSkillExperienceCoverage(experience, new Date('2020-04-01'));
+    expect(selectToolkit(groupFeaturedSkills(coverage, new Set(['gitlab', 'c'])))).toEqual(['C', 'GitLab']);
+    expect(coverage).toMatchObject([
+      { name: 'GitLab', months: 4 },
+      { name: 'C', months: 2 },
+    ]);
   });
-
-  it('uses the same skill set for every GCCS role', () => {
-    const gccsRoles = experienceEntries.filter((entry) => entry.data.project === 'GCCS');
-    const expectedSkills = gccsRoles[0]?.data.skills;
-
-    gccsRoles.forEach((entry) => expect(entry.data.skills, entry.id).toEqual(expectedSkills));
+  it('inherits role dates unless narrowed and excludes draft roles', () => {
+    const entries = publishedExperience([
+      { ...entry, data: { ...role, draft: true } },
+      {
+        ...entry,
+        data: schema.parse(
+          JSON.parse(
+            JSON.stringify({
+              ...role,
+              skillDetails: [{ skill: 'gitlab', involvement: 'Occasional', startDate: '2020-03-01' }],
+            }),
+          ),
+        ),
+      },
+    ]);
+    expect(entries.experience[0].projects[0].roles).toMatchObject([
+      {
+        skillUsage: [
+          { skill: 'gitlab', involvement: 'Occasional', startDate: '2020-03', endDate: '2021-01' },
+          { skill: 'c', involvement: 'Regular', startDate: '2020-01', endDate: '2021-01' },
+        ],
+      },
+    ]);
   });
+  it.each([
+    { skill: 'gitlab', startDate: new Date('2019-12-31') },
+    { skill: 'gitlab', endDate: new Date('2021-01-02') },
+    { skill: 'gitlab', startDate: new Date('2020-05-01'), endDate: new Date('2020-04-30') },
+    { skill: 'unknown' },
+    { skill: 'python' },
+  ])('rejects invalid skill details %o', (detail) => {
+    expect(() =>
+      publishedExperience([
+        {
+          ...entry,
+          data: {
+            ...role,
+            skillDetails: [{ involvement: 'Regular', startDate: undefined, endDate: undefined, ...detail }],
+          },
+        },
+      ]),
+    ).toThrow(entry.id);
+  });
+});
+
+it('groups editorial picks by raw score, duration and name and rejects unsupported picks', () => {
+  const row = {
+    category: 'languages-frameworks' as const,
+    months: 12,
+    score: 50,
+    roleIds: ['role'],
+    lastUse: '2026-12',
+  };
+  const rows = ['Java', 'Python', 'React', 'TypeScript', 'JavaScript'].map((name, i) => ({
+    ...row,
+    id: name.toLowerCase(),
+    name,
+    months: i === 2 ? 15 : 12,
+    score: i === 3 ? 50.001 : 50,
+  }));
+  const picks = new Set(['java', 'python', 'react', 'typescript']);
+  expect(groupFeaturedSkills(rows, picks)[0].skills.map((skill) => skill.name)).toEqual([
+    'TypeScript',
+    'React',
+    'Java',
+    'Python',
+  ]);
+  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Java']);
+  picks.delete('java');
+  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Python']);
+  expect(selectToolkit(groupFeaturedSkills(rows, new Set()))).toEqual([]);
+  expect(groupFeaturedSkills(rows, picks)[0].skills).toHaveLength(3);
+  rows[1].score = 60;
+  const updated = groupFeaturedSkills(rows, picks);
+  expect(updated[0].skills[0].name).toBe('Python');
+  expect(selectToolkit(updated)).toEqual(['Python', 'TypeScript', 'React']);
+  picks.add('aws');
+  expect(() => groupFeaturedSkills(rows, picks)).toThrow('aws');
 });

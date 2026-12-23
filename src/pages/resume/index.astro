@@ -10,7 +10,7 @@ import ResumePrintView from '../../components/resume/ResumePrintView.astro';
 import Container from '../../components/ui/Container.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import SocialIcon from '../../components/ui/SocialIcon.astro';
-import { experienceSkillCoverage, resume } from '../../data/resume';
+import { expertise, resume } from '../../data/resume';
 import { Mail } from '@lucide/astro';
 
 const profiles = resume.basics.profiles.filter((profile) => profile.network && profile.url);
@@ -71,10 +71,17 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
       )}
 
       <div class="grid gap-16">
+        {resume.leadership.length > 0 && (
+          <section aria-labelledby="leadership">
+            <h2 class="text-2xl font-bold tracking-tight" id="leadership">Technical leadership and delivery</h2>
+            <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
+          </section>
+        )}
+        <ExperienceSkillCoverage groups={expertise} />
+        <ResumeSkillGroups title="Currently exploring" groups={resume.interests} />
         <ExperienceTimeline title="Experience" companies={resume.experience} />
-        <ExperienceSkillCoverage skills={experienceSkillCoverage} />
+        {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}
         <ResumeSkillGroups groups={resume.skills} />
-        <ResumeSkillGroups title="Interests" groups={resume.interests} />
         <ResumeTimeline title="Education" items={resume.education} type="education" />
         <ResumeAwards awards={resume.awards} />
       </div>

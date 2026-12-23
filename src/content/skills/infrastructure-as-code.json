@@ -1,0 +1,5 @@
+{
+  "name": "Infrastructure as Code",
+  "category": "engineering-practices",
+  "description": "Define, review and reproduce infrastructure through versioned code."
+}

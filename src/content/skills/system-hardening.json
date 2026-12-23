@@ -1,5 +1,5 @@
 {
   "name": "System Hardening",
-  "category": "security-compliance",
+  "category": "engineering-practices",
   "description": "Reduction of system attack surface through secure configuration."
 }

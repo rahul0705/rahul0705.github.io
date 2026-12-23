@@ -15,16 +15,23 @@
   ],
   "startDate": "2016-04-01",
   "endDate": "2016-09-01",
-  "description": "Led a performance-improvement study for NOAA's Geostationary Operational Environmental Satellites (GOES), specifically the GOES-R Series ground system developed under a contract valued at up to $1.833 billion. Prototyped a segmentation approach for its Oracle Coherence data grid that reduced average CPU utilization by a factor of 10 and demonstrated a path to support additional algorithm processing on existing infrastructure.",
-  "highlights": [
-    "Profiled CPU and memory utilization in the Oracle Coherence-based Data Fabric.",
-    "Prototyped data segmentation by query name to reduce the amount of data held by each segment.",
-    "Reduced average CPU utilization by a factor of 10 in the prototype, as documented in the GOES-R algorithm study.",
-    "Established an implementation path for adding processing capacity without expanding the existing infrastructure."
+  "description": "Implemented a Java prototype that partitioned the GOES-R ground system’s Oracle Coherence data grid. The study measured a tenfold reduction in average CPU utilization.",
+  "highlights": [],
+  "skillDetails": [
+    {
+      "skill": "java",
+      "involvement": "Core"
+    },
+    {
+      "skill": "oracle-coherence",
+      "involvement": "Core"
+    },
+    {
+      "skill": "performance-optimization",
+      "involvement": "Core"
+    }
   ],
   "skills": [
-    "clear-case",
-    "git",
     "java",
     "oracle-coherence",
     "performance-optimization"

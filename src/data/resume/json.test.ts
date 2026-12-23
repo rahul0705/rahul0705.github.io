@@ -2,10 +2,11 @@ import resumeSchema from '@jsonresume/schema';
 import { describe, expect, it } from 'vitest';
 
 import { resumeJson } from './index';
+import { interests } from './interests';
 
 describe('JSON Resume serialization', () => {
   it('includes the configured interests', () => {
-    expect(resumeJson.interests).toEqual([]);
+    expect(resumeJson.interests).toEqual(interests);
   });
 
   it('conforms to the official JSON Resume schema', () => {
@@ -17,4 +18,44 @@ describe('JSON Resume serialization', () => {
 
     expect(validation).toEqual({ errors: null, valid: true });
   });
+});
+
+it('links featured evidence to exported roles while retaining keyword groups', () => {
+  const roles = [...resumeJson.work, ...resumeJson.projects].map((role) => role.id);
+  expect(resumeJson.skillEvidence.some((skill) => skill.featured)).toBe(true);
+  for (const skill of resumeJson.skillEvidence) {
+    expect(resumeJson.skills[0].keywords).toContain(skill.name);
+    expect(skill.months).toBeGreaterThan(0);
+    expect(skill.lastUse).toMatch(/^\d{4}-\d{2}$/);
+    expect(skill.roleIds.length).toBeGreaterThan(0);
+    for (const id of skill.roleIds) expect(roles).toContain(id);
+  }
+});
+
+it('retains the overlapping AWS and part-time RFIMS roles and their May transition', () => {
+  expect(resumeJson.work).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ position: 'Software Development Engineer', startDate: '2021-08', endDate: '2024-05' }),
+      expect.objectContaining({
+        position: 'Senior Cloud Software Engineer',
+        startDate: '2021-09',
+        endDate: '2024-05',
+        summary: expect.stringContaining('part-time'),
+      }),
+      expect.objectContaining({
+        position: 'Cloud Infrastructure Engineer and Deputy Lead',
+        startDate: '2024-05',
+        endDate: '2025-06',
+      }),
+    ]),
+  );
+});
+
+it('exports evidence beyond featured skills and curated badges', () => {
+  const gccs = resumeJson.work.find((role) => role.position === 'Support Services Systems Lead');
+  expect(resumeJson.skillEvidence.map((skill) => skill.name)).toEqual(expect.arrayContaining(['TCP/IP', 'AWS KMS']));
+  expect(gccs?.skills).toEqual(expect.arrayContaining(['System Architecture', 'Team Leadership']));
+  expect(
+    resumeJson.skillEvidence.some(({ category }) => category === 'engineering-practices' || category === 'leadership'),
+  ).toBe(false);
 });

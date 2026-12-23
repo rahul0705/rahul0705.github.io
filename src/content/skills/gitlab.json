@@ -1,0 +1,7 @@
+{
+  "name": "GitLab",
+  "category": "delivery-automation",
+  "description": "Administer GitLab and automate builds, tests and deployments.",
+  "href": "https://docs.gitlab.com/",
+  "featured": true
+}

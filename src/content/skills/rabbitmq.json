@@ -1,7 +1,0 @@
-{
-  "name": "RabbitMQ",
-  "category": "data-messaging",
-  "description": "Messaging Queue",
-  "href": "https://www.rabbitmq.com/",
-  "trackExperienceCoverage": true
-}

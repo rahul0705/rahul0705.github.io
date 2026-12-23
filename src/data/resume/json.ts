@@ -9,8 +9,10 @@ import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
 
 interface ResumeJsonInput {
+  leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
+  independentProjects?: ExperienceOrganization[];
   education: EducationEntry[];
   skillGroups: SkillGroup[];
   recognitions: Recognition[];
@@ -19,14 +21,17 @@ interface ResumeJsonInput {
 }
 
 export const toResumeJson = ({
+  leadership = [],
   basics,
   experience,
+  independentProjects = [],
   education,
   skillGroups,
   recognitions,
   experienceSkillCoverage,
   interests,
 }: ResumeJsonInput) => ({
+  leadership,
   basics: {
     name: basics.name,
     label: basics.label,
@@ -37,6 +42,7 @@ export const toResumeJson = ({
   work: experience.flatMap((organization) =>
     organization.projects.flatMap((project) =>
       project.roles.map((role) => ({
+        id: role.id,
         name: organization.name,
         position: role.title,
         url: organization.href,
@@ -48,11 +54,31 @@ export const toResumeJson = ({
       })),
     ),
   ),
+  projects: independentProjects.flatMap((org) =>
+    org.projects.flatMap((project) =>
+      project.roles.map((role) => ({
+        id: role.id,
+        name: project.name,
+        entity: org.name,
+        roles: [role.title],
+        url: project.href,
+        startDate: role.startDate,
+        endDate: role.endDate,
+        description: role.description,
+        highlights: role.highlights,
+        keywords: role.skills?.map((skill) => skillCatalog[skill].name),
+      })),
+    ),
+  ),
   education: education.map((entry) => ({
     institution: entry.title,
     url: entry.href,
     area: entry.subtitle,
     endDate: entry.endDate,
+  })),
+  skillEvidence: experienceSkillCoverage.map((skill) => ({
+    ...skill,
+    featured: Boolean(skillCatalog[skill.id].featured),
   })),
   skills: [
     { name: 'Programming and tooling', keywords: experienceSkillCoverage.map((skill) => skill.name) },

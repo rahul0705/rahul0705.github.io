@@ -1,16 +1,20 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import type { ContentLink } from '../../lib/content-link';
+import { monthIndex } from './experience-coverage';
 import { type FinancialScopeId, validateFinancialScopeIds } from './financial-scopes';
-import { type SkillId, validateSkillIds } from './skills';
+import { isTechnical, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
 export interface ExperienceRole {
+  id?: string;
   title: string;
   startDate?: string;
   endDate?: string;
   description?: string;
   highlights?: string[];
+  badges?: SkillId[];
   skills?: SkillId[];
+  skillUsage?: { skill: SkillId; involvement: string; startDate: string; endDate?: string }[];
 }
 
 export interface ExperienceProject {
@@ -22,6 +26,7 @@ export interface ExperienceProject {
 }
 
 export interface ExperienceOrganization {
+  classification?: string;
   name: string;
   href?: string;
   projects: ExperienceProject[];
@@ -31,16 +36,71 @@ type ExperienceEntry = CollectionEntry<'experience'>;
 
 const toResumeMonth = (date: Date) => date.toISOString().slice(0, 7);
 
+export const referenceMonth = new Date();
+
+export function selectRoleBadges(usage: NonNullable<ExperienceRole['skillUsage']>, asOf: Date) {
+  const current = asOf.getUTCFullYear() * 12 + asOf.getUTCMonth();
+  const byName = (a: SkillId, b: SkillId) => skillCatalog[a].name.localeCompare(skillCatalog[b].name, 'en');
+  const candidates = usage
+    .filter(
+      ({ skill, involvement, startDate }) =>
+        isTechnical(skill) && involvement !== 'Occasional' && monthIndex(startDate) <= current,
+    )
+    .map(({ skill, involvement, startDate, endDate }) => ({
+      skill,
+      core: involvement === 'Core',
+      featured: !!skillCatalog[skill].featured,
+      months: Math.min(current, endDate ? monthIndex(endDate) : current) - monthIndex(startDate) + 1,
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.core) - Number(a.core) ||
+        Number(b.featured) - Number(a.featured) ||
+        b.months - a.months ||
+        byName(a.skill, b.skill),
+    );
+  // Keep up to six Core items. Use Regular items only to fill the first four slots.
+  return candidates
+    .filter(({ core }, index) => index < 6 && (core || index < 4))
+    .map(({ skill }) => skill)
+    .sort(byName);
+}
+
 const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   validateSkillIds(entry.data.skills, entry.id);
+  const details = new Map((entry.data.skillDetails ?? []).map((detail) => [detail.skill, detail]));
+  if (
+    details.size !== (entry.data.skillDetails?.length ?? 0) ||
+    [...details.keys()].some((skill) => !entry.data.skills.includes(skill))
+  ) {
+    throw new Error(`Expected unique details for selected skills in ${entry.id}`);
+  }
+
+  const skillUsage = entry.data.skills.map((skill) => {
+    const detail = details.get(skill);
+    const start = detail?.startDate ?? entry.data.startDate;
+    const end = detail?.endDate ?? entry.data.endDate;
+    if (start < entry.data.startDate || (end && (end < start || (entry.data.endDate && end > entry.data.endDate))))
+      throw new Error(`Invalid dates for ${skill} in ${entry.id}`);
+    return {
+      skill,
+      involvement: detail?.involvement ?? 'Regular',
+      startDate: toResumeMonth(start),
+      endDate: end ? toResumeMonth(end) : undefined,
+    };
+  });
+  const badges = selectRoleBadges(skillUsage, referenceMonth);
 
   return {
+    id: entry.id,
     title: entry.data.title,
     startDate: toResumeMonth(entry.data.startDate),
     endDate: entry.data.endDate ? toResumeMonth(entry.data.endDate) : undefined,
     description: entry.data.description,
     highlights: entry.data.highlights,
     skills: entry.data.skills,
+    badges,
+    skillUsage,
   };
 };
 
@@ -55,9 +115,13 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
   const organizations: ExperienceOrganization[] = [];
 
   for (const entry of [...entries].sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime())) {
-    let organization = organizations.find((candidate) => candidate.name === entry.data.organization);
+    const classification = entry.data.classification ?? 'Employment';
+    let organization = organizations.find(
+      (candidate) => candidate.name === entry.data.organization && candidate.classification === classification,
+    );
     if (!organization) {
       organization = {
+        classification,
         name: entry.data.organization,
         href: entry.data.organizationUrl,
         projects: [],
@@ -94,6 +158,19 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
   return organizations;
 };
 
-export const experienceEntries = await getCollection('experience');
-export const experienceFinancialScopeIds = financialScopeIdsFromEntries(experienceEntries);
-export const experience = groupExperienceEntries(experienceEntries);
+export const publishedExperience = (entries: ExperienceEntry[]) => {
+  const published = entries.filter(
+    ({ data }) =>
+      !data.draft &&
+      (data.publication === 'Selected' ||
+        ((data.publication ?? 'Automatic') === 'Automatic' && (data.classification ?? 'Employment') === 'Employment')),
+  );
+  return {
+    experienceEntries: published,
+    experienceFinancialScopeIds: financialScopeIdsFromEntries(published),
+    experience: groupExperienceEntries(published),
+  };
+};
+export const { experienceEntries, experienceFinancialScopeIds, experience } = publishedExperience(
+  await getCollection('experience'),
+);

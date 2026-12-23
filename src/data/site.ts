@@ -26,6 +26,7 @@ export const getSiteStats = async () => {
       label: 'Program scale',
       value: formatFinancialScope(totalFinancialScope(experienceFinancialScopeIds, financialScopes)),
     },
+    ...(resume.engineersLed ? [{ label: 'Engineers led', value: resume.engineersLed }] : []),
     { label: 'Published articles', value: `${publishedPosts.length}` },
   ];
 };

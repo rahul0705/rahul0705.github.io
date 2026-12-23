@@ -1,7 +1,0 @@
-{
-  "name": "PostgreSQL",
-  "category": "data-messaging",
-  "description": "Open-source relational database.",
-  "href": "https://www.postgresql.org/",
-  "trackExperienceCoverage": true
-}

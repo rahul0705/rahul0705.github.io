@@ -26,7 +26,7 @@ const stats = await getSiteStats();
     secondaryHref="/blog"
     secondaryLabel="Read Articles"
   />
-  <Highlights items={stats} />
+  <Highlights items={stats} columns={stats.length === 4 ? 4 : 3} />
   <FeaturedPosts {...home.recentArticles} />
   <AboutSection {...home.about} />
   <ToolkitSection {...home.toolkit} />

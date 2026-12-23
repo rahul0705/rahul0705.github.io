@@ -7,6 +7,8 @@ const data = {
   title: 'Software Engineer',
   organization: 'L3Harris Technologies',
   project: 'WxConnect',
+  classification: 'Business',
+  publication: 'Selected',
   projectUrl: 'https://example.com/project',
   additionalInformation: [
     { label: 'Example contract', url: 'https://example.com/contract' },
@@ -15,6 +17,11 @@ const data = {
   financialScopeIds: ['rfims-development'],
   startDate: '2014-01-01',
   endDate: '2016-04-01',
+  teamSize: '~10',
+  directReports: '4',
+  teamsLed: '2',
+  engineersLed: '8+',
+  leadershipHighlight: 'Guided the team.',
   description: 'Built satellite data-recovery systems.',
   highlights: ['Recovered GOES data.', 'Recovered Himawari data.'],
   skills: ['c', 'flask'],
@@ -77,10 +84,10 @@ describe('Sveltia experience preview', () => {
       type: 'article',
       props: { className: expect.stringContaining('bg-base-200') },
     });
-    expect(rendered).toContain('L3Harris Technologies · WxConnect');
+    expect(rendered).toContain('L3Harris Technologies · WxConnect · Business · Selected');
     expect(rendered).toContain('Jan 2014 to Apr 2016');
     expect(rendered).toContain('Recovered GOES data.');
-    expect(rendered).toContain('Flask');
+    expect(rendered).toContain('Flask · Regular · Jan 2014 to Apr 2016');
     expect(rendered).toContain('RFIMS Development');
     expect(rendered).toContain('https://example.com');
     expect(rendered).toContain('Project homepage');
@@ -107,7 +114,7 @@ describe('Sveltia experience preview', () => {
     const rendered = JSON.stringify(renderExperiencePreview(props));
 
     expect(rendered).toContain('L3Harris Technologies');
-    expect(rendered).not.toContain(' · ');
+    expect(rendered).toContain('L3Harris Technologies · Employment · Automatic');
     expect(rendered).not.toContain('Highlights');
     expect(rendered).not.toContain('Skills');
     expect(rendered).not.toContain('Primary links');

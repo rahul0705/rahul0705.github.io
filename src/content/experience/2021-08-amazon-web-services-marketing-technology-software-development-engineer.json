@@ -5,52 +5,86 @@
   "project": "Marketing Technology",
   "startDate": "2021-08-01",
   "endDate": "2024-05-03",
-  "description": "Developed a self-service marketing platform that helped AWS teams measure campaign impact, iterate faster, and create more precise customer communications. Improved the product's usability and extensibility while becoming the team's subject-matter expert for React and its internal CI/CD system.",
+  "description": "Developed a self-service marketing platform across React, TypeScript and Java microservices. Became the team’s subject-matter expert for React and CI/CD and regularly served as Scrum Master.",
   "highlights": [
-    "Led major UI and UX refactoring efforts and served as the team's subject-matter expert for React and the internal CI/CD system, guiding implementation and delivery practices across the team.",
-    "Integrated the platform with an internal budget-approval system to connect campaign planning with financial authorization.",
-    "Integrated customer-segment selection into the workflow, enabling marketers to build more precise campaign audiences.",
-    "Built and tested Java and TypeScript features using AWS CDK, React, and Cypress."
+    "Introduced reusable components and shared React Query patterns while delivering new features.",
+    "Extended Smithy code generation from Java servers to TypeScript clients after uncovering a date serialization defect.",
+    "Linked campaigns to customer segments and built the frontend and backend integration with a separate budget approval tool.",
+    "Standardized pipeline configuration through shared components, established an 85% code coverage threshold and introduced UI testing with Cypress and React Testing Library.",
+    "Built CloudWatch dashboards with AWS CDK and contributed a log query improvement to the open-source monitoring library."
+  ],
+  "skillDetails": [
+    {
+      "skill": "amazon-kinesis",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "cdk",
+      "involvement": "Core"
+    },
+    {
+      "skill": "aws-lambda",
+      "involvement": "Core"
+    },
+    {
+      "skill": "aws-step-functions",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "continuous-integration",
+      "involvement": "Core"
+    },
+    {
+      "skill": "java",
+      "involvement": "Core"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "react",
+      "involvement": "Core"
+    },
+    {
+      "skill": "typescript",
+      "involvement": "Core"
+    },
+    {
+      "skill": "ui-ux",
+      "involvement": "Core"
+    }
   ],
   "skills": [
     "agile-scrum",
-    "amazon-api-gateway",
-    "amazon-athena",
     "amazon-cloud-watch",
     "amazon-dynamo-db",
-    "amazon-event-bridge",
     "amazon-kinesis",
-    "amazon-open-search-service",
-    "amazon-s3",
-    "amazon-sns",
-    "amazon-sqs",
     "aws",
-    "aws-code-build",
-    "aws-code-pipeline",
-    "aws-glue",
-    "aws-iam",
+    "cdk",
     "aws-lambda",
     "aws-step-functions",
-    "aws-waf",
-    "cdk",
-    "code-coverage",
     "continuous-integration",
-    "css",
     "cypress",
-    "git",
-    "integration-testing",
     "java",
-    "javascript",
     "jest",
     "junit",
     "mockito",
-    "nodejs",
     "python",
     "react",
     "react-testing-library",
+    "smithy",
     "typescript",
-    "ui-ux",
-    "unit-testing",
-    "yaml"
+    "ui-ux"
+  ],
+  "additionalInformation": [
+    {
+      "label": "CloudWatch log query contribution",
+      "url": "https://github.com/cdklabs/cdk-monitoring-constructs/pull/86"
+    }
   ]
 }
