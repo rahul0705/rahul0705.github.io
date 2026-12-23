@@ -66,6 +66,19 @@ export const experienceContentModel = defineModel({
       label: 'Resume summary',
       multiline: true,
     },
+    teamSize: { kind: 'string', label: 'Team size', help: 'Use 8, ~8 or 8+. Leave blank if unconfirmed.' },
+    directReports: { kind: 'string', label: 'Direct reports', help: 'Use 8, ~8 or 8+. Leave blank if unconfirmed.' },
+    teamsLed: { kind: 'string', label: 'Teams led', help: 'Use 8, ~8 or 8+. Leave blank if unconfirmed.' },
+    engineersLed: {
+      kind: 'string',
+      label: 'Engineers led',
+      help: 'Use 8, ~8 or 8+. Count concurrent engineers only, excluding yourself.',
+    },
+    leadershipHighlight: {
+      kind: 'string',
+      label: 'Leadership highlight',
+      help: 'One verified example of direction, delivery or developing people.',
+    },
     highlights: {
       kind: 'list',
       default: [],

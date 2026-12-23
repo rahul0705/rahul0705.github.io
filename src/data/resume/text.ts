@@ -7,6 +7,7 @@ import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
 
 interface ResumeTextInput {
+  leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
   education: EducationEntry[];
@@ -134,6 +135,7 @@ const experienceEntries = (experience: ExperienceOrganization[]) =>
     .sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
 
 export const toResumeText = ({
+  leadership = [],
   basics,
   experience,
   education,
@@ -171,6 +173,10 @@ export const toResumeText = ({
     basics.name,
     basics.label,
     contact.join('\n'),
+    section(
+      'TECHNICAL LEADERSHIP AND DELIVERY',
+      leadership.map((line) => '- ' + line),
+    ),
     section('EXPERIENCE', experienceContent),
     section('EDUCATION', educationContent),
     section('SKILLS', skillContent),
@@ -182,6 +188,7 @@ export const toResumeText = ({
 };
 
 export const toResumeMarkdown = ({
+  leadership = [],
   basics,
   experience,
   education,
@@ -228,6 +235,10 @@ export const toResumeMarkdown = ({
     `# ${basics.name}`,
     basics.label,
     wrapMarkdown(contact.join(' | ')),
+    section(
+      '## Technical leadership and delivery',
+      leadership.map((line) => wrapMarkdown(line, '- ', '  ')),
+    ),
     section('## Experience', experienceContent),
     section('## Education', educationContent),
     section('## Skills', skillContent),

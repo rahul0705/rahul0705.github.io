@@ -99,3 +99,19 @@ for (const width of [320, 375, 390, 640, 768, 820, 1024]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`leadership scope fits the homepage and resume at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(sitePath('/'));
+    await expect(page.getByText('Engineers led', { exact: true })).toBeVisible();
+    await expect(page.getByText('30+', { exact: true })).toBeVisible();
+    await page.goto(sitePath('/resume/'));
+    const leadership = page.getByRole('region', { name: 'Technical leadership and delivery' });
+    await expect(leadership.getByRole('listitem')).toHaveCount(3);
+    await expect(leadership).toContainText('EVMS');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByRole('heading', { name: 'Technical leadership and delivery' })).toBeVisible();
+  });
+}
