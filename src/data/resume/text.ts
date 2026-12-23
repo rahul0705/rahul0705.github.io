@@ -1,3 +1,5 @@
+import { slug } from 'github-slugger';
+
 import { siteURL } from '../../lib/site-url';
 import type { Recognition } from './awards';
 import type { ResumeBasics } from './basics';
@@ -7,6 +9,7 @@ import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
 
 interface ResumeTextInput {
+  expertise?: typeof import('./index').expertise;
   leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
@@ -136,6 +139,7 @@ const experienceEntries = (experience: ExperienceOrganization[]) =>
     .sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
 
 export const toResumeText = ({
+  expertise = [],
   leadership = [],
   basics,
   experience,
@@ -179,6 +183,18 @@ export const toResumeText = ({
       'TECHNICAL LEADERSHIP AND DELIVERY',
       leadership.map((line) => '- ' + line),
     ),
+    section(
+      'TECHNICAL EXPERTISE',
+      expertise.map((group) =>
+        [
+          group.name,
+          ...group.skills.map(
+            (skill) =>
+              `${skill.name}: ${skill.level}, ${skill.duration} — ${[...new Set(skill.references.map((ref) => ref.project))].join(', ')}`,
+          ),
+        ].join('\n'),
+      ),
+    ),
     section('EXPERIENCE', experienceContent(experience)),
     section('SELECTED INDEPENDENT PROJECTS', experienceContent(independentProjects)),
     section('EDUCATION', educationContent),
@@ -190,6 +206,7 @@ export const toResumeText = ({
 };
 
 export const toResumeMarkdown = ({
+  expertise = [],
   leadership = [],
   basics,
   experience,
@@ -199,6 +216,12 @@ export const toResumeMarkdown = ({
   recognitions,
   interests,
 }: ResumeTextInput) => {
+  const anchors = new Map(
+    experienceEntries([...experience, ...independentProjects]).map(({ role, project }) => [
+      role.id,
+      slug(`${role.title}: ${project} (${formatYearPeriod(role)})`.trim()),
+    ]),
+  );
   const contact = [
     basics.email && `[${basics.email}](mailto:${basics.email})`,
     basics.url && `[${basics.url}](${basics.url})`,
@@ -243,6 +266,22 @@ export const toResumeMarkdown = ({
     section(
       '## Technical leadership and delivery',
       leadership.map((line) => wrapMarkdown(line, '- ', '  ')),
+    ),
+    section(
+      '## Technical expertise',
+      expertise.map(
+        (group) =>
+          `### ${group.name}\n\n` +
+          group.skills
+            .map((skill) =>
+              wrapMarkdown(
+                `${skill.name}: ${skill.level}, ${skill.duration} — ${skill.references.map((ref) => `[${ref.project}](#${anchors.get(ref.id)})`).join(', ')}`,
+                '- ',
+                '  ',
+              ),
+            )
+            .join('\n'),
+      ),
     ),
     section('## Experience', experienceContent(experience)),
     section('## Selected Independent Projects', experienceContent(independentProjects)),

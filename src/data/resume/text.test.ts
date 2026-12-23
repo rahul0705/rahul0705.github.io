@@ -27,3 +27,10 @@ describe('resume text serializations', () => {
     expect(new Set(experienceHeadings).size).toBe(experienceHeadings.length);
   });
 });
+
+it('gives project evidence for featured familiarity without numeric scores', () => {
+  for (const output of [resumeText, resumeMarkdown]) {
+    expect(output).toMatch(/TypeScript: (Extensive|Strong|Established|Developing|Limited), \d+[ym]/);
+  }
+  expect(resumeMarkdown).toMatch(/\[.+?\]\(#.+?\)/);
+});

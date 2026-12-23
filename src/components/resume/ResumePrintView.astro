@@ -1,6 +1,6 @@
 ---
 import { sitePath } from '../../lib/site-url';
-import { resume } from '../../data/resume';
+import { expertise, resume } from '../../data/resume';
 import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
 import { skillCatalog } from '../../data/resume/skills';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
@@ -22,6 +22,7 @@ const experienceSections = [
   { id: 'experience', title: 'Experience', roles: printRoles(resume.experience) },
   { id: 'projects', title: 'Selected Independent Projects', roles: printRoles(resume.independentProjects) },
 ];
+const roleNumbers = new Map(experienceSections.flatMap(section=>section.roles).map(({role},index)=>[role.id,index+1]));
 const financialScopes = await getFinancialScopeCatalog();
 
 const formatDate = (value?: string) =>
@@ -76,12 +77,34 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
       <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
     </section>
   )}
+  {expertise.length > 0 && (
+    <section aria-labelledby="print-expertise">
+      <h2 id="print-expertise">Technical expertise</h2>
+      <div class="print-expertise">
+        {expertise.map(group => (
+          <div>
+            <h3>{group.name}</h3>
+            {group.skills.map(skill => (
+              <div class="print-skill">
+                <strong>{skill.name}</strong>
+                <span class="familiarity" aria-label={skill.level}>
+                  <span style={{width: `${skill.score}%`}}></span>
+                </span>
+                <span>{skill.duration}</span>
+                <span>[{skill.references.map(ref=>roleNumbers.get(ref.id)).sort((a,b)=>Number(a)-Number(b)).join(', ')}]</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
   {experienceSections.map(({ id, title, roles }) => roles.length > 0 && (
     <section aria-labelledby={`print-${id}-heading`}>
     <h2 id={`print-${id}-heading`}>{title}</h2>
     {roles.map(({ company, project, role }) => (
       <article class="resume-print-entry print-avoid-break">
-        <h3>{role.title}</h3>
+        <h3>[{roleNumbers.get(role.id)}] {role.title}</h3>
         <p class="resume-print-meta">
           <strong>{company.name}</strong> - {
             project.href ? (

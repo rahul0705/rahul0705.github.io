@@ -63,11 +63,13 @@ test('the resume has a compact print presentation', async ({ page }) => {
   assert('work' in resume && Array.isArray(resume.work), 'Expected resume work entries');
   assert('education' in resume && Array.isArray(resume.education), 'Expected resume education entries');
   assert('awards' in resume && Array.isArray(resume.awards), 'Expected resume award entries');
-  const printEntryCount = resume.work.length + resume.education.length + resume.awards.length;
+  assert('projects' in resume && Array.isArray(resume.projects));
+  const printEntryCount = resume.work.length + resume.projects.length + resume.education.length + resume.awards.length;
   await page.emulateMedia({ media: 'print' });
 
   await expect(page.locator('[data-resume-page]')).toBeHidden();
   await expect(page.locator('.resume-print')).toBeVisible();
+  await expect(page.locator('.resume-print .familiarity')).toHaveCount(await page.locator('[role=meter]').count());
   await expect(page.locator('.resume-print-entry')).toHaveCount(printEntryCount);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
@@ -81,6 +83,10 @@ test('resume text endpoints provide plain text and Markdown', async ({ request }
   expect(await plainText.text()).toContain('EXPERIENCE');
   expect(markdown.headers()['content-type']).toContain('text/markdown');
   expect(await markdown.text()).toContain('## Experience');
+  for (const output of [await markdown.text(), await plainText.text()]) {
+    expect(output).toMatch(/TypeScript: .+?, \d+[ym]/);
+    if (!('interests' in exploring) || !exploring.interests.length) expect(output).not.toMatch(/currently exploring/i);
+  }
 });
 
 test('resume role skills retain their documentation links and descriptions', async ({ page }) => {

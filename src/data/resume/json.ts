@@ -42,6 +42,7 @@ export const toResumeJson = ({
   work: experience.flatMap((organization) =>
     organization.projects.flatMap((project) =>
       project.roles.map((role) => ({
+        id: role.id,
         name: organization.name,
         position: role.title,
         url: organization.href,
@@ -56,6 +57,7 @@ export const toResumeJson = ({
   projects: independentProjects.flatMap((org) =>
     org.projects.flatMap((project) =>
       project.roles.map((role) => ({
+        id: role.id,
         name: project.name,
         entity: org.name,
         roles: [role.title],
@@ -73,6 +75,10 @@ export const toResumeJson = ({
     url: entry.href,
     area: entry.subtitle,
     endDate: entry.endDate,
+  })),
+  skillEvidence: experienceSkillCoverage.map((skill) => ({
+    ...skill,
+    featured: Boolean(skillCatalog[skill.id].featured),
   })),
   skills: [
     { name: 'Programming and tooling', keywords: experienceSkillCoverage.map((skill) => skill.name) },

@@ -4,6 +4,7 @@ import { education } from './education';
 import { experience as allExperience, experienceEntries } from './experience';
 import {
   groupFeaturedSkills,
+  skillLevel,
   deriveSkillExperienceCoverage,
   type SkillExperienceCoverage,
 } from './experience-coverage';
@@ -98,7 +99,21 @@ export const resumeJson = toResumeJson({
   interests,
 });
 
+const duration = new Intl.DurationFormat('en', { style: 'narrow' });
+export const expertise = featuredSkillGroups.map((group) => ({
+  name: group.name,
+  skills: group.skills.map((skill) => ({
+    ...skill,
+    level: skillLevel(skill.score),
+    duration: duration.format({ years: Math.floor(skill.months / 12), months: skill.months % 12 }),
+    references: experienceEntries
+      .filter((entry) => skill.roleIds.includes(entry.id))
+      .map(({ id, data }) => ({ id, project: data.project })),
+  })),
+}));
+
 const resumeTextInput = {
+  expertise,
   leadership,
   basics,
   experience,
