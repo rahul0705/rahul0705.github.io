@@ -32,6 +32,7 @@ export default defineConfig({
     'gtag',
     'GWSAS',
     'Himawari',
+    'iconify',
     'jsonresume',
     'keepalive',
     'Killian',
