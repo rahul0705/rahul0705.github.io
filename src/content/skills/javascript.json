@@ -2,7 +2,7 @@
   "name": "JavaScript",
   "category": "languages-frameworks",
   "description": "Programming Language",
-  "href": "https://www.javascript.com/",
+  "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   "featured": true,
   "trackExperienceCoverage": true
 }

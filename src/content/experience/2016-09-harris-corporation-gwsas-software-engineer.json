@@ -33,5 +33,13 @@
     "unit-testing",
     "xml",
     "yaml"
+  ],
+  "badges": [
+    "c",
+    "factory-acceptance-testing",
+    "hdf5",
+    "netcdf",
+    "python",
+    "site-acceptance-testing"
   ]
 }

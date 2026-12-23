@@ -19,3 +19,22 @@ describe('JSON Resume serialization', () => {
     expect(validation).toEqual({ errors: null, valid: true });
   });
 });
+
+it('retains the overlapping AWS and part-time RFIMS roles and their May transition', () => {
+  expect(resumeJson.work).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ position: 'Software Development Engineer', startDate: '2021-08', endDate: '2024-05' }),
+      expect.objectContaining({
+        position: 'Senior Cloud Software Engineer',
+        startDate: '2021-09',
+        endDate: '2024-05',
+        summary: expect.stringContaining('part-time'),
+      }),
+      expect.objectContaining({
+        position: 'Cloud Infrastructure Engineer and Deputy Lead',
+        startDate: '2024-05',
+        endDate: '2025-06',
+      }),
+    ]),
+  );
+});

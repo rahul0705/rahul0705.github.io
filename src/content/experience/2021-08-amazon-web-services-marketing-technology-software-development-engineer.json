@@ -52,5 +52,13 @@
     "ui-ux",
     "unit-testing",
     "yaml"
+  ],
+  "badges": [
+    "aws-lambda",
+    "cdk",
+    "java",
+    "javascript",
+    "react",
+    "typescript"
   ]
 }

@@ -28,5 +28,13 @@
     "system-hardening",
     "xml",
     "yaml"
+  ],
+  "badges": [
+    "c",
+    "flask",
+    "hdf5",
+    "netcdf",
+    "python",
+    "rabbitmq"
   ]
 }

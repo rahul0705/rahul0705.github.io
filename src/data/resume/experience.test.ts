@@ -73,7 +73,10 @@ describe('experience content', () => {
     const collator = new Intl.Collator('en', { sensitivity: 'base' });
 
     experienceEntries.forEach((entry) => {
-      const skillNames = entry.data.skills.map((skill) => skillCatalog[skill].name);
+      const badges = entry.data.badges?.length ? entry.data.badges : entry.data.skills;
+      expect(badges.length, entry.id).toBeGreaterThanOrEqual(4);
+      expect(badges.length, entry.id).toBeLessThanOrEqual(6);
+      const skillNames = badges.map((skill) => skillCatalog[skill].name);
       expect(skillNames, entry.id).toEqual([...skillNames].sort(collator.compare));
     });
   });
@@ -95,6 +98,7 @@ describe('published experience', () => {
   const entry = experienceEntries[0];
   const role = {
     ...entry.data,
+    badges: [],
     skills: ['git', 'c'],
     startDate: new Date('2020-01-01'),
     endDate: new Date('2021-01-01'),
@@ -117,6 +121,10 @@ describe('published experience', () => {
     expect(result.experience.map((org) => org.classification)).toEqual(['Employment', 'Business', 'Independent']);
   });
 
+  it.each([['git', 'git'], ['python']])('rejects repeated or unsupported badges starting with %s', (...badges) => {
+    expect(() => publishedExperience([{ ...entry, data: { ...role, badges } }])).toThrow('unique badges');
+  });
+
   it('counts overlapping maintenance once and stops counting retired skills', () => {
     const { experience } = publishedExperience([
       { ...entry, data: { ...role, skills: ['git'], endDate: new Date('2020-02-01') } },
@@ -125,6 +133,7 @@ describe('published experience', () => {
         data: {
           ...role,
           classification: 'Independent',
+          badges: ['git'],
           publication: 'Selected',
           startDate: new Date('2020-02-01'),
           endDate: undefined,

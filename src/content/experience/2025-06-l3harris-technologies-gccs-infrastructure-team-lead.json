@@ -74,5 +74,13 @@
     "typescript",
     "unit-testing",
     "yaml"
+  ],
+  "badges": [
+    "amazon-eks",
+    "aws",
+    "cdk",
+    "docker",
+    "helm",
+    "typescript"
   ]
 }

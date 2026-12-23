@@ -36,6 +36,9 @@ const toResumeMonth = (date: Date) => date.toISOString().slice(0, 7);
 
 const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   validateSkillIds(entry.data.skills, entry.id);
+  const badges = entry.data.badges?.length ? entry.data.badges : entry.data.skills;
+  if (new Set(badges).size !== badges.length || badges.some((skill) => !entry.data.skills.includes(skill)))
+    throw new Error(`Expected unique badges from selected skills in ${entry.id}`);
   const details = new Map((entry.data.skillDetails ?? []).map((detail) => [detail.skill, detail]));
   if (
     details.size !== (entry.data.skillDetails?.length ?? 0) ||
@@ -51,7 +54,7 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
     endDate: entry.data.endDate ? toResumeMonth(entry.data.endDate) : undefined,
     description: entry.data.description,
     highlights: entry.data.highlights,
-    skills: entry.data.skills,
+    skills: badges,
     skillUsage: entry.data.skills.map((skill) => {
       const detail = details.get(skill);
       const start = detail?.startDate ?? entry.data.startDate;

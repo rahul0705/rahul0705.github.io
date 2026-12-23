@@ -1,7 +1,7 @@
 {
   "name": "CDK",
   "category": "cloud-infrastructure",
-  "description": "Infrastructure as Code Tool",
+  "description": "Define AWS infrastructure in code with the Cloud Development Kit.",
   "href": "https://aws.amazon.com/cdk/",
   "featured": true,
   "trackExperienceCoverage": true
