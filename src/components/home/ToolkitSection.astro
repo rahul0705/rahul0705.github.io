@@ -5,18 +5,18 @@ import TagList from '../ui/TagList.astro';
 interface Props {
   title?: string;
   description?: string;
-  items?: string[];
+  items: string[];
 }
 
 const {
   title = 'Toolkit',
   description = 'Tools and languages used across my engineering work.',
-  items = ['TypeScript', 'Astro', 'Node.js', 'React', 'Tailwind CSS', 'System design'],
+  items,
 } = Astro.props;
 ---
 
-<Section title={title} description={description}>
+{items.length > 0 && (<Section title={title} description={description}>
   <slot name="items">
     <TagList items={items} variant="skill" size="lg" label="Technical toolkit" />
   </slot>
-</Section>
+</Section>)}
