@@ -210,6 +210,10 @@ async function openLocalRepository(page: Page) {
       description: 'Development',
       startDate: '2020-01-01',
       skills: ['git', 'python'],
+      accomplishments: [
+        { id: 'automation', text: 'Automated builds', skills: ['python'] },
+        { id: 'delivery', text: 'Delivered changes', skills: ['git'] },
+      ],
       skillDetails: [{ skill: 'git', involvement: 'Regular', endDate: '2021-04-01' }],
     });
   });
@@ -273,6 +277,12 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   const preview = editor.frameLocator('iframe').locator('body');
   await expect(preview).toContainText(/git · Regular · Jan 2020 to Apr 2021/i);
   await core.check();
+  const items = editor.getByRole('group', { name: '2 Accomplishments' });
+  const first = items.getByRole('group', { name: 'Item 1 of 2' });
+  await first.getByRole('textbox', { name: 'Contribution' }).fill('Automated releases');
+  await first.getByRole('checkbox', { name: 'Git' }).check();
+  await first.getByRole('button', { name: 'Move Down' }).click();
+  await expect(first.getByRole('textbox', { name: 'Stable ID' })).toHaveValue('delivery');
   await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
   await editor.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(editor).not.toBeVisible();
@@ -281,6 +291,17 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Work with Local Repository' })).toBeVisible();
   await page.reload();
   await open();
+  const saved = await page.evaluate(async () => {
+    let directory = await (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test');
+    for (const part of ['src', 'content', 'experience']) directory = await directory.getDirectoryHandle(part);
+    const file = await directory.getFileHandle('2020-01-example-test-engineer.json');
+    return JSON.parse(await (await file.getFile()).text()).accomplishments;
+  });
+  expect(saved).toMatchObject([
+    { id: 'delivery', text: 'Delivered changes', skills: ['git'] },
+    { id: 'automation', text: 'Automated releases', skills: expect.arrayContaining(['git', 'python']) },
+  ]);
+  await expect(preview.locator('section').filter({ hasText: 'Automated releases' })).toContainText(/git/i);
   await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
   await expect(preview).toContainText(/python · Regular · Jan 2020 to Present/i);
 });
