@@ -30,8 +30,8 @@ and print changes are tracked in #253. CMS checks cover the preview renderer, wi
 
 Checked <https://www.rahulmohandas.com/resume/> before deployment of these changes in headless Chrome 159.0.8154.113 on
 macOS. Used US Letter portrait, scale 100%, default CSS margins, backgrounds and browser headers and footers off. PDF
-text extraction and page thumbnails showed seven nonblank single-column pages, experience on page one, and no apparent
-split roles, orphaned headings, clipped links or screen controls. The first page had substantial unused space. This was
-a visual and text check only. ATS ingestion and link targets were not tested. Safari 27.3 was installed but native print
-preview remains unverified. Repeat with the same settings in Safari and both browsers after release. Playwright WebKit
-cannot verify Safari pagination.
+text extraction and page thumbnails showed seven single-column pages with text on each, experience on page one, and no
+apparent split roles, orphaned headings, clipped links or screen controls. The first page had substantial unused space.
+This was a visual and text check only. ATS ingestion and link targets were not tested. Safari 27.3 was installed but
+native print preview remains unverified. Repeat with the same settings in Safari and both browsers after release.
+Playwright WebKit cannot verify Safari pagination.
