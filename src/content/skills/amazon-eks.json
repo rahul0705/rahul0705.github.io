@@ -3,5 +3,6 @@
   "category": "cloud-infrastructure",
   "description": "AWS managed Kubernetes service.",
   "href": "https://aws.amazon.com/eks/",
+  "featured": true,
   "trackExperienceCoverage": true
 }

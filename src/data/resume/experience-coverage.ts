@@ -81,7 +81,7 @@ export const deriveSkillExperienceCoverage = (
         lastUse: new Date(Date.UTC(Math.floor(last / 12), last % 12)).toISOString().slice(0, 7),
       };
     })
-    .sort((a, b) => b.score - a.score || b.months - a.months || a.name.localeCompare(b.name));
+    .sort(compareSkills);
 };
 
 export const skillLevel = (score: number) => {
@@ -90,4 +90,21 @@ export const skillLevel = (score: number) => {
   if (score >= 40) return 'Established';
   if (score >= 20) return 'Developing';
   return 'Limited';
+};
+
+const compareSkills = (a: SkillExperienceCoverage, b: SkillExperienceCoverage) =>
+  b.score - a.score || b.months - a.months || a.name.localeCompare(b.name);
+
+export const groupFeaturedSkills = (coverage: SkillExperienceCoverage[], featured: ReadonlySet<SkillId>) => {
+  const selected = coverage.filter((skill) => featured.has(skill.id)).sort(compareSkills);
+  for (const id of featured)
+    if (!selected.some((skill) => skill.id === id && skill.roleIds.length))
+      throw new Error(`Unsupported featured skill: ${id}`);
+  return [
+    { name: 'Languages & frameworks', skills: selected.filter((skill) => skill.category === 'languages-frameworks') },
+    {
+      name: 'Platforms & infrastructure',
+      skills: selected.filter((skill) => skill.category !== 'languages-frameworks'),
+    },
+  ].filter((group) => group.skills.length);
 };

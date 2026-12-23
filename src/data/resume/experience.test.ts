@@ -5,7 +5,7 @@ import { experienceContentModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
 import { education } from './education';
 import { experienceEntries, publishedExperience } from './experience';
-import { deriveSkillExperienceCoverage } from './experience-coverage';
+import { deriveSkillExperienceCoverage, groupFeaturedSkills } from './experience-coverage';
 import { createExperienceSlug } from './experience-slug';
 import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
@@ -183,4 +183,32 @@ describe('published experience', () => {
       ]),
     ).toThrow(entry.id);
   });
+});
+
+it('groups editorial picks by raw score, duration and name and rejects unsupported picks', () => {
+  const row = {
+    category: 'languages-frameworks' as const,
+    months: 12,
+    score: 50,
+    roleIds: ['role'],
+    lastUse: '2026-12',
+  };
+  const rows = ['Java', 'Python', 'React', 'TypeScript', 'JavaScript'].map((name, i) => ({
+    ...row,
+    id: name.toLowerCase(),
+    name,
+    months: i === 2 ? 15 : 12,
+    score: i === 3 ? 50.001 : 50,
+  }));
+  const picks = new Set(['java', 'python', 'react', 'typescript']);
+  expect(groupFeaturedSkills(rows, picks)[0].skills.map((skill) => skill.name)).toEqual([
+    'TypeScript',
+    'React',
+    'Java',
+    'Python',
+  ]);
+  picks.delete('java');
+  expect(groupFeaturedSkills(rows, picks)[0].skills).toHaveLength(3);
+  picks.add('aws');
+  expect(() => groupFeaturedSkills(rows, picks)).toThrow('aws');
 });

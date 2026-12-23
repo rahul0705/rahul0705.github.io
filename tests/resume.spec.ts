@@ -93,7 +93,7 @@ test('resume role skills retain their documentation links and descriptions', asy
   await expect(evmsSkill).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Earned_value_management');
   expect(await page.locator('li.tooltip[data-tip="Programming Language"]').count()).toBeGreaterThan(0);
   const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
-  await expect(seniorCloudSkills.getByText('Presentation Proficiency', { exact: true })).toBeVisible();
+  expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
   await seniorCloudSkills.getByText(/Show \d+ more skills/).click();
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeVisible();
@@ -133,3 +133,43 @@ for (const width of [390, 1280]) {
     await expect(page.getByRole('heading', { name: 'Technical leadership and delivery' })).toBeVisible();
   });
 }
+
+test.describe('technical expertise without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, hasTouch: true });
+  for (const width of [360, 1280])
+    test(`featured skills at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(sitePath('/resume/'));
+      const languages = page.getByRole('region', { name: 'Languages & frameworks' });
+      const platforms = page.getByRole('region', { name: 'Platforms & infrastructure' });
+      for (const group of [languages, platforms]) {
+        const meters = group.getByRole('meter');
+        expect(await meters.count()).toBeGreaterThanOrEqual(5);
+        expect(await meters.count()).toBeLessThanOrEqual(6);
+        for (const meter of await meters.all())
+          await expect(meter).toHaveAttribute('aria-valuetext', /^(Limited|Developing|Established|Strong|Extensive)$/);
+      }
+      const toggle = languages.locator('summary').filter({ hasText: 'TypeScript' });
+      await toggle.press('Enter');
+      const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
+      await expect(link).toBeVisible();
+      await expect(languages.getByRole('link', { name: 'TypeScript documentation' })).toHaveAttribute(
+        'href',
+        'https://www.typescriptlang.org/',
+      );
+      await toggle.tap();
+      await expect(link).toBeHidden();
+      await toggle.tap();
+      await link.click();
+      await expect(page.locator(':target')).toContainText('Software Development Engineer');
+      await toggle
+        .getByText('TypeScript', { exact: true })
+        .evaluate((el) => (el.textContent = 'LongTechnologyName'.repeat(5)));
+      for (const theme of ['latte', 'frappe', 'macchiato', 'mocha']) {
+        await page.locator('html').evaluate((el, value) => (el.dataset.theme = value), theme);
+        expect(await languages.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+        const [a, b] = await Promise.all([languages.boundingBox(), platforms.boundingBox()]);
+        expect(a?.y === b?.y).toBe(width === 1280);
+      }
+    });
+});

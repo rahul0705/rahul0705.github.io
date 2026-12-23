@@ -2,7 +2,11 @@ import { awards } from './awards';
 import { basics } from './basics';
 import { education } from './education';
 import { experience as allExperience, experienceEntries } from './experience';
-import { deriveSkillExperienceCoverage, type SkillExperienceCoverage } from './experience-coverage';
+import {
+  groupFeaturedSkills,
+  deriveSkillExperienceCoverage,
+  type SkillExperienceCoverage,
+} from './experience-coverage';
 import { interests } from './interests';
 import { toResumeJson } from './json';
 import { peakEngineers, scopeCount } from './leadership';
@@ -67,7 +71,7 @@ for (const entry of education) validateSkillIds(entry.skills ?? [], `education e
 
 const trackedSkills = new Set<SkillId>(
   Object.entries(skillCatalog)
-    .filter(([, skill]) => skill.trackExperienceCoverage)
+    .filter(([, skill]) => skill.trackExperienceCoverage || skill.featured)
     .map(([skillId]) => skillId),
 );
 
@@ -75,6 +79,11 @@ export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExp
   allExperience,
   trackedSkills,
   new Date(),
+);
+
+export const featuredSkillGroups = groupFeaturedSkills(
+  experienceSkillCoverage,
+  new Set(Object.keys(skillCatalog).filter((id) => skillCatalog[id].featured)),
 );
 
 export const resumeJson = toResumeJson({

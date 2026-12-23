@@ -3,5 +3,6 @@
   "category": "cloud-infrastructure",
   "description": "AWS serverless compute service.",
   "href": "https://aws.amazon.com/lambda/",
+  "featured": true,
   "trackExperienceCoverage": true
 }

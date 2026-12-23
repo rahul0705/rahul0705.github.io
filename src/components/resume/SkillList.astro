@@ -10,7 +10,7 @@ interface Props {
   initiallyVisible?: number;
 }
 
-const { skills = [], size = 'md', label, initiallyVisible = 12 } = Astro.props;
+const { skills = [], size = 'md', label, initiallyVisible = 6 } = Astro.props;
 const visibleSkills = skills.slice(0, initiallyVisible);
 const additionalSkills = skills.slice(initiallyVisible);
 ---

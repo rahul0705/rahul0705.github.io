@@ -3,5 +3,6 @@
   "category": "languages-frameworks",
   "description": "Programming Language",
   "href": "https://www.python.org/",
+  "featured": true,
   "trackExperienceCoverage": true
 }

@@ -24,6 +24,7 @@ const skill: CollectionEntry<'skills'> = {
     name: 'Example skill',
     category: 'languages-frameworks',
     description: 'Example',
+    featured: false,
     trackExperienceCoverage: true,
     href: undefined,
   },

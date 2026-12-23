@@ -139,7 +139,7 @@ it('renders a stronger meter for Core use without changing duration', async () =
     const current = flattenExperienceRoles(copy)[0];
     current.skillUsage = [{ skill: 'typescript', startDate: '2024-01', involvement }];
     const skills = deriveSkillExperienceCoverage(copy, new Set(['typescript']), new Date('2024-06-01'));
-    return container.renderToString(Coverage, { props: { skills } });
+    return container.renderToString(Coverage, { props: { groups: [{ name: 'Languages & frameworks', skills }] } });
   };
   const occasional = await render('Occasional');
   const core = await render('Core');

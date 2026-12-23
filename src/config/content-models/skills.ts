@@ -27,6 +27,7 @@ export const skillContentModel = defineModel({
       multiline: true,
     },
     href: { kind: 'string', label: 'URL' },
+    featured: { kind: 'boolean', default: false, label: 'Feature in technical expertise' },
     trackExperienceCoverage: {
       kind: 'boolean',
       default: false,
