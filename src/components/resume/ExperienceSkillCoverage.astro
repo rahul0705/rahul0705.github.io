@@ -8,16 +8,13 @@ interface Props {
 }
 
 const { groups } = Astro.props;
-// cspell:words amazoneks amazonwebservices awslambda nodedotjs
+// cspell:words amazonwebservices awslambda nodedotjs
 const brandAliases = new Map([
-  ['amazon-eks', 'amazoneks'],
   ['aws', 'amazonwebservices'],
   ['aws-lambda', 'awslambda'],
   ['cdk', 'amazonwebservices'],
   ['java', 'openjdk'],
   ['nodejs', 'nodedotjs'],
-  ['oxfmt', 'oxc'],
-  ['oxlint', 'oxc'],
 ]);
 ---
 
@@ -49,6 +46,18 @@ const brandAliases = new Map([
                   <span class="text-right text-base-content/75">{skill.duration}</span>
                 </span>
               </summary>
+              {skill.relatedServices.length > 0 && (
+                <div class="pb-3 pl-4 text-sm">
+                  <h4 class="mb-2 font-semibold">Related services</h4>
+                  <ul aria-label="Related services" class="flex flex-wrap gap-2">
+                    {skill.relatedServices.map(({ id, name }) => (
+                      <li class="rounded-md bg-base-200 px-2 py-1">
+                        {skillCatalog[id].href ? <a class="link" href={skillCatalog[id].href}>{name}</a> : name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <ul class="space-y-2 pb-3 pl-4 text-sm">
                 {skill.references.map(({id,organization,project,title})=>(
                   <li><a class="link" href={`#${id}`}>{organization} · {project} · {title}</a></li>

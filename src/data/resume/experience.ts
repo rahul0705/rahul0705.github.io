@@ -1,8 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import type { ContentLink } from '../../lib/content-link';
+import { monthIndex } from './experience-coverage';
 import { type FinancialScopeId, validateFinancialScopeIds } from './financial-scopes';
-import { type SkillId, validateSkillIds } from './skills';
+import { isTechnical, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
 export interface ExperienceRole {
   id?: string;
@@ -35,11 +36,38 @@ type ExperienceEntry = CollectionEntry<'experience'>;
 
 const toResumeMonth = (date: Date) => date.toISOString().slice(0, 7);
 
+export const referenceMonth = new Date();
+
+export function selectRoleBadges(usage: NonNullable<ExperienceRole['skillUsage']>, asOf: Date) {
+  const current = asOf.getUTCFullYear() * 12 + asOf.getUTCMonth();
+  const byName = (a: SkillId, b: SkillId) => skillCatalog[a].name.localeCompare(skillCatalog[b].name, 'en');
+  const candidates = usage
+    .filter(
+      ({ skill, involvement, startDate }) =>
+        isTechnical(skill) && involvement !== 'Occasional' && monthIndex(startDate) <= current,
+    )
+    .map(({ skill, involvement, startDate, endDate }) => ({
+      skill,
+      core: involvement === 'Core',
+      featured: !!skillCatalog[skill].featured,
+      months: Math.min(current, endDate ? monthIndex(endDate) : current) - monthIndex(startDate) + 1,
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.core) - Number(a.core) ||
+        Number(b.featured) - Number(a.featured) ||
+        b.months - a.months ||
+        byName(a.skill, b.skill),
+    );
+  // Keep up to six Core items. Use Regular items only to fill the first four slots.
+  return candidates
+    .filter(({ core }, index) => index < 6 && (core || index < 4))
+    .map(({ skill }) => skill)
+    .sort(byName);
+}
+
 const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   validateSkillIds(entry.data.skills, entry.id);
-  const badges = entry.data.badges?.length ? entry.data.badges : entry.data.skills;
-  if (new Set(badges).size !== badges.length || badges.some((skill) => !entry.data.skills.includes(skill)))
-    throw new Error(`Expected unique badges from selected skills in ${entry.id}`);
   const details = new Map((entry.data.skillDetails ?? []).map((detail) => [detail.skill, detail]));
   if (
     details.size !== (entry.data.skillDetails?.length ?? 0) ||
@@ -47,6 +75,21 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   ) {
     throw new Error(`Expected unique details for selected skills in ${entry.id}`);
   }
+
+  const skillUsage = entry.data.skills.map((skill) => {
+    const detail = details.get(skill);
+    const start = detail?.startDate ?? entry.data.startDate;
+    const end = detail?.endDate ?? entry.data.endDate;
+    if (start < entry.data.startDate || (end && (end < start || (entry.data.endDate && end > entry.data.endDate))))
+      throw new Error(`Invalid dates for ${skill} in ${entry.id}`);
+    return {
+      skill,
+      involvement: detail?.involvement ?? 'Regular',
+      startDate: toResumeMonth(start),
+      endDate: end ? toResumeMonth(end) : undefined,
+    };
+  });
+  const badges = selectRoleBadges(skillUsage, referenceMonth);
 
   return {
     id: entry.id,
@@ -57,19 +100,7 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
     highlights: entry.data.highlights,
     skills: entry.data.skills,
     badges,
-    skillUsage: entry.data.skills.map((skill) => {
-      const detail = details.get(skill);
-      const start = detail?.startDate ?? entry.data.startDate;
-      const end = detail?.endDate ?? entry.data.endDate;
-      if (start < entry.data.startDate || (end && (end < start || (entry.data.endDate && end > entry.data.endDate))))
-        throw new Error(`Invalid dates for ${skill} in ${entry.id}`);
-      return {
-        skill,
-        involvement: detail?.involvement ?? 'Regular',
-        startDate: toResumeMonth(start),
-        endDate: end ? toResumeMonth(end) : undefined,
-      };
-    }),
+    skillUsage,
   };
 };
 

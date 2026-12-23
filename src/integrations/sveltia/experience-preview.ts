@@ -243,8 +243,7 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
     data.engineersLed ? h('p', null, 'Engineers led: ', data.engineersLed) : null,
     data.leadershipHighlight ? h('p', null, 'Leadership highlight: ', data.leadershipHighlight) : null,
     renderHighlights(h, data.highlights),
-    renderBadges(h, 'Role badges', relationLabels(fieldsMetaData, 'badges', getStringList(entry, 'badges'))),
-    renderBadges(h, 'Skills', labels),
+    renderBadges(h, 'Competencies', labels),
     renderLinks(h, 'Primary links', [
       ...(data.organizationUrl ? [{ label: 'Organization', url: data.organizationUrl }] : []),
       ...(data.projectUrl ? [{ label: 'Project homepage', url: data.projectUrl }] : []),

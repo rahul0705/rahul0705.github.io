@@ -72,7 +72,7 @@ test('the resume has a compact print presentation', async ({ page }) => {
   await expect(page.locator('.resume-print .familiarity')).toHaveCount(await page.locator('[role=meter]').count());
   await expect(page.locator('.resume-print-entry')).toHaveCount(printEntryCount);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Additional competencies', exact: true })).toBeVisible();
 });
 
 test('resume text endpoints provide plain text and Markdown', async ({ request }) => {
@@ -93,19 +93,17 @@ test('resume role skills retain their documentation links and descriptions', asy
   await page.goto(sitePath('/resume/'));
 
   const softwareDevelopmentSkills = page.getByRole('list', { name: 'Software Development Engineer skills' });
-  const typeScriptSkill = softwareDevelopmentSkills.locator('a[aria-label="TypeScript: Programming Language"]');
-  const evmsSkill = page.locator('a[aria-label="EVMS: Project Management Technique"]');
+  await expect(softwareDevelopmentSkills.getByRole('listitem')).toHaveCount(6);
+  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead skills' });
+  const typeScriptSkill = gccs.locator('a[aria-label="TypeScript: Programming Language"]');
   await expect(typeScriptSkill).toHaveAttribute('href', 'https://www.typescriptlang.org/');
-  await expect(evmsSkill).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Earned_value_management');
   expect(await page.locator('li.tooltip[data-tip="Programming Language"]').count()).toBeGreaterThan(0);
   const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
   expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
-  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead skills' });
-  const architecture = gccs.getByText('System Architecture', { exact: true });
-  await expect(architecture).toBeHidden();
-  await gccs.locator('summary').click();
-  await expect(architecture).toBeVisible();
+  expect(await gccs.getByRole('listitem').count()).toBeLessThanOrEqual(6);
+  await expect(gccs.getByText('Team Leadership', { exact: true })).toHaveCount(0);
+  await expect(page.getByText(/Show .* more skills/)).toHaveCount(0);
   await expect(page.getByText('TCP/IP', { exact: true })).toBeVisible();
 });
 
@@ -148,7 +146,7 @@ test.describe('technical expertise without JavaScript', () => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(sitePath('/resume/'));
       const languages = page.getByRole('region', { name: 'Languages & frameworks' });
-      const platforms = page.getByRole('region', { name: 'Platforms & infrastructure' });
+      const platforms = page.getByRole('region', { name: 'Infrastructure & automation' });
       for (const group of [languages, platforms]) {
         const meters = group.getByRole('meter');
         expect(await meters.count()).toBeGreaterThanOrEqual(5);
@@ -156,6 +154,19 @@ test.describe('technical expertise without JavaScript', () => {
         for (const meter of await meters.all())
           await expect(meter).toHaveAttribute('aria-valuetext', /^(Limited|Developing|Established|Strong|Extensive)$/);
       }
+      const cloud = platforms.locator('summary').filter({ hasText: 'AWS Cloud' });
+      const services = platforms.getByRole('list', { name: 'Related services' });
+      await expect(services).toBeHidden();
+      await cloud.press('Enter');
+      await expect(services.getByRole('link', { name: 'AWS Lambda' })).toHaveAttribute(
+        'href',
+        'https://aws.amazon.com/lambda/',
+      );
+      await expect(services.getByRole('listitem')).toHaveCount(6);
+      await expect(platforms.getByRole('meter')).toHaveCount(6);
+      expect(await platforms.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await cloud.tap();
+      await expect(services).toBeHidden();
       const toggle = languages.locator('summary').filter({ hasText: 'TypeScript' });
       await toggle.press('Enter');
       const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
@@ -186,7 +197,7 @@ for (const width of [360, 1280])
     await page.setViewportSize({ width, height: 844 });
     await page.goto(sitePath('/resume/'));
     const expected: string[] = [];
-    for (const name of ['Languages & frameworks', 'Platforms & infrastructure']) {
+    for (const name of ['Languages & frameworks', 'Infrastructure & automation']) {
       const meters = page.getByRole('region', { name }).getByRole('meter');
       for (const meter of (await meters.all()).slice(0, 3))
         expected.push(((await meter.getAttribute('aria-label')) ?? '').replace(/ familiarity$/, ''));

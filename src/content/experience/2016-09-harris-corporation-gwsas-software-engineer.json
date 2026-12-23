@@ -8,37 +8,43 @@
   ],
   "startDate": "2016-09-01",
   "endDate": "2018-07-01",
-  "description": "Enhanced the Geostationary Weather Satellite Antenna Systems (GWSAS) operational weather-product processing under NOAA's $24.6 million Ground Readiness Antennas award and overhauled its deployment process. Reduced upgrades from a full day of engineering effort to less than an hour while diagnosing a customer-site data corruption issue that helped motivate the later RFIMS program.",
+  "description": "Maintained and deployed WxConnect for the National Weather Service’s Geostationary Weather Satellite Antenna Systems program.",
   "highlights": [
-    "Automated deployments and configuration with Ansible, Bash, and YAML, reducing deployment time from a full day to less than one hour.",
-    "Enabled customer teams to perform upgrades that had previously required direct engineering support.",
-    "Traced corrupted weather products to radio-frequency interference at the receiving antenna.",
-    "Connected the interference finding to spectrum overlap near GOES frequencies, helping establish the operational need for RFIMS."
+    "Reduced upgrades from a full day to under an hour by refining Ansible playbooks that customers could run independently.",
+    "Identified signs of interference in satellite imagery, fixed C and Python defects and applied security patches.",
+    "Supported factory and site acceptance testing."
+  ],
+  "skillDetails": [
+    {
+      "skill": "ansible",
+      "involvement": "Core"
+    },
+    {
+      "skill": "bash",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "c",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "factory-acceptance-testing",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "site-acceptance-testing",
+      "involvement": "Occasional"
+    }
   ],
   "skills": [
     "ansible",
     "bash",
     "c",
-    "code-reviews",
     "factory-acceptance-testing",
-    "flask",
-    "git",
-    "hdf5",
-    "netcdf",
-    "python",
-    "rabbitmq",
-    "site-acceptance-testing",
-    "stigs",
-    "system-hardening",
-    "unit-testing",
-    "xml",
-    "yaml"
-  ],
-  "badges": [
-    "c",
-    "factory-acceptance-testing",
-    "hdf5",
-    "netcdf",
     "python",
     "site-acceptance-testing"
   ]

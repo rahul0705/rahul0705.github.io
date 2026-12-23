@@ -6,6 +6,7 @@ export const skillCategories = [
   { label: 'Testing and quality', value: 'testing-quality' },
   { label: 'Security and compliance', value: 'security-compliance' },
   { label: 'Engineering practices', value: 'engineering-practices' },
+  { label: 'Leadership and delivery', value: 'leadership' },
 ] as const;
 
 export type SkillCategory = (typeof skillCategories)[number]['value'];

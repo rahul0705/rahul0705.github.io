@@ -16,34 +16,32 @@
   ],
   "startDate": "2021-09-07",
   "endDate": "2024-05-06",
-  "description": "Provided part-time reach-back support for the Radio Frequency Interference Monitoring System (RFIMS) while working at AWS, spanning completion of the development contract valued at up to $148.4 million and transition to a follow-on Operations, Maintenance and Sustainment contract valued at up to $49.0 million. Helped sustain security authorization, strengthen cloud-security practices, and keep customer delivery activities on schedule.",
+  "description": "Provided part-time technical guidance to the RFIMS team while working at AWS. Helped engineers maintain the system and supported the transition to operations.",
   "leadershipHighlight": "Trained RFIMS team members to use AWS and cloud tools to investigate and resolve security findings.",
   "highlights": [
-    "Evaluated each deployed system against applicable NIST controls and supported the evidence and remediation work required to maintain Authorization to Operate.",
-    "Trained internal team members on AWS and cloud tooling that streamlined investigation and resolution of security findings.",
-    "Created internal technical and operational documentation that formed a reusable knowledge repository and accelerated onboarding for future team members.",
-    "Supported customer meetings, communicated technical and security progress, and helped keep site-delivery schedules on track."
+    "Trained engineers and wrote operational documentation to transfer system knowledge.",
+    "Led security team stand-ups and advised on remediation and subsequent authorization efforts."
+  ],
+  "skillDetails": [
+    {
+      "skill": "poam-management",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "stigs",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "system-hardening",
+      "involvement": "Occasional"
+    }
   ],
   "skills": [
-    "ansible",
     "aws",
-    "bash",
-    "git",
-    "nginx",
-    "nist-risk-management-framework",
     "poam-management",
-    "python",
     "stigs",
+    "system-architecture",
     "system-hardening",
-    "work-instructions",
-    "yaml"
-  ],
-  "badges": [
-    "ansible",
-    "aws",
-    "nist-risk-management-framework",
-    "python",
-    "stigs",
-    "system-hardening"
+    "technical-direction"
   ]
 }

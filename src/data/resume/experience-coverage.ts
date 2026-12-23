@@ -1,6 +1,6 @@
 import type { SkillCategory } from '../../config/skill-categories';
 import type { ExperienceOrganization, ExperienceRole } from './experience';
-import { skillCatalog, type SkillId } from './skills';
+import { isTechnical, skillCatalog, type SkillId } from './skills';
 
 export interface SkillExperienceCoverage {
   name: string;
@@ -12,7 +12,7 @@ export interface SkillExperienceCoverage {
   lastUse: string;
 }
 
-const monthIndex = (date: string) => {
+export const monthIndex = (date: string) => {
   const [year, month] = date.split('-').map(Number);
   return year * 12 + month - 1;
 };
@@ -43,6 +43,7 @@ export const deriveSkillExperienceCoverage = (
   const evidence = new Map<SkillId, { weights: Map<number, number>; roleIds: string[] }>();
   for (const role of flattenExperienceRoles(experience).filter(hasStartDate)) {
     for (const skill of new Set([...(role.skills ?? []), ...(role.skillUsage ?? []).map((item) => item.skill)])) {
+      if (!isTechnical(skill)) continue;
       const usage = role.skillUsage?.find((item) => item.skill === skill);
       const start = monthIndex(usage?.startDate ?? role.startDate);
       const endDate = usage?.endDate ?? role.endDate;
@@ -104,7 +105,7 @@ export const groupFeaturedSkills = (coverage: SkillExperienceCoverage[], feature
   return [
     { name: 'Languages & frameworks', skills: selected.filter((skill) => skill.category === 'languages-frameworks') },
     {
-      name: 'Platforms & infrastructure',
+      name: 'Infrastructure & automation',
       skills: selected.filter((skill) => skill.category !== 'languages-frameworks'),
     },
   ].filter((group) => group.skills.length);

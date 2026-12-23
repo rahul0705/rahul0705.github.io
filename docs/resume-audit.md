@@ -1,21 +1,21 @@
 # Résumé audit, 22 December 2026
 
-## Catalog and selection
+## Competency review, 23 December 2026
 
-Keep a technology or practice when a role or education record shows personal use and the name helps a reader understand
-the work. Put one-off activities in accomplishments. The internship presentation to the CIO and RFIMS training already
-describe the communication work, so the generic presentation badge was removed.
+Keep a competency when an eligible role shows personal implementation, design, review or maintenance. Education also
+references the catalog. The review reduced the catalog from 98 entries to 59 and role associations from 284 to 148.
+Engineering practices and leadership belong in the accomplishments. Only technical entries receive familiarity scores.
+Do not feature a qualitative entry.
 
-Reviewed 99 names, categories and descriptions across seven groups. The remaining 98 distinguish tools from practices
-and specific services from their platforms. Of 78 links checked with redirects, 77 returned HTTP 200. The JavaScript
-site led to a course, so the catalog now links to MDN (also 200). The ISO SQL page returned 403. Its availability to
-readers remains unverified.
+The web, print, Markdown and plain-text views share a maximum of six technical badges per role. Core comes first.
+Regular fills vacant places up to four. Occasional work remains evidence but does not produce a badge. Within each level
+prefer featured technologies, then longer use in that role, then alphabetical order. Display the selected set
+alphabetically. A role may have no badges.
 
-Keep all personally used skills for coverage. Select four to six badges by display name for each role. Empty selections
-retain the full legacy list. All 13 roles now show five or six. GCCS shares the same tools and badges across three
-roles. Involvement still varies by role. The 12 featured choices have role evidence. Keep EKS distinct from Kubernetes.
-The December fixture gives Java 46 months and 52.1 after rounding the weighted result of 52.142. The proposed 52.4 does
-not follow from those intervals. No weights changed.
+The JSON export keeps the full eligible role associations and technical evidence. The field names remain stable pending
+[the compatibility review](https://github.com/rahul0705/rahul0705.github.io/issues/255). The December 2026 calibration
+fixture is independent of live editorial choices. Its original 46 Java months yield 52.1 rather than the proposed 52.4.
+No scoring weights changed.
 
 ## Chronology and exports
 
@@ -24,11 +24,11 @@ only years. Both overlapping roles read 2021–2024, obscuring their different s
 integrated Markdown export now includes months below each dated heading and keeps year-based links stable.
 
 AWS ran from August 2021 to May 2024. Part-time RFIMS support overlapped from September 2021 to May 2024. GCCS started
-that May, with transitions in June 2025 and July 2026. Only the last role is ongoing. Preserve the underlying days. Keep
-role titles, highlights and contract descriptions intact. Project links and contract references belong to their
-projects. JSON work entries group by employer and expose the organization URL. They do not carry all project links or
-separate contract references. The integrated exports include featured skill evidence and print adds familiarity bars.
-CMS checks cover the preview renderer, without a live editorial save.
+that May, with transitions in June 2025 and July 2026. Only the last role is ongoing. The records preserve the
+underlying days. Project links and contract references belong to their projects. JSON work entries group by employer and
+expose the organization URL. They do not carry all project links or separate contract references. The integrated exports
+include featured skill evidence and print adds familiarity bars. CMS tests edit involvement, save to a local repository
+and verify the preview after reopening. They leave the live repository untouched.
 
 ## Deployed print baseline
 

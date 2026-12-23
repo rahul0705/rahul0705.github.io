@@ -93,8 +93,8 @@ const roleText = (organization: ExperienceOrganization, project: string, role: E
     formatPeriod(role),
     role.description,
     role.highlights?.map((highlight) => `- ${highlight}`).join('\n'),
-    role.skills && role.skills.length > 0
-      ? `Skills: ${role.skills.map((skill) => skillCatalog[skill].name).join(', ')}`
+    role.badges && role.badges.length > 0
+      ? `Technologies: ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`
       : undefined,
     projectData?.additionalInformation.length
       ? `Additional information: ${projectData.additionalInformation.map((output) => `${output.label} (${siteURL(output.url)})`).join(', ')}`
@@ -115,8 +115,8 @@ const roleMarkdown = (organization: ExperienceOrganization, project: string, rol
     formatPeriod(role),
     role.description ? wrapMarkdown(role.description) : undefined,
     role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
-    role.skills && role.skills.length > 0
-      ? wrapMarkdown(`**Skills:** ${role.skills.map((skill) => skillCatalog[skill].name).join(', ')}`)
+    role.badges && role.badges.length > 0
+      ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`)
       : undefined,
     projectData?.additionalInformation.length
       ? wrapMarkdown(
@@ -199,7 +199,7 @@ export const toResumeText = ({
     section('EXPERIENCE', experienceContent(experience)),
     section('SELECTED INDEPENDENT PROJECTS', experienceContent(independentProjects)),
     section('EDUCATION', educationContent),
-    section('SKILLS', skillContent),
+    section('ADDITIONAL COMPETENCIES', skillContent),
     section('AWARDS AND ACTIVITIES', awardContent),
   ]
     .filter(Boolean)
@@ -287,7 +287,7 @@ export const toResumeMarkdown = ({
     section('## Experience', experienceContent(experience)),
     section('## Selected Independent Projects', experienceContent(independentProjects)),
     section('## Education', educationContent),
-    section('## Skills', skillContent),
+    section('## Additional competencies', skillContent),
     section('## Awards and Activities', awardContent),
   ]
     .filter(Boolean)

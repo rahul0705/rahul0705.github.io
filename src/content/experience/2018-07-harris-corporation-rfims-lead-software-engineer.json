@@ -15,51 +15,62 @@
   ],
   "startDate": "2018-07-01",
   "endDate": "2019-06-29",
-  "description": "Led an 11-person team building the reusable, extensible Radio Frequency Interference Monitoring System (RFIMS) baseline under a development contract valued at up to $148.4 million. Designed the cloud architecture for radio-frequency data analysis across embedded collection systems and AWS, establishing a foundation that could be extended for future operational deployments.",
+  "description": "Guided an 11-person team building the Radio Frequency Interference Monitoring System (RFIMS) pilot. Helped design the flow of event summaries and spectrograms from on-site detectors to AWS.",
   "highlights": [
-    "Designed major system components in MagicDraw and coordinated an 11-person team around a modular baseline intended for reuse in future operational deployments.",
-    "Built the AWS architecture around EC2, Route 53, and RDS to host data-classification and workflow services.",
-    "Replaced a Groovy workflow engine that could not meet throughput needs with a JavaScript and Node.js backend designed to scale more easily.",
-    "Developed the JavaScript and React frontend used to operate and monitor processing workflows.",
-    "Automated cloud infrastructure with Python and Ansible and established continuous integration for the project."
+    "Led the replacement of a third-party workflow engine, reviewing the Node.js design and code that resolved data loss caused by database bottlenecks.",
+    "Introduced Packer images so EC2 Auto Scaling groups could launch processing-ready instances without configuring each new host from scratch.",
+    "Wrote most of the Ansible deployment roles and playbooks and introduced automated tests with Molecule.",
+    "Built a Python tool to upload spectrograms in parallel and keep pace with incoming files.",
+    "Served as Scrum Master, mentored engineers and reviewed the React interface for viewing event details."
+  ],
+  "skillDetails": [
+    {
+      "skill": "amazon-ec2",
+      "involvement": "Core"
+    },
+    {
+      "skill": "ansible",
+      "involvement": "Core"
+    },
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "react",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "system-architecture",
+      "involvement": "Core"
+    },
+    {
+      "skill": "system-hardening",
+      "involvement": "Core"
+    },
+    {
+      "skill": "technical-direction",
+      "involvement": "Core"
+    }
   ],
   "skills": [
     "agile-scrum",
     "amazon-ec2",
-    "amazon-rds",
-    "amazon-route53",
-    "amazon-s3",
     "ansible",
     "aws",
-    "bash",
-    "code-reviews",
     "continuous-integration",
-    "git",
-    "groovy",
-    "integration-testing",
-    "javascript",
-    "magic-draw",
-    "mariadb",
-    "mocha",
-    "nginx",
+    "code-reviews",
+    "event-driven-architecture",
+    "infrastructure-as-code",
+    "mentoring",
     "nodejs",
+    "packer",
     "poam-management",
-    "pytest",
     "python",
     "react",
-    "sql",
     "stigs",
     "system-architecture",
     "system-hardening",
-    "unit-testing",
-    "yaml"
-  ],
-  "badges": [
-    "aws",
-    "mariadb",
-    "nodejs",
-    "python",
-    "react",
-    "system-architecture"
+    "technical-direction"
   ]
 }

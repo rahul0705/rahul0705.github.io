@@ -14,14 +14,13 @@
     "ggss"
   ],
   "startDate": "2026-07-20",
-  "description": "Lead the GEO Cloud Compute Subsystem (GCCS) Support Services Systems organization across observability, infrastructure, shared services, and security under NOAA's Geostationary Ground Sustainment Services contract, whose original $275.2 million ceiling has increased to $545.9 million in base and options. Own the supporting systems that enable reliable and timely delivery of processed NOAA products.",
+  "description": "Lead the GCCS teams responsible for observability, infrastructure, shared services and security. Set technical priorities for the systems that support NOAA weather product delivery.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for 30+ GCCS engineers across observability, infrastructure, shared services and security.",
   "highlights": [
-    "Manage more than 12 direct reports and over 30 engineers across the observability, infrastructure, shared-services, and security teams.",
-    "Own the supporting-system strategy and delivery required for GCCS data operations to process and distribute products on schedule.",
-    "Coordinate technical direction and execution across Amazon EKS, S3, EC2, ECR, RDS, IAM, and CDK-based infrastructure.",
-    "Align cross-team security, platform reliability, and shared-service priorities with operational delivery commitments."
+    "Manage more than 12 direct reports across an organization of over 30 engineers.",
+    "Maintain the product subscription service and guide changes to the AWS CDK infrastructure.",
+    "Integrated existing cdk-nag rules into CI/CD to catch infrastructure issues earlier and migrated the test suite from Jest to Vitest."
   ],
   "skillDetails": [
     {
@@ -29,58 +28,68 @@
       "involvement": "Core"
     },
     {
+      "skill": "cdk",
+      "involvement": "Core"
+    },
+    {
+      "skill": "continuous-integration",
+      "involvement": "Core"
+    },
+    {
+      "skill": "docker",
+      "involvement": "Occasional"
+    },
+    {
+      "skill": "jest",
+      "involvement": "Regular",
+      "endDate": "2026-09-30"
+    },
+    {
       "skill": "python",
       "involvement": "Occasional"
+    },
+    {
+      "skill": "system-architecture",
+      "involvement": "Core"
+    },
+    {
+      "skill": "team-leadership",
+      "involvement": "Core"
+    },
+    {
+      "skill": "technical-direction",
+      "involvement": "Core"
+    },
+    {
+      "skill": "typescript",
+      "involvement": "Core"
+    },
+    {
+      "skill": "vitest",
+      "involvement": "Regular",
+      "startDate": "2026-09-01"
     }
   ],
   "skills": [
-    "amazon-cloud-watch",
-    "amazon-dynamo-db",
-    "amazon-ec2",
-    "amazon-ecr",
-    "amazon-efs",
-    "amazon-eks",
-    "amazon-event-bridge",
-    "aws-inspector",
-    "amazon-kinesis",
-    "amazon-rds",
     "amazon-s3",
     "amazon-sns",
     "amazon-sqs",
     "amazon-vpc",
     "aws",
-    "aws-backup",
-    "aws-cloud-trail",
-    "aws-config",
+    "cdk",
     "aws-iam",
     "aws-kms",
-    "aws-secrets-manager",
-    "aws-security-hub",
-    "aws-systems-manager",
-    "bash",
-    "cdk",
+    "aws-lambda",
+    "continuous-integration",
     "docker",
-    "elastic-load-balancing",
-    "git",
-    "helm",
+    "gitlab",
     "jest",
     "nodejs",
-    "postgresql",
-    "powershell",
     "python",
-    "stigs",
     "system-architecture",
-    "system-hardening",
+    "team-leadership",
+    "technical-direction",
     "typescript",
-    "unit-testing",
-    "yaml"
-  ],
-  "badges": [
-    "amazon-eks",
-    "aws",
-    "cdk",
-    "docker",
-    "helm",
-    "typescript"
+    "vitest"
   ]
 }

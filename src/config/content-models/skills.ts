@@ -4,8 +4,8 @@ import { skillCategories } from '../skill-categories';
 
 export const skillContentModel = defineModel({
   name: 'skills',
-  label: 'Skills',
-  labelSingular: 'Skill',
+  label: 'Competencies',
+  labelSingular: 'Competency',
   folder: 'src/content/skills',
   extensions: ['json'],
   format: 'json',
@@ -27,6 +27,22 @@ export const skillContentModel = defineModel({
       multiline: true,
     },
     href: { kind: 'string', label: 'URL' },
-    featured: { kind: 'boolean', default: false, label: 'Feature in technical expertise' },
+    relatedServices: {
+      kind: 'reference',
+      collection: 'skills',
+      multiple: true,
+      default: [],
+      valueField: 'slug',
+      displayFields: ['name'],
+      searchFields: ['name'],
+      label: 'Related services',
+      help: 'Show supporting services in the expertise disclosure when they share a published role. Featured services appear separately.',
+    },
+    featured: {
+      kind: 'boolean',
+      default: false,
+      label: 'Feature in technical expertise',
+      help: 'Only technical entries can be featured. Engineering practices and leadership are described in accomplishments.',
+    },
   },
 });

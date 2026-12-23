@@ -121,7 +121,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
           </ul>
         )}
         {role.badges && role.badges.length > 0 && (
-          <p class="resume-print-keywords"><strong>Skills:</strong> {role.badges.map((skill) => skillCatalog[skill].name).join(', ')}</p>
+          <p class="resume-print-keywords"><strong>Technologies:</strong> {role.badges.map((skill) => skillCatalog[skill].name).join(', ')}</p>
         )}
         <FinancialScopeLinks
           scopes={project.financialScopeIds.map(
@@ -156,7 +156,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
 
   {resume.skills.length > 0 && (
     <section aria-labelledby="print-skills-heading" class="print-avoid-break">
-    <h2 id="print-skills-heading">Skills</h2>
+    <h2 id="print-skills-heading">Additional competencies</h2>
     <dl class="resume-print-skills">
       {resume.skills.map((group) => (
         <div>

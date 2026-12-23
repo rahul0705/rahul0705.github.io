@@ -210,10 +210,19 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   const editor = page.getByRole('group', { name: 'Content Editor' });
   await editor.getByRole('textbox', { name: 'Role title' }).waitFor();
   await editor.getByRole('textbox', { name: 'Resume summary' }).press('Tab');
-  await editor.getByRole('switch', { name: 'Draft' }).scrollIntoViewIfNeeded();
+  // Sveltia mounts the involvement controls as the editor scrolls.
+  await editor.getByRole('textbox', { name: 'Resume summary' }).hover();
+  const core = editor.getByRole('radio', { name: 'Core', exact: true });
+  await expect
+    .poll(async () => {
+      if (await core.isVisible()) return true;
+      await page.mouse.wheel(0, 500);
+      return false;
+    })
+    .toBe(true);
   const preview = editor.frameLocator('iframe').locator('body');
   await expect(preview).toContainText(/git · Regular · Jan 2020 to Apr 2021/i);
-  await editor.getByRole('radio', { name: 'Core', exact: true }).check();
+  await core.check();
   await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
   await editor.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(editor).not.toBeVisible();

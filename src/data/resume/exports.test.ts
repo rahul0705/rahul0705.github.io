@@ -2,6 +2,11 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { getCollection } from 'astro:content';
 import { expect, it, vi } from 'vitest';
 
+vi.mock('./financial-scopes', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./financial-scopes')>();
+  return { ...actual, getFinancialScopeCatalog: async () => actual.financialScopeCatalog };
+});
+
 it('exports only published evidence across formats in December 2026', async () => {
   const entries = await getCollection('experience');
   const hidden = {
@@ -34,6 +39,14 @@ it('exports only published evidence across formats in December 2026', async () =
     expect(resumeText).toContain('TypeScript: Extensive, 5y 5m');
     expect(resumeMarkdown).toContain('TypeScript: Extensive, 5y 5m');
     expect(print).toContain('5y 5m');
+    const marketing = resumeJson.work.find((role) => role.position === 'Software Development Engineer');
+    expect(marketing?.skills).toContain('TypeScript');
+    expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);
+    for (const output of [print, resumeMarkdown, resumeText]) {
+      expect(output).not.toContain('Relevant Coursework');
+      expect(output).not.toContain('AWS Step Functions');
+    }
+    expect(marketing?.skills).toContain('AWS Step Functions');
   } finally {
     vi.useRealTimers();
     vi.doUnmock('astro:content');

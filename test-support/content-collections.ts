@@ -1,8 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 
+import { createAstroSchema } from '@rm-industries/content-model/astro';
 import { vi } from 'vitest';
 import { parse } from 'yaml';
+
+import { experienceContentModel } from '../src/config/content-models/experience';
 
 interface TestCollectionEntry {
   id: string;
@@ -12,6 +15,12 @@ interface TestCollectionEntry {
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+
+const experienceSchema = createAstroSchema(experienceContentModel, {
+  image: () => {
+    throw new Error('No images in experience');
+  },
+});
 
 const readCollection = async (name: string): Promise<TestCollectionEntry[]> => {
   const folder = name === 'financialScopes' ? 'financial-scopes' : name;
@@ -25,25 +34,9 @@ const readCollection = async (name: string): Promise<TestCollectionEntry[]> => {
       const data: unknown =
         extname(file) === '.json' ? JSON.parse(source) : match?.groups ? parse(match.groups.frontmatter) : undefined;
       if (!isRecord(data)) throw new Error(`Could not parse content in ${name}/${file}`);
-      if (name === 'experience') {
-        data.highlights ??= [];
-        data.skills ??= [];
-        data.financialScopeIds ??= [];
-        if (typeof data.startDate !== 'string' || Number.isNaN(Date.parse(data.startDate))) {
-          throw new Error(`Invalid start date in ${name}/${file}`);
-        }
-        data.startDate = new Date(data.startDate);
-        if (data.endDate) {
-          if (typeof data.endDate !== 'string' || Number.isNaN(Date.parse(data.endDate))) {
-            throw new Error(`Invalid end date in ${name}/${file}`);
-          }
-          data.endDate = new Date(data.endDate);
-        }
-      }
-
       return {
         id: basename(file, extname(file)),
-        data,
+        data: name === 'experience' ? experienceSchema.parse(data) : data,
         body: match?.groups?.body ?? '',
       };
     }),

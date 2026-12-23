@@ -4,7 +4,7 @@ interface Props {
   title?: string;
 }
 
-const { groups, title = 'Skills' } = Astro.props;
+const { groups, title = 'Additional competencies' } = Astro.props;
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 const populatedGroups = groups.filter((group) => group.name.trim().length > 0);
 ---

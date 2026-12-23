@@ -1,0 +1,6 @@
+{
+  "name": "Vitest",
+  "category": "testing-quality",
+  "description": "Test JavaScript and TypeScript applications with Vite.",
+  "href": "https://vitest.dev/"
+}

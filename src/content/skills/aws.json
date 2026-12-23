@@ -1,7 +1,8 @@
 {
-  "name": "AWS",
+  "name": "AWS Cloud",
   "category": "cloud-infrastructure",
-  "description": "Cloud Service Provider",
+  "description": "Design and operate cloud infrastructure on Amazon Web Services.",
   "href": "https://aws.amazon.com/",
-  "featured": true
+  "featured": true,
+  "relatedServices": ["aws-lambda", "amazon-vpc", "aws-iam", "aws-kms", "amazon-sns", "amazon-sqs"]
 }

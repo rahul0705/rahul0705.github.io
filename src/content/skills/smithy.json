@@ -1,0 +1,6 @@
+{
+  "name": "Smithy",
+  "category": "languages-frameworks",
+  "description": "Model service interfaces and generate clients and servers from a shared contract.",
+  "href": "https://smithy.io/"
+}

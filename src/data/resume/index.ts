@@ -1,7 +1,7 @@
 import { awards } from './awards';
 import { basics } from './basics';
 import { education } from './education';
-import { experience as allExperience, experienceEntries } from './experience';
+import { referenceMonth, experience as allExperience, experienceEntries } from './experience';
 import {
   groupFeaturedSkills,
   skillLevel,
@@ -19,9 +19,13 @@ export interface SkillGroup {
   keywords: string[];
 }
 
-const skillGroups: SkillGroup[] = [
+const additionalCompetencies: SkillGroup[] = [
   { name: 'Languages', keywords: ['Spanish (fluent)'] },
   { name: 'Operating Systems', keywords: ['Windows', 'macOS', 'GNU/Linux'] },
+];
+
+const skillGroups: SkillGroup[] = [
+  ...additionalCompetencies,
   {
     name: 'Specializations',
     keywords: ['Automation', 'DevOps', 'Cloud', 'Embedded Systems', 'Networking', 'Security'],
@@ -63,17 +67,14 @@ export const resume = {
   experience,
   independentProjects,
   education,
-  skills: skillGroups,
+  skills: additionalCompetencies,
   awards,
   interests,
 };
 
 for (const entry of education) validateSkillIds(entry.skills ?? [], `education entry ${entry.title}`);
 
-export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(
-  allExperience,
-  new Date(),
-);
+const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(allExperience, referenceMonth);
 
 export const featuredSkillGroups = groupFeaturedSkills(
   experienceSkillCoverage,
@@ -100,6 +101,12 @@ export const formatExpertise = (groups: typeof featuredSkillGroups) =>
       ...skill,
       level: skillLevel(skill.score),
       duration: duration.format({ years: Math.floor(skill.months / 12), months: skill.months % 12 }),
+      relatedServices: experienceSkillCoverage.filter(
+        (service) =>
+          skillCatalog[skill.id].relatedServices?.includes(service.id) &&
+          !skillCatalog[service.id].featured &&
+          service.roleIds.some((id) => skill.roleIds.includes(id)),
+      ),
       references: experienceEntries
         .filter((entry) => skill.roleIds.includes(entry.id))
         .map(({ id, data }) => ({ id, project: data.project, organization: data.organization, title: data.title })),
@@ -115,7 +122,7 @@ const resumeTextInput = {
   experience,
   independentProjects,
   education,
-  skillGroups,
+  skillGroups: additionalCompetencies,
   recognitions: awards,
   interests,
 };

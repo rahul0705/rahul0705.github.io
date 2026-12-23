@@ -1,0 +1,19 @@
+{
+  "title": "Intern",
+  "organization": "Boston Scientific",
+  "organizationUrl": "https://en.wikipedia.org/wiki/Boston_Scientific",
+  "project": "Clinical Study Data Migration",
+  "startDate": "2012-05-01",
+  "endDate": "2012-08-01",
+  "description": "Independently built a Perl tool to extract and transform clinical study data for migration to a new database. Documented the process for the team, which continued using the tool after my internship.",
+  "highlights": [],
+  "skillDetails": [
+    {
+      "skill": "perl",
+      "involvement": "Core"
+    }
+  ],
+  "skills": [
+    "perl"
+  ]
+}

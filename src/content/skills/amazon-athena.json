@@ -1,6 +1,0 @@
-{
-  "name": "Amazon Athena",
-  "category": "data-messaging",
-  "description": "AWS serverless interactive query service.",
-  "href": "https://aws.amazon.com/athena/"
-}

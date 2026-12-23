@@ -173,8 +173,10 @@ it('keeps the strongest overlap, retirement and resumed use, excluding future ev
   expect(combined.score).toBeGreaterThan(old.score);
 });
 
-it('keeps EKS evidence distinct from Kubernetes in recorded work', () => {
+it('keeps incidental provisioning out of ratings and respects the testing transition', () => {
   const coverage = deriveSkillExperienceCoverage(recorded, new Date('2026-12-01'));
   expect(coverage.map((skill) => skill.id)).not.toContain('kubernetes');
-  expect(coverage.find((skill) => skill.id === 'amazon-eks')?.roleIds).toHaveLength(3);
+  expect(coverage.map((skill) => skill.id)).not.toContain('amazon-eks');
+  expect(coverage.find(({ id }) => id === 'jest')?.lastUse).toBe('2026-09');
+  expect(coverage.find(({ id }) => id === 'vitest')?.months).toBe(4);
 });

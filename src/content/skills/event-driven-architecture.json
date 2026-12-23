@@ -1,0 +1,5 @@
+{
+  "name": "Event-Driven Architecture",
+  "category": "engineering-practices",
+  "description": "Design services that exchange and respond to events."
+}

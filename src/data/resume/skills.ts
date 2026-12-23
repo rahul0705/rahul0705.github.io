@@ -15,6 +15,11 @@ export const skillCatalog: Record<SkillId, SkillCatalogEntry> = Object.fromEntri
   }),
 );
 
+export const isTechnical = (id: SkillId) => {
+  const { category } = skillCatalog[id];
+  return category !== 'engineering-practices' && category !== 'leadership';
+};
+
 export const categorizedSkills = skillCategories.map((category) => ({
   ...category,
   skills: skillEntries.filter((entry) => entry.data.category === category.value),

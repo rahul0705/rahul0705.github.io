@@ -2,5 +2,6 @@
   "name": "Ansible",
   "category": "delivery-automation",
   "description": "Automation Tool",
-  "href": "https://www.ansible.com/"
+  "href": "https://www.ansible.com/",
+  "featured": true
 }
