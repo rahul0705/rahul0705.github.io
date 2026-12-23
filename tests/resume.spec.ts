@@ -69,7 +69,9 @@ test('the resume has a compact print presentation', async ({ page }) => {
 
   await expect(page.locator('[data-resume-page]')).toBeHidden();
   await expect(page.locator('.resume-print')).toBeVisible();
-  await expect(page.locator('.resume-print .familiarity')).toHaveCount(await page.locator('[role=meter]').count());
+  await expect(page.locator('.resume-print .print-skill')).toHaveCount(await page.locator('[role=meter]').count());
+  const printed = page.locator('.print-skill').filter({ hasText: 'TypeScript' });
+  await expect(printed.locator('span')).toHaveText(['Extensive', /\d+[ym]/]);
   await expect(page.locator('.resume-print-entry')).toHaveCount(printEntryCount);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Additional competencies', exact: true })).toBeVisible();
@@ -145,6 +147,10 @@ test.describe('technical expertise without JavaScript', () => {
     test(`featured skills at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(sitePath('/resume/'));
+      const explanation = page.getByText('How is familiarity rated?');
+      await explanation.press('Enter');
+      await expect(page.getByText(/Ratings reflect how long/)).toBeVisible();
+      await explanation.press('Enter');
       const languages = page.getByRole('region', { name: 'Languages & frameworks' });
       const platforms = page.getByRole('region', { name: 'Infrastructure & automation' });
       for (const group of [languages, platforms]) {
@@ -168,7 +174,14 @@ test.describe('technical expertise without JavaScript', () => {
       await cloud.tap();
       await expect(services).toBeHidden();
       const toggle = languages.locator('summary').filter({ hasText: 'TypeScript' });
+      await expect(toggle).toContainText('Extensive');
+      const duration = languages
+        .locator('details')
+        .filter({ has: page.locator('summary', { hasText: 'TypeScript' }) })
+        .getByText('of experience across');
+      await expect(duration).toBeHidden();
       await toggle.press('Enter');
+      await expect(duration).toBeVisible();
       const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
       await expect(link).toBeVisible();
       await expect(languages.getByRole('link', { name: 'TypeScript documentation' })).toHaveAttribute(

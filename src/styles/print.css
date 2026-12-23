@@ -118,18 +118,14 @@
 
   .print-skill {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 3.5rem 1.5fr;
+    grid-template-columns: minmax(0, 1fr) 6em 4em;
     gap: 0.3rem;
     align-items: center;
     font-size: 8.5pt;
   }
 
-  .familiarity {
-    border: 1px solid;
-  }
-
-  .familiarity span {
-    display: block;
-    border-top: 4pt solid;
+  .print-skill span:last-child {
+    text-align: right;
+    white-space: nowrap;
   }
 }

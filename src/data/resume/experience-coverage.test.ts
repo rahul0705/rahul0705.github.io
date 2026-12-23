@@ -135,7 +135,7 @@ it('renders a stronger meter for Core use without changing duration', async () =
   };
   const occasional = await render('Occasional');
   const core = await render('Core');
-  for (const html of [occasional, core]) expect(html).toContain('2y 6m');
+  for (const html of [occasional, core]) expect(html).toContain('2 years, 6 months of experience');
   expect(core).toContain('aria-valuetext="Extensive"');
   expect(occasional).toContain('aria-valuetext="Strong"');
 });

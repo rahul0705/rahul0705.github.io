@@ -27,8 +27,8 @@ AWS ran from August 2021 to May 2024. Part-time RFIMS support overlapped from Se
 that May, with transitions in June 2025 and July 2026. Only the last role is ongoing. The records preserve the
 underlying days. Project links and contract references belong to their projects. JSON work entries group by employer and
 expose the organization URL. They do not carry all project links or separate contract references. The integrated exports
-include featured skill evidence and print adds familiarity bars. CMS tests edit involvement, save to a local repository
-and verify the preview after reopening. They leave the live repository untouched.
+include featured skill evidence and print pairs familiarity levels with duration. CMS tests edit involvement, save to a
+local repository and verify the preview after reopening. They leave the live repository untouched.
 
 ## Deployed print baseline
 
