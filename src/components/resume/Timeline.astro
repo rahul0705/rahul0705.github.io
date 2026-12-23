@@ -2,6 +2,7 @@
 import { BriefcaseBusiness, GraduationCap } from '@lucide/astro';
 import type { SkillId } from '../../data/resume/skills';
 import type { ContentLink } from '../../lib/content-link';
+import { formatPeriod } from './format-period';
 import TimelineItemContent from './TimelineItemContent.astro';
 
 interface TimelineItem {
@@ -28,14 +29,6 @@ interface Props {
 const { items, type } = Astro.props;
 const MarkerIcon = type === 'work' ? BriefcaseBusiness : GraduationCap;
 
-const formatDate = (value?: string) =>
-  value && new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}-01T00:00:00Z`));
-
-const formatPeriod = (item: TimelineItem) => {
-  const start = formatDate(item.startDate);
-  const end = item.endDate ? formatDate(item.endDate) : item.startDate ? 'Present' : undefined;
-  return [start, end].filter(Boolean).join(' - ');
-};
 ---
 
 <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">

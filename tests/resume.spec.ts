@@ -223,3 +223,33 @@ for (const width of [360, 1280])
     await expect(toolkit.getByRole('listitem')).toHaveText(expected);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
+
+test.describe('project timeline', () => {
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+
+  test('GCCS keeps one overview above or beside the roles without scripts', async ({ page }) => {
+    await page.goto(sitePath('/resume/'));
+    const project = page.getByRole('region', { name: 'GCCS', exact: true });
+    const roles = project.getByRole('article');
+    await expect(roles).toHaveCount(3);
+    await expect(project).toContainText('May 2024 - Present · 3 roles');
+    const menu = project.getByRole('navigation', { name: 'Career progression' });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(menu).toBeVisible({ visible: width === 1280 });
+      await expect(project.getByRole('link', { name: 'NOAA SOLAR-1 mission' })).toBeVisible();
+      const mission = await project
+        .getByText('The team moved GOES-R processing to the cloud.', { exact: true })
+        .boundingBox();
+      const role = await roles.first().boundingBox();
+      assert(mission && role);
+      if (width === 390) expect(mission.y + mission.height).toBeLessThan(role.y);
+      else expect(mission.x + mission.width).toBeLessThan(role.x);
+    }
+    const link = menu.getByRole('link', { name: /Infrastructure Team Lead/ });
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(roles.nth(1)).toBeInViewport();
+    await expect(roles.nth(1)).toBeFocused();
+  });
+});

@@ -1,14 +1,10 @@
 ---
-import { projectContext } from '../../data/resume/experience';
-import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
+import { projectContext, type ExperienceOrganization } from '../../data/resume/experience';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
-import Timeline from './Timeline.astro';
-
-interface TimelineRole {
-  company: ExperienceOrganization;
-  project: ExperienceProject;
-  role: ExperienceRole;
-}
+import { sitePath } from '../../lib/site-url';
+import FinancialScopeLinks from './FinancialScopeLinks.astro';
+import SkillList from './SkillList.astro';
+import { formatPeriod } from './format-period';
 
 interface Props {
   title: string;
@@ -18,34 +14,78 @@ interface Props {
 
 const { title, description, companies } = Astro.props;
 const financialScopes = await getFinancialScopeCatalog();
-const roles: TimelineRole[] = companies.flatMap((company) =>
-  company.projects.flatMap((project) => project.roles.map((role) => ({ company, project, role }))),
-).sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
-
-const timelineItems = roles.map(({ company, project, role }) => ({
-  id: role.id,
-  title: role.title,
-  subtitle: company.name,
-  subtitleHref: company.href,
-  subtitleDetail: project.name,
-  subtitleDetailHref: project.href,
-  additionalInformation: project.additionalInformation,
-  financialScopes: project.financialScopeIds.map((id) => financialScopes[id]),
-  startDate: role.startDate,
-  endDate: role.endDate,
-  description: [projectContext(project,role),role.description].filter(Boolean).join(' '),
-  highlights: role.highlights,
-  skills: role.badges,
-}));
+const projects = companies.flatMap((company) => company.projects
+  .filter(project => project.roles.length)
+  .map(project => ({ company, project })))
+  .sort((a, b) => (b.project.roles[0].startDate ?? '').localeCompare(a.project.roles[0].startDate ?? ''));
+const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-content';
 ---
 
-{roles.length > 0 && (
+{projects.length > 0 && (
   <section>
     <div class="mb-8 max-w-2xl">
       <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
       {description && <p class="mt-2 text-base-content/70">{description}</p>}
     </div>
-
-    <Timeline items={timelineItems} type="work" />
+    {projects.map(({ company, project }) => {
+      const { roles } = project;
+      const context = projectContext(project, roles[0]);
+      // Only summarize a continuous sequence of handoffs. Keep gaps visible in role dates.
+      const continuous = roles.every((role, i) => i === 0 || (role.endDate && role.endDate === roles[i - 1].startDate));
+      const period = continuous && formatPeriod({ startDate: roles.at(-1)?.startDate, endDate: roles[0].endDate });
+      // Latte primary falls below 4.5:1 on the rail and soft badges. Use its content color locally.
+      return (
+        <section id={project.id} aria-label={project.name} class="mb-8 grid scroll-mt-20 items-start gap-6 border-b border-base-300 pb-8 wrap-anywhere [[data-theme=latte]_&]:[--color-primary:var(--color-base-content)] lg:grid-cols-[32%_1fr] lg:gap-8 print:block">
+          <header class="min-w-0 lg:card lg:bg-base-200 lg:p-5">
+            <p class={eyebrow}>{company.href ? <a class="link link-hover" href={sitePath(company.href)}>{company.name}</a> : company.name}</p>
+            <h3 class="mt-2 text-[1.65rem] leading-tight font-semibold text-balance">
+              {project.href ? <a class="link link-hover" href={sitePath(project.href)}>{project.name}</a> : project.name}
+            </h3>
+            {roles.length > 1 && period && <p class="mt-2 text-sm text-primary print:hidden">{period} · {roles.length} roles</p>}
+            {context && <p class="mt-2">{context}</p>}
+            {roles.length > 1 && (
+              <nav aria-label="Career progression" class="mt-6 hidden lg:block print:hidden">
+                <h4 class={eyebrow}>Career progression</h4>
+                <ul class="menu mt-2 w-full p-0">
+                  {roles.map(role => <li class="border-t border-base-300">
+                    <a class="block px-1 py-2 font-medium" href={'#' + role.id}>{role.title}
+                      <span class="block text-sm text-primary">{formatPeriod(role)}</span>
+                    </a>
+                  </li>)}
+                </ul>
+              </nav>
+            )}
+            {project.additionalInformation.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-2">
+                {project.additionalInformation.map(link => <a class="btn btn-sm btn-outline btn-primary h-auto min-h-9 max-w-full py-2 whitespace-normal" href={sitePath(link.url)}>{link.label}</a>)}
+              </div>
+            )}
+            {project.financialScopeIds.length > 0 && <div class="mt-4 text-sm">
+              <FinancialScopeLinks scopes={project.financialScopeIds.map(id => financialScopes[id])} />
+            </div>}
+          </header>
+          <ol class="timeline timeline-vertical timeline-compact timeline-snap-icon min-w-0 print:block">
+            {roles.map((role, i) => (
+              <li class="min-w-0 print:block">
+                {i > 0 && <hr class="print:hidden" />}
+                <div class="timeline-middle print:hidden"><span class="inline-block size-3 rounded-full bg-primary"></span></div>
+                <article id={role.id} tabindex="-1" class="timeline-end mt-0 mb-7 ml-4 min-w-0 scroll-mt-20 self-start space-y-2 target:bg-primary/10">
+                  <div class="flex flex-wrap justify-between gap-x-3 gap-y-1">
+                    <h4 class="text-lg leading-tight font-semibold">{role.title}</h4>
+                    <span class="text-sm text-primary">{formatPeriod(role)}</span>
+                  </div>
+                  {role.description && <p>{role.description}</p>}
+                  {role.highlights && role.highlights.length > 0 && <ul class="list-disc space-y-2 ps-5 marker:text-primary">
+                    {role.highlights.map(highlight => <li>{highlight}</li>)}
+                  </ul>}
+                  <SkillList skills={role.badges} label={role.title + ' skills'} />
+                </article>
+                {i < roles.length - 1 && <hr class="print:hidden" />}
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    })}
   </section>
 )}
