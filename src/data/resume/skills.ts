@@ -21,6 +21,6 @@ export const categorizedSkills = skillCategories.map((category) => ({
 }));
 
 export const validateSkillIds = (ids: Iterable<string>, context: string): void => {
-  const invalidIds = [...ids].filter((id) => !(id in skillCatalog));
+  const invalidIds = [...ids].filter((id) => !Object.hasOwn(skillCatalog, id));
   if (invalidIds.length > 0) throw new Error(`Unknown skill ID in ${context}: ${[...new Set(invalidIds)].join(', ')}`);
 };

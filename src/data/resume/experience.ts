@@ -11,6 +11,7 @@ export interface ExperienceRole {
   description?: string;
   highlights?: string[];
   skills?: SkillId[];
+  skillUsage?: { skill: SkillId; involvement: string; startDate: string; endDate?: string }[];
 }
 
 export interface ExperienceProject {
@@ -33,6 +34,13 @@ const toResumeMonth = (date: Date) => date.toISOString().slice(0, 7);
 
 const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   validateSkillIds(entry.data.skills, entry.id);
+  const details = new Map((entry.data.skillDetails ?? []).map((detail) => [detail.skill, detail]));
+  if (
+    details.size !== (entry.data.skillDetails?.length ?? 0) ||
+    [...details.keys()].some((skill) => !entry.data.skills.includes(skill))
+  ) {
+    throw new Error(`Expected unique details for selected skills in ${entry.id}`);
+  }
 
   return {
     title: entry.data.title,
@@ -41,6 +49,19 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
     description: entry.data.description,
     highlights: entry.data.highlights,
     skills: entry.data.skills,
+    skillUsage: entry.data.skills.map((skill) => {
+      const detail = details.get(skill);
+      const start = detail?.startDate ?? entry.data.startDate;
+      const end = detail?.endDate ?? entry.data.endDate;
+      if (start < entry.data.startDate || (end && (end < start || (entry.data.endDate && end > entry.data.endDate))))
+        throw new Error(`Invalid dates for ${skill} in ${entry.id}`);
+      return {
+        skill,
+        involvement: detail?.involvement ?? 'Regular',
+        startDate: toResumeMonth(start),
+        endDate: end ? toResumeMonth(end) : undefined,
+      };
+    }),
   };
 };
 
@@ -94,6 +115,14 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
   return organizations;
 };
 
-export const experienceEntries = await getCollection('experience');
-export const experienceFinancialScopeIds = financialScopeIdsFromEntries(experienceEntries);
-export const experience = groupExperienceEntries(experienceEntries);
+export const publishedExperience = (entries: ExperienceEntry[]) => {
+  const published = entries.filter((entry) => !entry.data.draft);
+  return {
+    experienceEntries: published,
+    experienceFinancialScopeIds: financialScopeIdsFromEntries(published),
+    experience: groupExperienceEntries(published),
+  };
+};
+export const { experienceEntries, experienceFinancialScopeIds, experience } = publishedExperience(
+  await getCollection('experience'),
+);

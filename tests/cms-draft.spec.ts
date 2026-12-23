@@ -168,3 +168,60 @@ for (const scenario of [
     );
   });
 }
+
+test('CMS saves skill usage and previews it after reopening', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'showDirectoryPicker', {
+      value: async () => (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test', { create: true }),
+    }),
+  );
+  await page.route('https://*.github.com/**', (route) => route.abort());
+  await page.goto(sitePath('/admin/'));
+  await page.evaluate(async () => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test', { create: true });
+    await root.getDirectoryHandle('.git', { create: true });
+    const content = await (
+      await root.getDirectoryHandle('src', { create: true })
+    ).getDirectoryHandle('content', { create: true });
+    const write = async (folder: string, id: string, data: unknown) => {
+      const dir = await content.getDirectoryHandle(folder, { create: true });
+      const writer = await (await dir.getFileHandle(id + '.json', { create: true })).createWritable();
+      await writer.write(JSON.stringify(data));
+      await writer.close();
+    };
+    await write('skills', 'git', { name: 'Git' });
+    await write('skills', 'python', { name: 'Python' });
+    await write('experience', '2020-01-example-test-engineer', {
+      title: 'Engineer',
+      project: 'Test',
+      organization: 'Example',
+      description: 'Development',
+      startDate: '2020-01-01',
+      skills: ['git', 'python'],
+      skillDetails: [{ skill: 'git', involvement: 'Regular', endDate: '2021-04-01' }],
+    });
+  });
+  const open = async () => {
+    await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+    await page.getByRole('treeitem', { name: /^Experience/ }).click();
+    await page.getByRole('row', { name: /Engineer/ }).click();
+  };
+  await open();
+  const editor = page.getByRole('group', { name: 'Content Editor' });
+  await editor.getByRole('textbox', { name: 'Role title' }).waitFor();
+  await editor.getByRole('textbox', { name: 'Resume summary' }).press('Tab');
+  await editor.getByRole('switch', { name: 'Draft' }).scrollIntoViewIfNeeded();
+  const preview = editor.frameLocator('iframe').locator('body');
+  await expect(preview).toContainText(/git · Regular · Jan 2020 to Apr 2021/i);
+  await editor.getByRole('radio', { name: 'Core', exact: true }).check();
+  await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
+  await editor.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(editor).not.toBeVisible();
+  await page.getByRole('button', { name: 'Show Account Menu' }).click();
+  await page.getByRole('menuitem', { name: 'Sign Out', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Work with Local Repository' })).toBeVisible();
+  await page.reload();
+  await open();
+  await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
+  await expect(preview).toContainText(/python · Regular · Jan 2020 to Present/i);
+});

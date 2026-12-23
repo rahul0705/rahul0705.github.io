@@ -85,7 +85,7 @@ describe('Sveltia experience preview', () => {
     expect(rendered).toContain('L3Harris Technologies · WxConnect');
     expect(rendered).toContain('Jan 2014 to Apr 2016');
     expect(rendered).toContain('Recovered GOES data.');
-    expect(rendered).toContain('Flask');
+    expect(rendered).toContain('Flask · Regular · Jan 2014 to Apr 2016');
     expect(rendered).toContain('RFIMS Development');
     expect(rendered).toContain('https://example.com');
     expect(rendered).toContain('Project homepage');
