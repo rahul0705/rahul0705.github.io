@@ -39,6 +39,11 @@ export const toResumeJson = ({
     url: basics.url,
     profiles: basics.profiles,
   },
+  experienceProjects: [...experience, ...independentProjects].flatMap((org) =>
+    org.projects
+      .filter((project) => project.id)
+      .map(({ roles, ...project }) => ({ ...project, organizationId: org.id, roleIds: roles.map((role) => role.id) })),
+  ),
   work: experience.flatMap((organization) =>
     organization.projects.flatMap((project) =>
       project.roles.map((role) => ({

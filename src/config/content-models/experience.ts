@@ -4,6 +4,78 @@ import { financialScopeContentModel } from './financial-scopes';
 import { contentLinkFields } from './shared-fields';
 import { skillContentModel } from './skills';
 
+const projectFields = {
+  projectUrl: {
+    kind: 'string',
+    label: 'Project URL',
+    help: 'Optional public page with more information about the project.',
+  },
+  additionalInformation: {
+    kind: 'list',
+    items: {
+      kind: 'object',
+      required: true,
+      fields: contentLinkFields,
+      label: 'Link',
+    },
+    label: 'Additional information',
+    help: 'Optional contracts, awards, reports, presentations, articles, or other project resources.',
+    itemLabel: '{{fields.label}}',
+  },
+  financialScopeIds: {
+    kind: 'reference',
+    default: [],
+    collection: financialScopeContentModel.name,
+    multiple: true,
+    valueField: 'slug',
+    displayFields: ['name'],
+    searchFields: ['name'],
+    label: 'Financial scopes',
+    help: 'Programs, contracts, budgets, investments, or other financial scope represented by this work.',
+  },
+} as const;
+const sharedFields = {
+  name: { kind: 'string', required: true, label: 'Name' },
+  draft: { kind: 'boolean', default: false, label: 'Draft' },
+  hidden: { kind: 'boolean', default: false, label: 'Hidden' },
+} as const;
+export const organizationModel = defineModel({
+  name: 'organizations',
+  label: 'Organizations',
+  labelSingular: 'Organization',
+  folder: 'src/content/organizations',
+  extensions: ['json'],
+  format: 'json',
+  slug: '{{fields._slug}}',
+  entryLabelField: 'name',
+  fields: { ...sharedFields, organizationUrl: { kind: 'string', label: 'Organization URL' } },
+});
+export const projectModel = defineModel({
+  name: 'projects',
+  label: 'Projects',
+  labelSingular: 'Project',
+  folder: 'src/content/projects',
+  extensions: ['json'],
+  format: 'json',
+  slug: '{{fields._slug}}',
+  entryLabelField: 'name',
+  fields: {
+    ...sharedFields,
+    organizationId: {
+      kind: 'reference',
+      required: true,
+      collection: 'organizations',
+      valueField: 'slug',
+      displayFields: ['name'],
+      searchFields: ['name'],
+      label: 'Organization',
+    },
+    mission: { kind: 'string', multiline: true, label: 'Mission' },
+    audience: { kind: 'string', label: 'Audience' },
+    constraints: { kind: 'string', multiline: true, label: 'Constraints' },
+    ...projectFields,
+  },
+});
 export const experienceContentModel = defineModel({
   name: 'experience',
   label: 'Experience',
@@ -11,44 +83,26 @@ export const experienceContentModel = defineModel({
   folder: 'src/content/experience',
   extensions: ['json'],
   format: 'json',
-  slug: "{{startDate | date('YYYY-MM')}}-{{organization}}-{{project}}-{{title}}",
+  slug: '{{fields._slug}}',
   sort: {
     fields: ['startDate'],
     default: { field: 'startDate', direction: 'descending' },
   },
   fields: {
     title: { kind: 'string', required: true, label: 'Role title' },
-    organization: { kind: 'string', required: true, label: 'Organization' },
-    organizationUrl: { kind: 'string', label: 'Organization URL' },
-    project: { kind: 'string', required: true, label: 'Project or team' },
-    projectUrl: {
-      kind: 'string',
-      label: 'Project URL',
-      help: 'Optional public page with more information about the project.',
-    },
-    additionalInformation: {
-      kind: 'list',
-      items: {
-        kind: 'object',
-        required: true,
-        fields: contentLinkFields,
-        label: 'Link',
-      },
-      label: 'Additional information',
-      help: 'Optional contracts, awards, reports, presentations, articles, or other project resources.',
-      itemLabel: '{{fields.label}}',
-    },
-    financialScopeIds: {
+    projectId: {
       kind: 'reference',
-      default: [],
-      collection: financialScopeContentModel.name,
-      multiple: true,
+      collection: 'projects',
       valueField: 'slug',
       displayFields: ['name'],
       searchFields: ['name'],
-      label: 'Financial scopes',
-      help: 'Programs, contracts, budgets, investments, or other financial scope represented by this work.',
+      label: 'Shared project',
+      help: 'Leave legacy organization, project, links and scopes empty when linking a project.',
     },
+    organization: { kind: 'string', label: 'Legacy organization' },
+    organizationUrl: { kind: 'string', label: 'Organization URL' },
+    project: { kind: 'string', label: 'Legacy project or team' },
+    ...projectFields,
     startDate: {
       kind: 'date',
       required: true,

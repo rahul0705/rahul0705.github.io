@@ -1,18 +1,6 @@
 {
   "title": "Support Services Systems Lead",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "GCCS",
-  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
-  "additionalInformation": [
-    {
-      "label": "NOAA SOLAR-1 mission",
-      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
-    }
-  ],
-  "financialScopeIds": [
-    "ggss"
-  ],
+  "projectId": "gccs",
   "startDate": "2026-07-20",
   "description": "Lead the GCCS teams responsible for observability, infrastructure, shared services and security. Set technical priorities for the systems that support NOAA weather product delivery.",
   "engineersLed": "30+",

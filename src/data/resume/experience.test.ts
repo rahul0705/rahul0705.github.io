@@ -1,13 +1,13 @@
 import { createAstroSchema } from '@rm-industries/content-model/astro';
+import { getCollection } from 'astro:content';
 import { describe, expect, it } from 'vitest';
 
-import { experienceContentModel } from '../../config/content-models/experience';
+import { experienceContentModel, projectModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
 import { selectToolkit } from '../home';
 import { education } from './education';
 import { experienceEntries, publishedExperience, selectRoleBadges } from './experience';
 import { deriveSkillExperienceCoverage, groupFeaturedSkills } from './experience-coverage';
-import { createExperienceSlug } from './experience-slug';
 import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
 describe('experience content', () => {
@@ -17,12 +17,6 @@ describe('experience content', () => {
     expect(categorizedSkills.flatMap(({ skills }) => skills.map(({ id }) => id)).sort()).toEqual(
       Object.keys(skillCatalog).sort(),
     );
-  });
-
-  it('uses the start-date-organization-project-role filename schema', () => {
-    experienceEntries.forEach((entry) => {
-      expect(entry.id).toBe(createExperienceSlug(entry.data));
-    });
   });
 
   it('provides a substantive summary, up to five highlights, and skills for every role', () => {
@@ -126,6 +120,7 @@ describe('published experience', () => {
       { publication: 'Selected', draft: true },
     ].map((fields, index) => ({
       ...entry,
+      id: String(index),
       data: schema.parse(JSON.parse(JSON.stringify({ ...role, project: String(index), ...fields }))),
     }));
     const result = publishedExperience(records);
@@ -138,6 +133,7 @@ describe('published experience', () => {
       { ...entry, data: { ...role, skills: ['gitlab'], endDate: new Date('2020-02-01') } },
       {
         ...entry,
+        id: 'independent',
         data: {
           ...role,
           classification: 'Independent',
@@ -147,7 +143,7 @@ describe('published experience', () => {
           skillDetails: [{ skill: 'c', involvement: 'Regular', startDate: undefined, endDate: new Date('2020-03-01') }],
         },
       },
-      { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
+      { ...entry, id: 'hidden', data: { ...role, publication: 'Hidden', skills: ['python'] } },
     ]);
     const coverage = deriveSkillExperienceCoverage(experience, new Date('2020-04-01'));
     expect(selectToolkit(groupFeaturedSkills(coverage, new Set(['gitlab', 'c'])))).toEqual(['C', 'GitLab']);
@@ -158,7 +154,7 @@ describe('published experience', () => {
   });
   it('inherits role dates unless narrowed and excludes draft roles', () => {
     const entries = publishedExperience([
-      { ...entry, data: { ...role, draft: true } },
+      { ...entry, id: 'draft', data: { ...role, draft: true } },
       {
         ...entry,
         data: schema.parse(
@@ -234,4 +230,74 @@ it('groups editorial picks by raw score, duration and name and rejects unsupport
   expect(selectToolkit(updated)).toEqual(['Python', 'TypeScript', 'React']);
   picks.add('aws');
   expect(() => groupFeaturedSkills(rows, picks)).toThrow('aws');
+});
+
+it('round-trips shared GCCS edits without changing role anchors or publishing hidden ancestors', async () => {
+  const entries = (await getCollection('experience')).filter((e) => e.data.projectId === 'gccs');
+  const organizations = await getCollection('organizations');
+  const projects = await getCollection('projects');
+  const project = projects.find((p) => p.id === 'gccs');
+  if (!project) throw new Error('Missing GCCS project');
+  const schema = createAstroSchema(projectModel, {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  });
+  const edited = {
+    ...project,
+    data: schema.parse(
+      JSON.parse(
+        JSON.stringify({
+          ...project.data,
+          name: 'Renamed',
+          mission: 'Edited',
+          audience: 'Readers',
+          constraints: 'Offline',
+        }),
+      ),
+    ),
+  };
+  const result = publishedExperience(entries, [edited], organizations);
+  expect(result.experience).toMatchObject([
+    {
+      id: 'l3harris',
+      projects: [
+        {
+          id: 'gccs',
+          name: 'Renamed',
+          mission: 'Edited',
+          audience: 'Readers',
+          constraints: 'Offline',
+          additionalInformation: [{ label: 'NOAA SOLAR-1 mission' }],
+          financialScopeIds: ['ggss', 'goes-r-ground-system'],
+        },
+      ],
+    },
+  ]);
+  expect(result.experience[0].projects[0].roles.map((r) => r.id)).toEqual([
+    '2026-07-l3harris-technologies-gccs-support-services-systems-lead',
+    '2025-06-l3harris-technologies-gccs-infrastructure-team-lead',
+    '2024-05-l3harris-technologies-gccs-cloud-infrastructure-engineer-and-deputy-lead',
+  ]);
+  expect(
+    publishedExperience(entries, [{ ...edited, data: { ...edited.data, hidden: true } }], organizations)
+      .experienceEntries,
+  ).toEqual([]);
+  expect(
+    publishedExperience(
+      entries,
+      projects,
+      organizations.map((o) => ({ ...o, data: { ...o.data, draft: true } })),
+    ).experienceFinancialScopeIds,
+  ).toEqual([]);
+  expect(() => publishedExperience(entries, [], organizations)).toThrow('Unknown project');
+  expect(() => publishedExperience(entries, projects, [])).toThrow('Unknown organization');
+  expect(() => publishedExperience([...entries, entries[0]], projects, organizations)).toThrow('Duplicate');
+  expect(() =>
+    publishedExperience(
+      [{ ...entries[0], data: { ...entries[0].data, organization: 'Other' } }],
+      projects,
+      organizations,
+    ),
+  ).toThrow('Conflicting');
 });

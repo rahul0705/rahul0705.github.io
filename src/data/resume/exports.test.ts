@@ -31,6 +31,8 @@ it('exports only published evidence across formats in December 2026', async () =
     const print = await (await AstroContainer.create()).renderToString(Print);
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
       expect(output).not.toContain('withheld');
+    for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
+      expect(output.split('The team moved GOES-R processing to the cloud.')).toHaveLength(2);
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
       featured: true,
       months: 65,
@@ -65,7 +67,7 @@ it('updates both toolkit and expertise when featured skills and published eviden
           return skills.map(({ id, data }) => ({ id, data: { ...data, featured: featured.includes(id) } }));
         if (name === 'experience')
           return entries.map((entry) =>
-            hidden && entry.data.project === 'GCCS'
+            hidden && entry.data.projectId === 'gccs'
               ? { ...entry, data: { ...entry.data, publication: 'Hidden' } }
               : entry,
           );

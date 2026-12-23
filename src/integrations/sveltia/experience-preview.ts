@@ -107,7 +107,7 @@ const getObjects = (entry: PreviewEntry, field: string): unknown[] => {
 export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreviewData => ({
   title: getString(entry, 'title'),
   organization: getString(entry, 'organization'),
-  project: getString(entry, 'project'),
+  project: getString(entry, 'projectId') || getString(entry, 'project'),
   classification: getString(entry, 'classification') || 'Employment',
   publication: getString(entry, 'publication') || 'Automatic',
   projectUrl: getString(entry, 'projectUrl'),

@@ -4,7 +4,7 @@ import { siteURL } from '../../lib/site-url';
 import type { Recognition } from './awards';
 import type { ResumeBasics } from './basics';
 import type { EducationEntry } from './education';
-import type { ExperienceOrganization, ExperienceRole } from './experience';
+import { projectContext, type ExperienceOrganization, type ExperienceProject, type ExperienceRole } from './experience';
 import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
 
@@ -84,19 +84,20 @@ const wrapMarkdown = (value: string, firstPrefix = '', continuationPrefix = '') 
   return lines.join('\n');
 };
 
-const roleText = (organization: ExperienceOrganization, project: string, role: ExperienceRole) => {
-  const projectData = organization.projects.find((candidate) => candidate.name === project);
+const roleText = (organization: ExperienceOrganization, projectData: ExperienceProject, role: ExperienceRole) => {
+  const project = projectData.name;
 
   return [
     role.title,
     [organization.name, project].filter(Boolean).join(' | '),
     formatPeriod(role),
+    projectContext(projectData, role),
     role.description,
     role.highlights?.map((highlight) => `- ${highlight}`).join('\n'),
     role.badges && role.badges.length > 0
       ? `Technologies: ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`
       : undefined,
-    projectData?.additionalInformation.length
+    projectData.additionalInformation.length
       ? `Additional information: ${projectData.additionalInformation.map((output) => `${output.label} (${siteURL(output.url)})`).join(', ')}`
       : undefined,
   ]
@@ -104,21 +105,22 @@ const roleText = (organization: ExperienceOrganization, project: string, role: E
     .join('\n');
 };
 
-const roleMarkdown = (organization: ExperienceOrganization, project: string, role: ExperienceRole) => {
-  const projectData = organization.projects.find((candidate) => candidate.name === project);
+const roleMarkdown = (organization: ExperienceOrganization, projectData: ExperienceProject, role: ExperienceRole) => {
+  const project = projectData.name;
 
   return [
     `### ${role.title}: ${
-      projectData?.href ? `[${project}](${siteURL(projectData.href)})` : project
+      projectData.href ? `[${project}](${siteURL(projectData.href)})` : project
     }${formatYearPeriod(role) ? ` (${formatYearPeriod(role)})` : ''}`,
     `Organization: **${organization.name}**`,
     formatPeriod(role),
+    projectContext(projectData, role),
     role.description ? wrapMarkdown(role.description) : undefined,
     role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
     role.badges && role.badges.length > 0
       ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`)
       : undefined,
-    projectData?.additionalInformation.length
+    projectData.additionalInformation.length
       ? wrapMarkdown(
           `**Additional information:** ${projectData.additionalInformation
             .map((output) => `[${output.label}](${siteURL(output.url)})`)
@@ -133,9 +135,7 @@ const roleMarkdown = (organization: ExperienceOrganization, project: string, rol
 const experienceEntries = (experience: ExperienceOrganization[]) =>
   experience
     .flatMap((organization) =>
-      organization.projects.flatMap((project) =>
-        project.roles.map((role) => ({ organization, project: project.name, role })),
-      ),
+      organization.projects.flatMap((project) => project.roles.map((role) => ({ organization, project, role }))),
     )
     .sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
 
@@ -220,7 +220,7 @@ export const toResumeMarkdown = ({
   const anchors = new Map(
     experienceEntries([...experience, ...independentProjects]).map(({ role, project }) => [
       role.id,
-      slug(`${role.title}: ${project} (${formatYearPeriod(role)})`.trim()),
+      slug(`${role.title}: ${project.name} (${formatYearPeriod(role)})`.trim()),
     ]),
   );
   const contact = [

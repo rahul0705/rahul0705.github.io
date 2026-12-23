@@ -1,4 +1,5 @@
 ---
+import { projectContext } from '../../data/resume/experience';
 import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
 import Timeline from './Timeline.astro';
@@ -32,7 +33,7 @@ const timelineItems = roles.map(({ company, project, role }) => ({
   financialScopes: project.financialScopeIds.map((id) => financialScopes[id]),
   startDate: role.startDate,
   endDate: role.endDate,
-  description: role.description,
+  description: [projectContext(project,role),role.description].filter(Boolean).join(' '),
   highlights: role.highlights,
   skills: role.badges,
 }));

@@ -18,6 +18,10 @@ export interface ExperienceRole {
 }
 
 export interface ExperienceProject {
+  id?: string;
+  mission?: string;
+  audience?: string;
+  constraints?: string;
   name: string;
   href?: string;
   additionalInformation: ContentLink[];
@@ -25,7 +29,14 @@ export interface ExperienceProject {
   roles: ExperienceRole[];
 }
 
+export function projectContext(project: ExperienceProject, role: ExperienceRole) {
+  return project.roles[0] === role
+    ? [project.mission, project.audience, project.constraints].filter(Boolean).join(' ')
+    : '';
+}
+
 export interface ExperienceOrganization {
+  id?: string;
   classification?: string;
   name: string;
   href?: string;
@@ -111,16 +122,30 @@ const financialScopeIdsFromEntries = (entries: ExperienceEntry[]): FinancialScop
   return [...new Set(ids)];
 };
 
-const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganization[] => {
+type ResolvedEntry = ExperienceEntry & {
+  data: {
+    organization: string;
+    project: string;
+    organizationId?: string;
+    mission?: string;
+    audience?: string;
+    constraints?: string;
+  };
+};
+const groupExperienceEntries = (entries: ResolvedEntry[]): ExperienceOrganization[] => {
   const organizations: ExperienceOrganization[] = [];
 
   for (const entry of [...entries].sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime())) {
     const classification = entry.data.classification ?? 'Employment';
     let organization = organizations.find(
-      (candidate) => candidate.name === entry.data.organization && candidate.classification === classification,
+      (candidate) =>
+        (entry.data.organizationId && candidate.id
+          ? candidate.id === entry.data.organizationId
+          : candidate.name === entry.data.organization) && candidate.classification === classification,
     );
     if (!organization) {
       organization = {
+        id: entry.data.organizationId,
         classification,
         name: entry.data.organization,
         href: entry.data.organizationUrl,
@@ -129,13 +154,24 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
       organizations.push(organization);
     }
 
-    let project = organization.projects.find((candidate) => candidate.name === entry.data.project);
+    if (organization.href !== entry.data.organizationUrl)
+      throw new Error('Conflicting organization metadata in ' + entry.id);
+    organization.id ??= entry.data.organizationId;
+    let project = organization.projects.find((candidate) =>
+      candidate.id || entry.data.projectId
+        ? candidate.id === entry.data.projectId
+        : candidate.name === entry.data.project,
+    );
     if (!project) {
       project = {
+        id: entry.data.projectId,
+        mission: entry.data.mission,
+        audience: entry.data.audience,
+        constraints: entry.data.constraints,
         name: entry.data.project,
         href: entry.data.projectUrl,
         additionalInformation: entry.data.additionalInformation ?? [],
-        financialScopeIds: entry.data.financialScopeIds ?? [],
+        financialScopeIds: [...(entry.data.financialScopeIds ?? [])],
         roles: [],
       };
       organization.projects.push(project);
@@ -158,8 +194,64 @@ const groupExperienceEntries = (entries: ExperienceEntry[]): ExperienceOrganizat
   return organizations;
 };
 
-export const publishedExperience = (entries: ExperienceEntry[]) => {
-  const published = entries.filter(
+function byId<T extends { id: string }>(records: T[]) {
+  const index = new Map(records.map((record) => [record.id, record]));
+  if (index.size !== records.length) throw new Error('Duplicate experience ID');
+  return index;
+}
+export const publishedExperience = (
+  entries: ExperienceEntry[],
+  projects: CollectionEntry<'projects'>[] = [],
+  organizations: CollectionEntry<'organizations'>[] = [],
+) => {
+  byId(entries);
+  const owners = byId(organizations);
+  const catalog = byId(projects);
+  for (const { id, data } of projects) {
+    if (!owners.has(data.organizationId)) throw new Error('Unknown organization in ' + id);
+    validateFinancialScopeIds(data.financialScopeIds ?? [], id);
+  }
+  const resolved: ResolvedEntry[] = [];
+  for (const entry of entries) {
+    const { data, id } = entry;
+    if (!data.projectId) {
+      if (!data.organization || !data.project) throw new Error('Missing organization or project in ' + id);
+      resolved.push({ ...entry, data: { ...data, organization: data.organization, project: data.project } });
+      continue;
+    }
+    if (
+      data.organization ||
+      data.organizationUrl ||
+      data.project ||
+      data.projectUrl ||
+      data.additionalInformation?.length ||
+      data.financialScopeIds?.length
+    )
+      throw new Error('Conflicting project fields in ' + id);
+    const project = catalog.get(data.projectId)?.data;
+    if (!project) throw new Error('Unknown project in ' + id);
+    const owner = owners.get(project.organizationId)?.data;
+    if (!owner || owner.hidden || owner.draft || project.hidden || project.draft) continue;
+    const { organizationId, mission, audience, constraints, projectUrl, additionalInformation, financialScopeIds } =
+      project;
+    resolved.push({
+      ...entry,
+      data: {
+        ...data,
+        organizationId,
+        organization: owner.name,
+        organizationUrl: owner.organizationUrl,
+        project: project.name,
+        mission,
+        audience,
+        constraints,
+        projectUrl,
+        additionalInformation,
+        financialScopeIds: financialScopeIds ?? [],
+      },
+    });
+  }
+  const published = resolved.filter(
     ({ data }) =>
       !data.draft &&
       (data.publication === 'Selected' ||
@@ -173,4 +265,6 @@ export const publishedExperience = (entries: ExperienceEntry[]) => {
 };
 export const { experienceEntries, experienceFinancialScopeIds, experience } = publishedExperience(
   await getCollection('experience'),
+  await getCollection('projects'),
+  await getCollection('organizations'),
 );

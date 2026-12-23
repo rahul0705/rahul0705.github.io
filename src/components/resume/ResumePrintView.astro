@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../../lib/site-url';
 import { expertise, resume } from '../../data/resume';
+import { projectContext } from '../../data/resume/experience';
 import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
 import { skillCatalog } from '../../data/resume/skills';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
@@ -110,6 +111,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
             )
           }{formatPeriod(role) && ` | ${formatPeriod(role)}`}
         </p>
+        {projectContext(project,role) && <p>{projectContext(project,role)}</p>}
         {role.description && <p>{role.description}</p>}
         {role.highlights && role.highlights.length > 0 && (
           <ul>

@@ -111,8 +111,8 @@ describe('Sveltia CMS configuration', () => {
       folder: 'src/content/experience',
       format: 'json',
       extension: 'json',
-      slug: "{{startDate | date('YYYY-MM')}}-{{organization}}-{{project}}-{{title}}",
-      summary: "{{startDate | date('YYYY-MM')}} | {{organization}} | {{project}} | {{title}}",
+      slug: { editable: true },
+      summary: "{{startDate | date('YYYY-MM')}} | {{title}} | {{projectId}}{{project}}",
       sortable_fields: {
         fields: ['startDate'],
         default: { field: 'startDate', direction: 'descending' },
@@ -120,6 +120,7 @@ describe('Sveltia CMS configuration', () => {
     });
     expect(experience.fields.map((field) => field.name)).toEqual([
       'title',
+      'projectId',
       'organization',
       'organizationUrl',
       'project',
@@ -196,4 +197,19 @@ describe('Sveltia CMS configuration', () => {
     });
     expect(financialScopes.folder).toBe('src/content/financial-scopes');
   });
+});
+it('protects shared records from deletion and links by filename', () => {
+  for (const name of ['organizations', 'projects'])
+    expect(sveltiaConfig.collections.find((c) => c.name === name)).toMatchObject({ delete: false });
+  for (const [name, field, collection] of [
+    ['experience', 'projectId', 'projects'],
+    ['projects', 'organizationId', 'organizations'],
+  ]) {
+    const model = sveltiaConfig.collections.find((c) => c.name === name);
+    expect(model && 'fields' in model && model.fields.find((f) => f.name === field)).toMatchObject({
+      widget: 'relation',
+      collection,
+      value_field: '{{slug}}',
+    });
+  }
 });

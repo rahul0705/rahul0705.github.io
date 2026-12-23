@@ -1,0 +1,13 @@
+{
+  "name": "GCCS",
+  "organizationId": "l3harris",
+  "mission": "The team moved GOES-R processing to the cloud.",
+  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
+  "additionalInformation": [
+    {
+      "label": "NOAA SOLAR-1 mission",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
+    }
+  ],
+  "financialScopeIds": ["ggss", "goes-r-ground-system"]
+}
