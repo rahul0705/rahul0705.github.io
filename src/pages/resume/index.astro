@@ -71,10 +71,10 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
       )}
 
       <div class="grid gap-16">
+        <ResumeSkillGroups title="Currently exploring" groups={resume.interests} />
         <ExperienceTimeline title="Experience" companies={resume.experience} />
         <ExperienceSkillCoverage skills={experienceSkillCoverage} />
         <ResumeSkillGroups groups={resume.skills} />
-        <ResumeSkillGroups title="Interests" groups={resume.interests} />
         <ResumeTimeline title="Education" items={resume.education} type="education" />
         <ResumeAwards awards={resume.awards} />
       </div>

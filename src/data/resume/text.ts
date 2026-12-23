@@ -171,11 +171,11 @@ export const toResumeText = ({
     basics.name,
     basics.label,
     contact.join('\n'),
+    section('CURRENTLY EXPLORING', interestContent),
     section('EXPERIENCE', experienceContent),
     section('EDUCATION', educationContent),
     section('SKILLS', skillContent),
     section('AWARDS AND ACTIVITIES', awardContent),
-    section('INTERESTS', interestContent),
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -228,11 +228,11 @@ export const toResumeMarkdown = ({
     `# ${basics.name}`,
     basics.label,
     wrapMarkdown(contact.join(' | ')),
+    section('## Currently exploring', interestContent),
     section('## Experience', experienceContent),
     section('## Education', educationContent),
     section('## Skills', skillContent),
     section('## Awards and Activities', awardContent),
-    section('## Interests', interestContent),
   ]
     .filter(Boolean)
     .join('\n\n')

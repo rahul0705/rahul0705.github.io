@@ -17,14 +17,27 @@ describe('Sveltia CMS configuration', () => {
   });
 
   it('registers every shared content model', () => {
-    expect(sveltiaConfig.collections.map((collection) => collection.name)).toEqual(
-      contentModels.map((model) => model.name),
-    );
+    expect(sveltiaConfig.collections.map((collection) => collection.name)).toEqual([
+      ...contentModels.map((model) => model.name),
+      'resume',
+    ]);
+  });
+
+  it('limits the ordered résumé list to three optional interests', () => {
+    expect(sveltiaConfig.collections.find((collection) => collection.name === 'resume')).toMatchObject({
+      files: [
+        {
+          name: 'exploring',
+          file: 'src/data/resume/exploring.json',
+          fields: [{ name: 'interests', widget: 'list', required: false, max: 3 }],
+        },
+      ],
+    });
   });
 
   it('derives the Blog Posts collection from the shared model', () => {
     const blog = sveltiaConfig.collections.find((collection) => collection.name === blogContentModel.name);
-    assert(blog, 'Expected the configured content collection');
+    assert(blog && 'fields' in blog, 'Expected the configured content collection');
 
     expect(blog).toMatchObject({
       name: blogContentModel.name,
@@ -40,7 +53,7 @@ describe('Sveltia CMS configuration', () => {
 
   it('keeps CMS transport settings separate from the shared content fields', () => {
     const blog = sveltiaConfig.collections.find((collection) => collection.name === blogContentModel.name);
-    assert(blog, 'Expected the configured content collection');
+    assert(blog && 'fields' in blog, 'Expected the configured content collection');
 
     expect(sveltiaConfig).toMatchObject({
       load_config_file: false,
@@ -91,7 +104,7 @@ describe('Sveltia CMS configuration', () => {
 
   it('exposes experience entries as individual JSON files', () => {
     const experience = sveltiaConfig.collections.find((collection) => collection.name === experienceContentModel.name);
-    assert(experience, 'Expected the configured content collection');
+    assert(experience && 'fields' in experience, 'Expected the configured content collection');
 
     expect(experience).toMatchObject({
       name: 'experience',
@@ -151,11 +164,11 @@ describe('Sveltia CMS configuration', () => {
 
   it('exposes skills and financial scopes as stable-ID JSON collections', () => {
     const skills = sveltiaConfig.collections.find((collection) => collection.name === skillContentModel.name);
-    assert(skills, 'Expected the configured content collection');
+    assert(skills && 'fields' in skills, 'Expected the configured content collection');
     const financialScopes = sveltiaConfig.collections.find(
       (collection) => collection.name === financialScopeContentModel.name,
     );
-    assert(financialScopes, 'Expected the financial scopes collection');
+    assert(financialScopes && 'fields' in financialScopes, 'Expected the financial scopes collection');
 
     for (const collection of [skills, financialScopes]) {
       expect(collection).toMatchObject({

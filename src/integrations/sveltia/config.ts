@@ -50,9 +50,32 @@ const config = {
   output: {
     omit_empty_optional_fields: true,
   },
-  collections: createSveltiaCollections(contentModels, collectionOptions).map((collection) =>
-    collection.slug === '{{fields._slug}}' ? { ...collection, slug: { editable: true } } : collection,
-  ),
+  collections: [
+    ...createSveltiaCollections(contentModels, collectionOptions).map((collection) =>
+      collection.slug === '{{fields._slug}}' ? { ...collection, slug: { editable: true } } : collection,
+    ),
+    {
+      name: 'resume',
+      label: 'Résumé',
+      files: [
+        {
+          name: 'exploring',
+          label: 'Currently exploring',
+          file: 'src/data/resume/exploring.json',
+          fields: [
+            {
+              name: 'interests',
+              label: 'Currently exploring',
+              widget: 'list',
+              required: false,
+              max: 3,
+              field: { name: 'interest', label: 'Interest', widget: 'string' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
 } satisfies CmsConfig;
 
 // Sveltia validates JSON data and rejects undefined properties from the content-model adapter.
