@@ -21,6 +21,10 @@
       "involvement": "Core"
     },
     {
+      "skill": "continuous-integration",
+      "involvement": "Occasional"
+    },
+    {
       "skill": "python",
       "involvement": "Core"
     }
@@ -29,6 +33,7 @@
     "ansible",
     "bash",
     "c",
+    "continuous-integration",
     "distributed-systems",
     "netcdf",
     "python",

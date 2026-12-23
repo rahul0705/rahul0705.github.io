@@ -3,7 +3,7 @@
 ## Competency review, 23 December 2026
 
 Keep a competency when an eligible role shows personal implementation, design, review or maintenance. Education also
-references the catalog. The review reduced the catalog from 98 entries to 59 and role associations from 284 to 148.
+references the catalog. The review reduced the catalog from 98 entries to 59 and role associations from 284 to 150.
 Engineering practices and leadership belong in the accomplishments. Only technical entries receive familiarity scores.
 Do not feature a qualitative entry.
 

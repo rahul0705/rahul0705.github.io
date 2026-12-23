@@ -15,7 +15,7 @@
   ],
   "startDate": "2019-06-29",
   "endDate": "2021-08-01",
-  "description": "Led eight engineers taking the RFIMS pilot into operation. Focused on infrastructure, deployment and troubleshooting while serving as software Control Account Manager.",
+  "description": "Led eight engineers taking the RFIMS pilot into operation. Managed CI/CD pipelines, deployed infrastructure and troubleshot issues while serving as software Control Account Manager.",
   "leadershipHighlight": "Led eight engineers and used EVMS to manage the RFIMS software budget, absorbing additional security work without exceeding it.",
   "highlights": [
     "Configured VPN tunnels and routing on the AWS side of each site connection and designed DNS routing across commercial AWS and AWS GovCloud.",
@@ -57,6 +57,7 @@
     "ansible",
     "aws",
     "code-reviews",
+    "continuous-integration",
     "control-account-management",
     "evms",
     "factory-acceptance-testing",
