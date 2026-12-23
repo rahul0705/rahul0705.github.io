@@ -74,6 +74,7 @@ const trackedSkills = new Set<SkillId>(
 export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(
   allExperience,
   trackedSkills,
+  new Date(),
 );
 
 export const resumeJson = toResumeJson({

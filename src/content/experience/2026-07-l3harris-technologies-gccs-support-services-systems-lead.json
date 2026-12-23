@@ -23,6 +23,16 @@
     "Coordinate technical direction and execution across Amazon EKS, S3, EC2, ECR, RDS, IAM, and CDK-based infrastructure.",
     "Align cross-team security, platform reliability, and shared-service priorities with operational delivery commitments."
   ],
+  "skillDetails": [
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    }
+  ],
   "skills": [
     "amazon-cloud-watch",
     "amazon-dynamo-db",
@@ -54,7 +64,6 @@
     "git",
     "helm",
     "jest",
-    "kubernetes",
     "nodejs",
     "postgresql",
     "powershell",

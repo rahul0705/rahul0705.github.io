@@ -23,6 +23,16 @@
     "Expanded the cloud platform to support distribution of real-time SOLAR-1 space-weather data alongside GOES products.",
     "Supported the formal transition of GCCS into operations and the Service Transition Readiness Review completed on June 24, 2026."
   ],
+  "skillDetails": [
+    {
+      "skill": "aws",
+      "involvement": "Core"
+    },
+    {
+      "skill": "python",
+      "involvement": "Occasional"
+    }
+  ],
   "skills": [
     "amazon-cloud-watch",
     "amazon-dynamo-db",
@@ -54,7 +64,6 @@
     "git",
     "helm",
     "jest",
-    "kubernetes",
     "nodejs",
     "postgresql",
     "powershell",
