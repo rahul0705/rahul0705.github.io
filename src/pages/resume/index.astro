@@ -79,6 +79,7 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
           </section>
         )}
         <ExperienceTimeline title="Experience" companies={resume.experience} />
+        {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}
         <ExperienceSkillCoverage skills={experienceSkillCoverage} />
         <ResumeSkillGroups groups={resume.skills} />
         <ResumeTimeline title="Education" items={resume.education} type="education" />

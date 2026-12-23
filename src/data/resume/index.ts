@@ -1,7 +1,7 @@
 import { awards } from './awards';
 import { basics } from './basics';
 import { education } from './education';
-import { experience, experienceEntries } from './experience';
+import { experience as allExperience, experienceEntries } from './experience';
 import { deriveSkillExperienceCoverage, type SkillExperienceCoverage } from './experience-coverage';
 import { interests } from './interests';
 import { toResumeJson } from './json';
@@ -49,11 +49,14 @@ const leadership = experienceEntries
   .slice(0, 4)
   .map(({ data }) => data.leadershipHighlight ?? '');
 const engineersLed = peakEngineers(experienceEntries.map(({ data }) => data.engineersLed));
+const experience = allExperience.filter((org) => org.classification !== 'Independent');
+const independentProjects = allExperience.filter((org) => org.classification === 'Independent');
 export const resume = {
   leadership,
   engineersLed,
   basics,
   experience,
+  independentProjects,
   education,
   skills: skillGroups,
   awards,
@@ -69,7 +72,7 @@ const trackedSkills = new Set<SkillId>(
 );
 
 export const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(
-  resume.experience,
+  allExperience,
   trackedSkills,
 );
 
@@ -77,6 +80,7 @@ export const resumeJson = toResumeJson({
   leadership,
   basics,
   experience,
+  independentProjects,
   education,
   skillGroups,
   recognitions: awards,
@@ -84,7 +88,16 @@ export const resumeJson = toResumeJson({
   interests,
 });
 
-const resumeTextInput = { leadership, basics, experience, education, skillGroups, recognitions: awards, interests };
+const resumeTextInput = {
+  leadership,
+  basics,
+  experience,
+  independentProjects,
+  education,
+  skillGroups,
+  recognitions: awards,
+  interests,
+};
 
 export const resumeText = toResumeText(resumeTextInput);
 export const resumeMarkdown = toResumeMarkdown(resumeTextInput);

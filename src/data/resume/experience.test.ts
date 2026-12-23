@@ -5,6 +5,7 @@ import { experienceContentModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
 import { education } from './education';
 import { experienceEntries, publishedExperience } from './experience';
+import { deriveSkillExperienceCoverage } from './experience-coverage';
 import { createExperienceSlug } from './experience-slug';
 import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
 
@@ -98,6 +99,47 @@ describe('published experience', () => {
     startDate: new Date('2020-01-01'),
     endDate: new Date('2021-01-01'),
   };
+  it('only publishes selected business and independent work alongside legacy employment', () => {
+    const records = [
+      {},
+      { classification: 'Business' },
+      { classification: 'Independent' },
+      { classification: 'Business', publication: 'Selected' },
+      { classification: 'Independent', publication: 'Selected' },
+      { publication: 'Hidden' },
+      { publication: 'Selected', draft: true },
+    ].map((fields, index) => ({
+      ...entry,
+      data: schema.parse(JSON.parse(JSON.stringify({ ...role, project: String(index), ...fields }))),
+    }));
+    const result = publishedExperience(records);
+    expect(result.experienceEntries.map(({ data }) => data.project)).toEqual(['0', '3', '4']);
+    expect(result.experience.map((org) => org.classification)).toEqual(['Employment', 'Business', 'Independent']);
+  });
+
+  it('counts overlapping maintenance once and stops counting retired skills', () => {
+    const { experience } = publishedExperience([
+      { ...entry, data: { ...role, skills: ['git'], endDate: new Date('2020-02-01') } },
+      {
+        ...entry,
+        data: {
+          ...role,
+          classification: 'Independent',
+          publication: 'Selected',
+          startDate: new Date('2020-02-01'),
+          endDate: undefined,
+          skillDetails: [{ skill: 'c', involvement: 'Regular', startDate: undefined, endDate: new Date('2020-03-01') }],
+        },
+      },
+      { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
+    ]);
+    expect(
+      deriveSkillExperienceCoverage(experience, new Set(['git', 'c', 'python']), new Date('2020-04-01')),
+    ).toMatchObject([
+      { name: 'Git', months: 4 },
+      { name: 'C', months: 2 },
+    ]);
+  });
   it('inherits role dates unless narrowed and excludes draft roles', () => {
     const entries = publishedExperience([
       { ...entry, data: { ...role, draft: true } },

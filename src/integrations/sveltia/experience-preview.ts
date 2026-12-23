@@ -19,6 +19,8 @@ export interface ExperiencePreviewData {
   title: string;
   organization: string;
   project: string;
+  classification: string;
+  publication: string;
   projectUrl: string;
   additionalInformation: ContentLink[];
   financialScopeIds: string[];
@@ -106,6 +108,8 @@ export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreview
   title: getString(entry, 'title'),
   organization: getString(entry, 'organization'),
   project: getString(entry, 'project'),
+  classification: getString(entry, 'classification') || 'Employment',
+  publication: getString(entry, 'publication') || 'Automatic',
   projectUrl: getString(entry, 'projectUrl'),
   additionalInformation: getObjects(entry, 'additionalInformation').filter(isContentLink),
   financialScopeIds: getStringList(entry, 'financialScopeIds'),
@@ -139,7 +143,9 @@ const renderSection = (h: CreateElement, title: string, content: PreviewElement)
   );
 
 const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
-  const organizationAndProject = [data.organization, data.project].filter(Boolean).join(' · ');
+  const organizationAndProject = [data.organization, data.project, data.classification, data.publication]
+    .filter(Boolean)
+    .join(' · ');
   const dateRange = data.startDate
     ? `${formatDate(data.startDate)} to ${data.endDate ? formatDate(data.endDate) : 'Present'}`
     : data.endDate
