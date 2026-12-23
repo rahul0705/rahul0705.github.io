@@ -12,6 +12,7 @@ export interface ExperienceRole {
   endDate?: string;
   description?: string;
   highlights?: string[];
+  accomplishments?: ExperienceEntry['data']['accomplishments'];
   badges?: SkillId[];
   skills?: SkillId[];
   skillUsage?: { skill: SkillId; involvement: string; startDate: string; endDate?: string }[];
@@ -79,6 +80,18 @@ export function selectRoleBadges(usage: NonNullable<ExperienceRole['skillUsage']
 
 const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
   validateSkillIds(entry.data.skills, entry.id);
+  const accomplishments = entry.data.accomplishments ?? [];
+  byId(accomplishments);
+  for (const { id, text, skills, references } of accomplishments) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !text.trim())
+      throw new Error('Invalid accomplishment in ' + entry.id);
+    if (skills?.some((skill) => !entry.data.skills.includes(skill)))
+      throw new Error('Unselected accomplishment skill in ' + entry.id);
+    for (const { label, url } of references ?? []) {
+      if (!label.trim() || !URL.canParse(url) || new URL(url).protocol !== 'https:')
+        throw new Error('Invalid accomplishment reference in ' + entry.id);
+    }
+  }
   const details = new Map((entry.data.skillDetails ?? []).map((detail) => [detail.skill, detail]));
   if (
     details.size !== (entry.data.skillDetails?.length ?? 0) ||
@@ -108,7 +121,8 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
     startDate: toResumeMonth(entry.data.startDate),
     endDate: entry.data.endDate ? toResumeMonth(entry.data.endDate) : undefined,
     description: entry.data.description,
-    highlights: entry.data.highlights,
+    accomplishments,
+    highlights: [...accomplishments.map((item) => item.text), ...entry.data.highlights],
     skills: entry.data.skills,
     badges,
     skillUsage,

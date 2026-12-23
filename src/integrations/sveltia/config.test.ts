@@ -135,6 +135,7 @@ describe('Sveltia CMS configuration', () => {
       'teamsLed',
       'engineersLed',
       'leadershipHighlight',
+      'accomplishments',
       'highlights',
       'skills',
       'skillDetails',

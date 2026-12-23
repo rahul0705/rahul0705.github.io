@@ -1,4 +1,5 @@
 ---
+import RoleHighlights from './RoleHighlights.astro';
 import { sitePath } from '../../lib/site-url';
 import { expertise, resume } from '../../data/resume';
 import { projectContext } from '../../data/resume/experience';
@@ -115,7 +116,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
         {role.description && <p>{role.description}</p>}
         {role.highlights && role.highlights.length > 0 && (
           <ul>
-            {role.highlights.map((highlight) => <li>{highlight}</li>)}
+            <RoleHighlights role={role} print />
           </ul>
         )}
         {role.badges && role.badges.length > 0 && (

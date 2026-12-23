@@ -5,11 +5,6 @@
   "description": "Lead the GCCS teams responsible for observability, infrastructure, shared services and security. Set technical priorities for the systems that support NOAA weather product delivery.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for 30+ GCCS engineers across observability, infrastructure, shared services and security.",
-  "highlights": [
-    "Manage more than 12 direct reports across an organization of over 30 engineers.",
-    "Maintain the product subscription service and guide changes to the AWS CDK infrastructure.",
-    "Integrated existing cdk-nag rules into CI/CD to catch infrastructure issues earlier and migrated the test suite from Jest to Vitest."
-  ],
   "skillDetails": [
     {
       "skill": "aws",
@@ -79,5 +74,32 @@
     "technical-direction",
     "typescript",
     "vitest"
+  ],
+  "accomplishments": [
+    {
+      "id": "management",
+      "text": "Manage more than 12 direct reports across an organization of over 30 engineers.",
+      "skills": [
+        "team-leadership"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "text": "Maintain the product subscription service and guide changes to the AWS CDK infrastructure.",
+      "skills": [
+        "aws",
+        "cdk"
+      ]
+    },
+    {
+      "id": "testing",
+      "text": "Integrated existing cdk-nag rules into CI/CD to catch infrastructure issues earlier and migrated the test suite from Jest to Vitest.",
+      "skills": [
+        "cdk",
+        "continuous-integration",
+        "jest",
+        "vitest"
+      ]
+    }
   ]
 }

@@ -22,7 +22,7 @@ describe('experience content', () => {
   it('provides a substantive summary, up to five highlights, and skills for every role', () => {
     experienceEntries.forEach((entry) => {
       expect(entry.data.description.trim().length, entry.id).toBeGreaterThanOrEqual(80);
-      expect(entry.data.highlights.length, entry.id).toBeLessThanOrEqual(5);
+      expect(entry.data.highlights.length + (entry.data.accomplishments?.length ?? 0), entry.id).toBeLessThanOrEqual(5);
       expect(entry.data.skills.length, entry.id).toBeGreaterThan(0);
     });
   });
@@ -100,6 +100,18 @@ describe('published experience', () => {
     image: () => {
       throw new Error('No images in experience');
     },
+  });
+  it('reloads reordered GCCS accomplishments with stable IDs, skills and references', () => {
+    const pilot = experienceEntries.find(({ data }) => data.projectId === 'gccs');
+    if (!pilot) throw new Error('Expected GCCS role');
+    const accomplishments = [...pilot.data.accomplishments].reverse();
+    accomplishments[0] = {
+      ...accomplishments[0],
+      references: [{ label: 'Report', url: 'https://example.org/report' }],
+    };
+    expect(schema.parse(JSON.parse(JSON.stringify({ ...pilot.data, accomplishments }))).accomplishments).toEqual(
+      accomplishments,
+    );
   });
   const entry = experienceEntries[0];
   const role = {
@@ -300,4 +312,23 @@ it('round-trips shared GCCS edits without changing role anchors or publishing hi
       organizations,
     ),
   ).toThrow('Conflicting');
+});
+
+it('publishes ordered accomplishment text and rejects ambiguous or invalid evidence', () => {
+  const entry = experienceEntries.find(({ data }) => !data.projectId);
+  if (!entry) throw new Error('Expected legacy role');
+  const bullet = { id: 'delivery', text: 'Delivered.', skills: [entry.data.skills[0]], references: [] };
+  const publish = (
+    accomplishments: { id: string; text: string; skills: string[]; references: { label: string; url: string }[] }[],
+  ) => publishedExperience([{ ...entry, data: { ...entry.data, highlights: ['Legacy'], accomplishments } }]).experience;
+  expect(publish([bullet])[0].projects[0].roles[0].highlights).toEqual(['Delivered.', 'Legacy']);
+  expect(() => publish([bullet, bullet])).toThrow(/duplicate/i);
+  expect(() => publish([{ ...bullet, skills: ['missing'] }])).toThrow(/skill/i);
+  expect(() => publish([{ ...bullet, references: [{ label: 'Bad', url: 'javascript:alert(1)' }] }])).toThrow(
+    /reference/i,
+  );
+  const date = new Date('2026-12-01');
+  expect(deriveSkillExperienceCoverage(publish([bullet]), date)).toEqual(
+    deriveSkillExperienceCoverage(publish([]), date),
+  );
 });

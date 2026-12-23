@@ -69,8 +69,17 @@ const brandAliases = new Map([
                 </div>
               )}
               <ul class="space-y-2 pb-3 pl-4 text-sm">
-                {skill.references.map(({id,organization,project,title})=>(
-                  <li><a class="link" href={`#${id}`}>{organization} · {project} · {title}</a></li>
+                {skill.references.map(({ id, organization, project, title, accomplishments }) => (
+                  <li>
+                    <a class="link" href={`#${id}`}>{organization} · {project} · {title}</a>
+                    {accomplishments?.length ? (
+                      <ul class="list-disc ps-5">
+                        {accomplishments.map(item => (
+                          <li><a class="link inline-block py-1" href={`#${id}--${item.id}`}>{item.text}</a></li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
                 ))}
                 {skillCatalog[skill.id].href && <li><a class="link link-primary" href={skillCatalog[skill.id].href}>{skill.name} documentation</a></li>}
               </ul>

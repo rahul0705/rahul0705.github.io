@@ -4,12 +4,6 @@
   "startDate": "2024-05-06",
   "endDate": "2025-06-24",
   "description": "Designed and implemented the AWS foundation for the GEO Cloud Compute Subsystem (GCCS) as the team moved GOES-R processing to the cloud.",
-  "highlights": [
-    "Championed AWS CDK and TypeScript and trained the infrastructure team to use both.",
-    "Co-designed the subnet layout and implemented least-privilege access for services in an isolated AWS environment.",
-    "Completed infrastructure work estimated at three months in less than one month.",
-    "Developed the first versions of a subscription service for weather product notifications."
-  ],
   "skillDetails": [
     {
       "skill": "amazon-s3",
@@ -88,5 +82,36 @@
     "python",
     "system-architecture",
     "typescript"
+  ],
+  "accomplishments": [
+    {
+      "id": "training",
+      "text": "Championed AWS CDK and TypeScript and trained the infrastructure team to use both.",
+      "skills": [
+        "aws",
+        "cdk",
+        "typescript",
+        "mentoring"
+      ]
+    },
+    {
+      "id": "network",
+      "text": "Co-designed the subnet layout and implemented least-privilege access for services in an isolated AWS environment.",
+      "skills": [
+        "aws",
+        "amazon-vpc",
+        "aws-iam"
+      ]
+    },
+    {
+      "id": "delivery",
+      "text": "Completed infrastructure work estimated at three months in less than one month.",
+      "skills": []
+    },
+    {
+      "id": "subscription",
+      "text": "Developed the first versions of a subscription service for weather product notifications.",
+      "skills": []
+    }
   ]
 }

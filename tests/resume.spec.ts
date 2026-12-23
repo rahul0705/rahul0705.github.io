@@ -143,6 +143,12 @@ for (const width of [390, 1280]) {
 
 test.describe('technical expertise without JavaScript', () => {
   test.use({ javaScriptEnabled: false, hasTouch: true });
+  const fragment = '#2024-05-l3harris-technologies-gccs-cloud-infrastructure-engineer-and-deputy-lead--training';
+  test('opens a shared accomplishment directly', async ({ page }) => {
+    await page.goto(sitePath('/resume/') + fragment);
+    await expect(page.locator(':target')).toContainText('Championed AWS CDK');
+    await expect(page.locator(':target')).toBeInViewport();
+  });
   for (const width of [360, 1280])
     test(`featured skills at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -185,6 +191,14 @@ test.describe('technical expertise without JavaScript', () => {
       await expect(duration).toBeHidden();
       await toggle.press('Enter');
       await expect(duration).toBeVisible();
+      const evidence = languages.getByRole('link', { name: /Championed AWS CDK/ });
+      await expect(evidence).toHaveAttribute('href', fragment);
+      await evidence.press('Enter');
+      await expect(page.locator(':target')).toBeFocused();
+      await page.goBack();
+      await evidence.tap();
+      await expect(page.locator(':target')).toContainText('Championed AWS CDK');
+      await page.goBack();
       const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
       await expect(link).toBeVisible();
       await expect(languages.getByRole('link', { name: 'TypeScript documentation' })).toHaveAttribute(

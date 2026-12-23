@@ -76,6 +76,17 @@ export const projectModel = defineModel({
     ...projectFields,
   },
 });
+const competencyField = {
+  kind: 'reference',
+  default: [],
+  collection: skillContentModel.name,
+  multiple: true,
+  valueField: 'slug',
+  displayFields: ['name'],
+  searchFields: ['name', 'description'],
+  label: 'Competencies',
+  help: 'Select personal contributions. Regular involvement and role dates apply by default. Up to six technical badges are selected automatically. Describe leadership and engineering practices in the highlights.',
+} as const;
 export const experienceContentModel = defineModel({
   name: 'experience',
   label: 'Experience',
@@ -133,23 +144,39 @@ export const experienceContentModel = defineModel({
       label: 'Leadership highlight',
       help: 'One verified example of direction, delivery or developing people.',
     },
+    accomplishments: {
+      kind: 'list',
+      default: [],
+      label: 'Accomplishments',
+      itemLabel: '{{fields.text}}',
+      items: {
+        kind: 'object',
+        required: true,
+        label: 'Accomplishment',
+        fields: {
+          id: {
+            kind: 'string',
+            required: true,
+            label: 'Stable ID',
+            help: 'Use lowercase words separated by hyphens. Keep unchanged after publication.',
+          },
+          text: { kind: 'string', required: true, multiline: true, label: 'Contribution' },
+          skills: { ...competencyField, help: 'Select only competencies used in this role.' },
+          references: {
+            ...projectFields.additionalInformation,
+            label: 'Public references',
+            help: 'Use public HTTPS links.',
+          },
+        },
+      },
+    },
     highlights: {
       kind: 'list',
       default: [],
       items: { kind: 'string', required: true, label: 'Highlight' },
-      label: 'Highlights',
+      label: 'Legacy highlights',
     },
-    skills: {
-      kind: 'reference',
-      default: [],
-      collection: skillContentModel.name,
-      multiple: true,
-      valueField: 'slug',
-      displayFields: ['name'],
-      searchFields: ['name', 'description'],
-      label: 'Competencies',
-      help: 'Select personal contributions. Regular involvement and role dates apply by default. Up to six technical badges are selected automatically. Describe leadership and engineering practices in the highlights.',
-    },
+    skills: competencyField,
     skillDetails: {
       kind: 'list',
       default: [],

@@ -109,7 +109,13 @@ export const formatExpertise = (groups: typeof featuredSkillGroups) =>
       ),
       references: experienceEntries
         .filter((entry) => skill.roleIds.includes(entry.id))
-        .map(({ id, data }) => ({ id, project: data.project, organization: data.organization, title: data.title })),
+        .map(({ id, data }) => ({
+          id,
+          accomplishments: data.accomplishments?.filter((item) => item.skills?.includes(skill.id)),
+          project: data.project,
+          organization: data.organization,
+          title: data.title,
+        })),
     })),
   }));
 
