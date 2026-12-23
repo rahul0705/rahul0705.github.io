@@ -19,12 +19,14 @@ not follow from those intervals. No weights changed.
 
 ## Chronology and exports
 
-Compare the web timeline, CMS preview, print view and three exports at month precision. AWS ran from August 2021 to
-May 2024. Part-time RFIMS support overlapped from September 2021 to May 2024. GCCS started that May, with transitions in
-June 2025 and July 2026. Only the last role is ongoing. Preserve the underlying days. Keep role titles, highlights and
-contract descriptions intact. Project links and contract references belong to their projects. JSON work entries group by
-employer and expose the organization URL. They do not carry all project links or separate contract references. Export
-and print changes are tracked in #253. CMS checks cover the preview renderer, without a live editorial save.
+At the original base (`8612be6`), web, CMS preview, print, JSON and plain text preserve months. Markdown headings show
+only years. Both overlapping roles read 2021–2024, obscuring their different start months and the May handoff. Check
+Markdown again with #253. AWS ran from August 2021 to May 2024. Part-time RFIMS support overlapped from September 2021
+to May 2024. GCCS started that May, with transitions in June 2025 and July 2026. Only the last role is ongoing. Preserve
+the underlying days. Keep role titles, highlights and contract descriptions intact. Project links and contract
+references belong to their projects. JSON work entries group by employer and expose the organization URL. They do not
+carry all project links or separate contract references. Export and print changes are tracked in #253. CMS checks cover
+the preview renderer, without a live editorial save.
 
 ## Deployed print baseline
 
