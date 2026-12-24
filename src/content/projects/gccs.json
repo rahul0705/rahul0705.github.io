@@ -1,7 +1,7 @@
 {
   "name": "GCCS",
   "organizationId": "l3harris",
-  "mission": "The GEO Cloud Compute Subsystem (GCCS) modernized NOAA’s GOES-R ground processing infrastructure, migrating satellite data processing from on-premises bare-metal systems to a containerized architecture running on Amazon Elastic Kubernetes Service (EKS). Under an aggressive operational cutover schedule, the team preserved the existing scientific algorithms while transforming how workloads were deployed, orchestrated and executed. Cloud-native services replaced traditional product distribution and notification mechanisms within a tightly controlled processing environment.",
+  "mission": "The GEO Cloud Compute Subsystem (GCCS) modernized NOAA’s GOES-R ground processing infrastructure, migrating satellite data processing from on-premises bare-metal systems to a containerized architecture running on Amazon Elastic Kubernetes Service (EKS). Under an aggressive operational cutover schedule, the team preserved the existing scientific algorithms while transforming how workloads were deployed, orchestrated and executed. Cloud-native services replaced traditional product distribution and notification mechanisms within a tightly controlled processing environment. GCCS processes data from two operational satellites 24/7 and from test and spare satellites on demand. It generates derived Level 2 weather products.",
   "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
   "additionalInformation": [
     {

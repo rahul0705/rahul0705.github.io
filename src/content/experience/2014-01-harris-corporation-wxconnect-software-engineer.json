@@ -1,16 +1,8 @@
 {
   "title": "Software Engineer",
-  "organization": "Harris Corporation",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Harris_Corporation",
-  "project": "WxConnect",
   "startDate": "2014-01-01",
   "endDate": "2016-04-01",
-  "description": "Helped build WxConnect, a satellite data processing system. Chose C for the processing pipeline and owned the Python software that operators used to monitor, start and stop the system.",
-  "highlights": [
-    "Implemented a decoder for GOES-R Rebroadcast data carried in CCSDS space packets, keeping pace with a combined 31 Mbps stream.",
-    "Developed tooling to produce netCDF files and integrated off-the-shelf software for Himawari processing.",
-    "Introduced Ansible for deployments and applied security hardening requirements."
-  ],
+  "description": "Helped develop the original satellite processing pipeline and owned the system management software.",
   "skillDetails": [
     {
       "skill": "bash",
@@ -38,5 +30,43 @@
     "netcdf",
     "python",
     "stigs"
+  ],
+  "projectId": "wxconnect",
+  "accomplishments": [
+    {
+      "id": "decoder",
+      "text": "Chose C and built a decoder that kept pace with the 31 Mbps GOES Rebroadcast (GRB) stream, reassembling CCSDS space packets in real time.",
+      "skills": [
+        "c"
+      ]
+    },
+    {
+      "id": "products",
+      "text": "Built tools to generate netCDF files and integrated off-the-shelf software for Himawari processing. For scale, the University of Wisconsin measured about 140 GB of compressed ABI Level 1b imagery per day from GOES-16 in Mode 3.",
+      "skills": [
+        "netcdf"
+      ],
+      "references": [
+        {
+          "label": "GOES-16 observed data volumes",
+          "url": "https://cimss.ssec.wisc.edu/csppgeo/includes/documents/AMS2018_GMartin_CSPP_Geo.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "text": "Built Python controls that let operators monitor, start and stop processing using Flask APIs and RabbitMQ messaging.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "deployment",
+      "text": "Introduced Ansible, wrote most deployment roles and playbooks and applied Security Technical Implementation Guides (STIGs).",
+      "skills": [
+        "ansible",
+        "stigs"
+      ]
+    }
   ]
 }

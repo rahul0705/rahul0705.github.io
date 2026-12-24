@@ -1,19 +1,8 @@
 {
   "title": "Software Engineer",
-  "organization": "Harris Corporation",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Harris_Corporation",
-  "project": "GWSAS",
-  "financialScopeIds": [
-    "gwsas-ground-readiness-antennas"
-  ],
   "startDate": "2016-09-01",
   "endDate": "2018-07-01",
-  "description": "Maintained and deployed WxConnect for the National Weather Service’s Geostationary Weather Satellite Antenna Systems program.",
-  "highlights": [
-    "Reduced upgrades from a full day to under an hour by refining Ansible playbooks that customers could run independently.",
-    "Identified signs of interference in satellite imagery, fixed C and Python defects and applied security patches.",
-    "Supported factory and site acceptance testing."
-  ],
+  "description": "Automated WxConnect deployments and maintained the software across sites with two to four processing units each. Assigning one unit per satellite let teams process GOES-East and GOES-West simultaneously.",
   "skillDetails": [
     {
       "skill": "ansible",
@@ -47,5 +36,35 @@
     "factory-acceptance-testing",
     "python",
     "site-acceptance-testing"
+  ],
+  "projectId": "gwsas",
+  "accomplishments": [
+    {
+      "id": "upgrades",
+      "text": "Cut upgrade time from a full day to under an hour by refining Ansible playbooks that customer teams could run without engineering support.",
+      "skills": [
+        "ansible"
+      ]
+    },
+    {
+      "id": "imagery",
+      "text": "Recognized signs of interference in satellite imagery while investigating corrupted weather products."
+    },
+    {
+      "id": "maintenance",
+      "text": "Fixed defects in C and Python and applied security patches.",
+      "skills": [
+        "c",
+        "python"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Provided remote support for factory and site acceptance testing.",
+      "skills": [
+        "factory-acceptance-testing",
+        "site-acceptance-testing"
+      ]
+    }
   ]
 }

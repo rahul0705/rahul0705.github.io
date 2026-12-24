@@ -1,0 +1,6 @@
+{
+  "name": "GWSAS",
+  "organizationId": "harris",
+  "mission": "WxConnect supported National Weather Service forecasters with real-time satellite imagery. The network included eight GWSAS installations in the continental U.S. and two HimawariCast installations outside it.",
+  "financialScopeIds": ["gwsas-ground-readiness-antennas"]
+}
