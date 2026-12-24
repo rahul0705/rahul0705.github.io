@@ -174,13 +174,13 @@
 
   .resume-print h2,
   .resume-print h3,
-  .experience article > div:first-child,
+  .experience article > div:first-of-type,
   .experience header {
     break-after: avoid;
   }
 
   .experience header,
-  .experience article > div:first-child,
+  .experience article > div:first-of-type,
   .experience .list-disc > li,
   .print-skill {
     break-inside: avoid;
