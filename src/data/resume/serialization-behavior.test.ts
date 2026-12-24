@@ -5,7 +5,7 @@ import { toResumeJson } from './json';
 import { toResumeMarkdown, toResumeText } from './text';
 
 const input = {
-  basics: { name: 'Example Person', label: 'Engineer', email: '', url: '', profiles: [] },
+  basics: { name: 'Example Person', label: 'Engineer', summary: 'Example summary.', email: '', url: '', profiles: [] },
   experience: [
     {
       name: 'Example Organization',

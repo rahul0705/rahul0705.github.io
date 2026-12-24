@@ -2,7 +2,7 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "Lead over 30 engineers across infrastructure, observability, shared services and security.",
+  "description": "I now set technical priorities for more than 30 engineers across infrastructure, observability, shared services and security.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
@@ -78,7 +78,7 @@
   "accomplishments": [
     {
       "id": "maintenance",
-      "text": "Own the 24/7 subscription service that handles notifications for over 7 million weather product files daily. Maintain its notification logic and guide changes to its AWS CDK infrastructure.",
+      "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
       "skills": [
         "aws",
         "cdk",
@@ -87,7 +87,7 @@
     },
     {
       "id": "management",
-      "text": "Guide about 12 direct reports day to day. The other engineers work under team leads who report to me.",
+      "text": "Provide day-to-day guidance to about 12 direct reports, including team leads.",
       "skills": [
         "team-leadership",
         "technical-direction"
@@ -95,13 +95,18 @@
     },
     {
       "id": "testing",
-      "text": "Added existing cdk-nag rules to the continuous integration pipeline so engineers could spot infrastructure issues before deployment. Migrated the test suite from Jest to Vitest.",
+      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment. Migrated the test suite from Jest to Vitest.",
       "skills": [
         "cdk",
         "continuous-integration",
         "jest",
         "vitest"
       ]
+    },
+    {
+      "id": "costs",
+      "text": "Manage Kubernetes upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
+      "skills": []
     }
   ]
 }

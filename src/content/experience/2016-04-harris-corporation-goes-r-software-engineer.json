@@ -2,7 +2,7 @@
   "title": "Software Engineer",
   "startDate": "2016-04-01",
   "endDate": "2016-09-01",
-  "description": "Investigated excessive CPU utilization in the GOES-R ground system and proposed sharding its Oracle Coherence data grid.",
+  "description": "I investigated excessive CPU utilization in the GOES-R ground system and proposed sharding its Oracle Coherence data grid.",
   "skillDetails": [
     {
       "skill": "java",

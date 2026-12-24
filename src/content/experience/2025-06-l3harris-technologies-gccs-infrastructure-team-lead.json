@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "Led the rollout of the subscription service and expanded delivery to include real-time space weather data from SOLAR-1.",
+  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
   "skillDetails": [
     {
       "skill": "aws",
@@ -66,35 +66,40 @@
   ],
   "accomplishments": [
     {
-      "id": "priorities",
-      "text": "Set technical priorities for eight direct reports and scheduled infrastructure releases.",
-      "skills": [
-        "technical-direction",
-        "team-leadership"
-      ]
-    },
-    {
       "id": "rollout",
-      "text": "Launched product-specific notifications with links that let customers retrieve files through S3 Access Points.",
+      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1.",
       "skills": [
         "amazon-s3",
         "aws"
       ]
     },
     {
+      "id": "priorities",
+      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
+      "skills": [
+        "technical-direction",
+        "team-leadership"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "text": "Built a TypeScript generator that uses Zod to validate GitLab CI pipelines for approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of a failed release.",
+      "skills": []
+    },
+    {
+      "id": "review",
+      "text": "Established disaster recovery procedures for rebuilding infrastructure with AWS CDK to meet multi-hour recovery objectives.",
+      "skills": []
+    },
+    {
       "id": "security",
-      "text": "Reused the SNS, SQS and Lambda design to route security data across AWS accounts to both AWS Security Hub and Splunk.",
+      "text": "Adapted the SNS, SQS and Lambda design to route security data across AWS accounts to AWS Security Hub and Splunk.",
       "skills": [
         "event-driven-architecture",
         "amazon-sns",
         "amazon-sqs",
         "aws-lambda"
       ]
-    },
-    {
-      "id": "review",
-      "text": "Supported the Service Transition Readiness Review, completed on June 24, 2026.",
-      "skills": []
     }
   ],
   "engineersLed": "8",

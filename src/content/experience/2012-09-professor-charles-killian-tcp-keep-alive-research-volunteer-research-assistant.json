@@ -3,7 +3,7 @@
   "projectId": "tcp-keep-alive-research",
   "startDate": "2012-09-01",
   "endDate": "2012-12-01",
-  "description": "Tested how Linux TCP connections behave when one computer silently loses network connectivity.",
+  "description": "I tested how Linux TCP connections behave when one computer silently loses network connectivity.",
   "skillDetails": [
     {
       "skill": "c",
@@ -26,7 +26,7 @@
   "accomplishments": [
     {
       "id": "keep-alive-validation",
-      "text": "Wrote a C client and server to validate TCP keep-alive behavior across multiple Linux distributions. When we unplugged the server’s network cable, the client could continue sending messages without reporting a socket error.",
+      "text": "Wrote a C client and server to validate TCP keep-alive behavior across multiple Linux distributions. After the server’s network cable was unplugged, the client could continue sending messages without reporting a socket error.",
       "skills": [
         "c",
         "network-testing",

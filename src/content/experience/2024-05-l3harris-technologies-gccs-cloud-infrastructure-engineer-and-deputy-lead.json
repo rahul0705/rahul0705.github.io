@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2024-05-06",
   "endDate": "2025-06-24",
-  "description": "Built AWS infrastructure for the GOES-R migration and designed and implemented the weather product subscription service.",
+  "description": "I designed and built the weather product subscription service and the infrastructure for satellite processing without direct internet access.",
   "skillDetails": [
     {
       "skill": "amazon-eks",
@@ -90,8 +90,35 @@
   ],
   "accomplishments": [
     {
+      "id": "training",
+      "text": "Advocated for AWS CDK and TypeScript over handwritten CloudFormation templates. Trained the infrastructure team to define AWS resources in TypeScript.",
+      "skills": [
+        "cdk",
+        "typescript",
+        "mentoring",
+        "infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "eks",
+      "text": "Built reusable AWS CDK constructs to provision EKS clusters through configuration alone.",
+      "skills": [
+        "amazon-eks",
+        "cdk"
+      ]
+    },
+    {
+      "id": "network",
+      "text": "Co-designed the subnet layout and configured private service endpoints and least-privilege IAM permissions in AWS CDK.",
+      "skills": [
+        "amazon-vpc",
+        "cdk",
+        "aws-iam"
+      ]
+    },
+    {
       "id": "subscription",
-      "text": "Wrote a TypeScript Lambda function to filter messages from Amazon SNS and SQS and route notifications by product. Designed S3 Access Point policies and rewrote bucket references in notifications so customers could retrieve files without direct bucket access.",
+      "text": "Wrote a TypeScript Lambda function to filter and route product notifications from SNS and SQS. Designed S3 Access Point policies and rewrote file links so customers could retrieve products without direct bucket access.",
       "skills": [
         "typescript",
         "aws-lambda",
@@ -105,33 +132,6 @@
       "id": "delivery",
       "text": "Completed an estimated three months of infrastructure work in under a month.",
       "skills": []
-    },
-    {
-      "id": "eks",
-      "text": "Designed and implemented isolated Amazon EKS infrastructure using AWS CDK, enabling containerized satellite processing workloads to operate without direct internet connectivity.",
-      "skills": [
-        "amazon-eks",
-        "cdk"
-      ]
-    },
-    {
-      "id": "network",
-      "text": "Co-designed the subnet layout and implemented it in AWS CDK. Set IAM permissions so each service could reach only the resources it needed.",
-      "skills": [
-        "amazon-vpc",
-        "cdk",
-        "aws-iam"
-      ]
-    },
-    {
-      "id": "training",
-      "text": "Advocated for AWS CDK and TypeScript over handwritten CloudFormation templates and trained the infrastructure team to define infrastructure in code.",
-      "skills": [
-        "cdk",
-        "typescript",
-        "mentoring",
-        "infrastructure-as-code"
-      ]
     }
   ]
 }

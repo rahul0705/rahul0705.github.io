@@ -38,6 +38,7 @@ export const toResumeJson = ({
   basics: {
     name: basics.name,
     label: basics.label,
+    summary: basics.summary,
     email: basics.email,
     url: basics.url,
     profiles: basics.profiles,

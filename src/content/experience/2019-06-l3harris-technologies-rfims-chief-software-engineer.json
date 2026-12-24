@@ -3,7 +3,7 @@
   "title": "Chief Software Engineer",
   "startDate": "2019-06-29",
   "endDate": "2021-08-01",
-  "description": "Managed eight direct reports at L3Harris as the team adapted the Harris pilot for operations. Deployed and troubleshot AWS GovCloud infrastructure and managed the CI/CD pipelines for RFIMS.",
+  "description": "I managed eight direct reports at L3Harris as the team adapted the Harris pilot for operations. I deployed and troubleshot AWS GovCloud infrastructure and managed the CI/CD pipelines for RFIMS.",
   "leadershipHighlight": "Led eight engineers and used EVMS to manage the RFIMS software budget, absorbing additional security work without exceeding it.",
   "skillDetails": [
     {
@@ -57,6 +57,14 @@
   ],
   "accomplishments": [
     {
+      "id": "budget",
+      "text": "As software Control Account Manager, tracked progress with EVMS and delivered the software on time and within budget despite added security responsibilities. The overall RFIMS program finished under budget.",
+      "skills": [
+        "control-account-management",
+        "evms"
+      ]
+    },
+    {
       "id": "network",
       "text": "Connected each detector site to GovCloud by configuring the AWS side of VPN tunnels and routing. Implemented Route 53 DNS routing across commercial AWS and GovCloud.",
       "skills": [
@@ -86,14 +94,6 @@
       "skills": [
         "factory-acceptance-testing",
         "site-acceptance-testing"
-      ]
-    },
-    {
-      "id": "budget",
-      "text": "As software Control Account Manager, used EVMS to track progress and delivered the software on schedule and within its budget despite added security responsibilities. The overall RFIMS program finished under budget.",
-      "skills": [
-        "control-account-management",
-        "evms"
       ]
     }
   ]

@@ -204,6 +204,7 @@ export const toResumeText = ({
     basics.name,
     basics.label,
     contact.join('\n'),
+    basics.summary,
     section('CURRENTLY EXPLORING', interestContent),
     section(
       'TECHNICAL LEADERSHIP AND DELIVERY',
@@ -305,6 +306,7 @@ export const toResumeMarkdown = ({
     `# ${basics.name}`,
     basics.label,
     wrapMarkdown(contact.join(' | ')),
+    ...basics.summary.split('\n\n').map((paragraph) => wrapMarkdown(paragraph)),
     section('## Currently exploring', interestContent),
     section(
       '## Technical leadership and delivery',

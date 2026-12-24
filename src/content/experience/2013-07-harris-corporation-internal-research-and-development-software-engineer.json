@@ -3,7 +3,7 @@
   "projectId": "harris-internal-research-and-development",
   "startDate": "2013-07-01",
   "endDate": "2013-12-01",
-  "description": "Harris explored whether software developed for GOES-R could also support radar processing. This research helped lay the groundwork for WxConnect.",
+  "description": "I tested whether Harris could reuse GOES-R software for radar processing. This research helped lay the groundwork for WxConnect.",
   "skills": [
     "ansible",
     "continuous-integration",

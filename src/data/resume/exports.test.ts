@@ -42,7 +42,9 @@ it('exports only published evidence across formats in December 2026', async () =
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
       expect(output).not.toContain('withheld');
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)]) {
-      expect(output.split('Uncovered existing defects')).toHaveLength(2);
+      for (const paragraph of resumeJson.basics.summary.split('\n\n'))
+        expect(output.replaceAll('&#39;', "'").replace(/\s+/g, ' ')).toContain(paragraph);
+      expect(output.split('Replaced handwritten clients')).toHaveLength(2);
       expect(output.split('Built a Python uploader')).toHaveLength(2);
       expect(output.split('The GEO Cloud Compute Subsystem (GCCS) modernized')).toHaveLength(2);
     }

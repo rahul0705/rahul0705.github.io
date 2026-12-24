@@ -25,6 +25,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
         ))}
       </ul>
     )}
+    {resume.basics.summary.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
   </header>
   <ExperienceTimeline title="Experience" companies={resume.experience} />
   {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}

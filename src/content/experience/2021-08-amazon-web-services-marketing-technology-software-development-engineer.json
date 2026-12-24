@@ -3,7 +3,7 @@
   "projectId": "aws-marketing-technology",
   "startDate": "2021-08-01",
   "endDate": "2024-05-03",
-  "description": "Developed features across the React and TypeScript frontend and Java microservices running on AWS Lambda. Served as the team’s React and CI/CD specialist, advised other teams on implementation and regularly acted as Scrum Master.",
+  "description": "I built features across the React and TypeScript frontend and Java microservices running on AWS Lambda. I served as the team’s React and CI/CD specialist, advised other teams on implementation and regularly acted as Scrum Master.",
   "skillDetails": [
     {
       "skill": "amazon-kinesis",
@@ -75,11 +75,19 @@
   "accomplishments": [
     {
       "id": "api-clients",
-      "text": "Uncovered existing defects, including a date serialization bug found during an API audit. Replaced handwritten client code with TypeScript clients generated from the same Smithy models as the Java services.",
+      "text": "Replaced handwritten clients with TypeScript clients generated from the Smithy models used by the Java services. Found a date serialization bug during an API audit.",
       "skills": [
         "smithy",
         "typescript",
         "java"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "text": "Built reusable CI constructs that standardized pipeline configuration across the team.",
+      "skills": [
+        "continuous-integration",
+        "cdk"
       ]
     },
     {
@@ -89,14 +97,6 @@
         "react",
         "typescript",
         "java"
-      ]
-    },
-    {
-      "id": "pipelines",
-      "text": "Built reusable CI constructs to standardize configuration across the team’s pipelines.",
-      "skills": [
-        "continuous-integration",
-        "cdk"
       ]
     },
     {

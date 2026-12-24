@@ -3,7 +3,7 @@
   "title": "Lead Software Engineer",
   "startDate": "2018-07-01",
   "endDate": "2019-06-29",
-  "description": "Provided technical direction for the 11-person Harris team that built the RFIMS pilot. Helped design the event-driven architecture, selected tools and served as Scrum Master.",
+  "description": "I guided the 11-person Harris team that built the RFIMS pilot. I helped design the event-driven architecture, selected tools and served as Scrum Master.",
   "skillDetails": [
     {
       "skill": "amazon-ec2",
@@ -57,7 +57,7 @@
   "accomplishments": [
     {
       "id": "workflow",
-      "text": "Directed the replacement of a vendor workflow engine after database bottlenecks caused dropped events. Reviewed the team’s Node.js design and code for the replacement, which resolved the data loss.",
+      "text": "Led the replacement of a vendor workflow engine after database bottlenecks caused dropped events. Reviewed the team’s Node.js design and code. The replacement stopped the data loss.",
       "skills": [
         "technical-direction",
         "nodejs",

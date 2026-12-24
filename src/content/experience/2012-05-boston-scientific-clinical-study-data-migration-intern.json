@@ -3,7 +3,7 @@
   "projectId": "clinical-study-data-migration",
   "startDate": "2012-05-01",
   "endDate": "2012-08-01",
-  "description": "Boston Scientific leadership estimated that retiring a legacy database could save tens of millions of dollars. The team first needed to establish whether it could migrate the clinical study records.",
+  "description": "I evaluated whether Boston Scientific could migrate clinical study records to a new database. Leadership estimated that retiring the legacy database could save tens of millions of dollars.",
   "skillDetails": [
     {
       "skill": "perl",
@@ -23,7 +23,7 @@
     },
     {
       "id": "tool-handoff",
-      "text": "Documented the workflow and handed off the tool to the team, which continued using it after my internship.",
+      "text": "Documented the workflow and handed off the tool to the team, which continued using it after the internship.",
       "skills": [
         "perl"
       ]

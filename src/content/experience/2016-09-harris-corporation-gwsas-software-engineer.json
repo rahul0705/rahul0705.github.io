@@ -2,7 +2,7 @@
   "title": "Software Engineer",
   "startDate": "2016-09-01",
   "endDate": "2018-07-01",
-  "description": "Automated WxConnect deployments and maintained the software across sites with two to four processing units each. Assigning one unit per satellite let teams process GOES-East and GOES-West simultaneously.",
+  "description": "I automated WxConnect deployments and maintained the software across sites with two to four processing units each. Assigning one unit per satellite let teams process GOES-East and GOES-West simultaneously.",
   "skillDetails": [
     {
       "skill": "ansible",
