@@ -1,24 +1,31 @@
 {
   "title": "Software Engineer",
-  "organization": "Harris Corporation",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Harris_Corporation",
-  "project": "Internal Research and Development",
-  "additionalInformation": [
-    {
-      "label": "GOES-R service-oriented architecture paper",
-      "url": "https://www.mdpi.com/2072-4292/7/8/10385"
-    }
-  ],
+  "projectId": "harris-internal-research-and-development",
   "startDate": "2013-07-01",
   "endDate": "2013-12-01",
-  "description": "Developed Java prototypes to explore how Harris could reuse its GOES-R architecture for radar processing. This research helped lay the groundwork for WxConnect.",
-  "highlights": [
-    "Administered GitLab, built CI pipelines and automated deployments with Ansible."
-  ],
+  "description": "Harris explored whether software developed for GOES-R could also support radar processing. This research helped lay the groundwork for WxConnect.",
   "skills": [
     "ansible",
     "continuous-integration",
     "gitlab",
     "java"
+  ],
+  "accomplishments": [
+    {
+      "id": "interoperability",
+      "text": "Adapted two existing Harris applications and developed a Java prototype to evaluate their interoperability.",
+      "skills": [
+        "java"
+      ]
+    },
+    {
+      "id": "deployment-automation",
+      "text": "Administered GitLab, built CI pipelines and automated deployments with Ansible under the guidance of an experienced engineer.",
+      "skills": [
+        "ansible",
+        "continuous-integration",
+        "gitlab"
+      ]
+    }
   ]
 }
