@@ -50,7 +50,7 @@ test('PDF preserves project context and ordered accomplishments across pages', a
   };
   for (const entry of [...work, ...projects]) {
     let offset = 0;
-    for (const line of [entry.summary, ...(entry.highlights ?? [])]) {
+    for (const line of [entry.summary ?? entry.description, ...(entry.highlights ?? [])]) {
       if (!line) continue;
       const value = compact(line);
       expect(text.indexOf(value)).toBeGreaterThanOrEqual(offset);
@@ -73,4 +73,4 @@ test('PDF preserves project context and ordered accomplishments across pages', a
   expect(long.length).toBeGreaterThan(pages.length);
   expect(long.join('').replaceAll('•', '')).toContain(compact(fixture.join('')));
 });
-type Entry = { summary?: string; highlights?: string[] };
+type Entry = { summary?: string; description?: string; highlights?: string[] };

@@ -96,10 +96,11 @@ const roleText = (organization: ExperienceOrganization, projectData: ExperienceP
   return [
     role.title,
     [organization.name, project].filter(Boolean).join(' | '),
+    projectData.href ? siteURL(projectData.href) : undefined,
     formatPeriod(role),
     projectContext(projectData, role),
     projectData.relatedProject && projectData.roles[0] === role
-      ? `Related work: ${projectData.relatedProject.name} · ${projectData.relatedProject.organization}`
+      ? `Related work: ${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}`
       : undefined,
     role.description,
     role.highlights?.map((highlight) => `- ${highlight}`).join('\n'),
@@ -123,14 +124,14 @@ const roleMarkdown = (
   const project = projectData.name;
 
   return [
-    `### ${role.title}: ${
+    `### ${role.title ? role.title + ': ' : ''}${
       projectData.href ? `[${project}](${siteURL(projectData.href)})` : project
     }${formatYearPeriod(role) ? ` (${formatYearPeriod(role)})` : ''}`,
-    `Organization: **${organization.name}**`,
+    organization.name ? `Organization: **${organization.name}**` : undefined,
     formatPeriod(role),
     projectContext(projectData, role),
     relatedAnchor && projectData.relatedProject && projectData.roles[0] === role
-      ? `Related work: [${projectData.relatedProject.name} · ${projectData.relatedProject.organization}](#${relatedAnchor})`
+      ? `Related work: [${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}](#${relatedAnchor})`
       : undefined,
     role.description ? wrapMarkdown(role.description) : undefined,
     role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
@@ -230,7 +231,7 @@ export const toResumeMarkdown = ({
   const anchors = new Map(
     orderedRoles([...experience, ...independentProjects]).map(({ role, project }) => [
       role.id,
-      slug(`${role.title}: ${project.name} (${formatYearPeriod(role)})`.trim()),
+      slug(`${role.title ? role.title + ': ' : ''}${project.name} (${formatYearPeriod(role)})`.trim()),
     ]),
   );
   const projectAnchors = new Map(

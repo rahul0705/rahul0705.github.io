@@ -58,8 +58,8 @@ export const toResumeJson = ({
   projects: orderedRoles(independentProjects).map(({ organization: org, project, role }) => ({
     id: role.id,
     name: project.name,
-    entity: org.name,
-    roles: [role.title],
+    entity: org.name || undefined,
+    roles: role.title ? [role.title] : undefined,
     url: project.href,
     startDate: role.startDate,
     endDate: role.endDate,

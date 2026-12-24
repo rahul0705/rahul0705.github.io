@@ -2,7 +2,7 @@ import { createAstroSchema } from '@rm-industries/content-model/astro';
 import { getCollection } from 'astro:content';
 import { describe, expect, it } from 'vitest';
 
-import { experienceContentModel, projectModel } from '../../config/content-models/experience';
+import { experienceContentModel, organizationModel, projectModel } from '../../config/content-models/experience';
 import { skillCategories } from '../../config/skill-categories';
 import { selectToolkit } from '../home';
 import { education } from './education';
@@ -359,4 +359,83 @@ it('links RFIMS only when both employers have eligible roles', async () => {
     { id: 'harris-rfims', relatedProject: { id: 'l3harris-rfims' } },
   ]);
   expect(rfims(roles.filter((e) => e.data.projectId !== 'harris-rfims'))[0].relatedProject).toBeUndefined();
+});
+
+it('publishes a selected standalone contribution without an employer or title', () => {
+  const options = {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  };
+  const project = {
+    id: 'tool',
+    collection: 'projects' as const,
+    data: createAstroSchema(projectModel, options).parse({
+      name: 'Sample tool',
+      additionalInformation: [{ label: 'Demo', url: 'https://example.org/demo' }],
+    }),
+  };
+  const entry = {
+    id: 'build',
+    collection: 'experience' as const,
+    data: createAstroSchema(experienceContentModel, options).parse({
+      projectId: 'tool',
+      classification: 'Independent',
+      publication: 'Selected',
+      startDate: '2020-01-01',
+      description: 'Built a tool.',
+      highlights: [],
+      skills: ['c'],
+    }),
+  };
+  expect(publishedExperience([entry], [project]).experience).toMatchObject([
+    { name: '', projects: [{ name: 'Sample tool', roles: [{ title: '', description: 'Built a tool.' }] }] },
+  ]);
+  expect(() =>
+    publishedExperience([{ ...entry, data: { ...entry.data, classification: 'Business', title: 'Lead' } }], [project]),
+  ).toThrow(/organization/i);
+});
+
+it('groups selected products and counts shared months only after excluding private ancestors', () => {
+  const options = {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  };
+  const owners = ['studio', 'private'].map((id) => ({
+    id,
+    collection: 'organizations' as const,
+    data: createAstroSchema(organizationModel, options).parse({ name: id, draft: id === 'private' }),
+  }));
+  const projects = ['one', 'two', 'hidden', 'private', 'automatic'].map((id) => ({
+    id,
+    collection: 'projects' as const,
+    data: createAstroSchema(projectModel, options).parse({
+      name: id,
+      organizationId: id === 'private' ? 'private' : 'studio',
+      hidden: id === 'hidden',
+      projectUrl: 'https://example.org/' + id,
+      relatedProjectId: id === 'one' ? 'hidden' : undefined,
+    }),
+  }));
+  const roles = projects.map(({ id }) => ({
+    id: 'role-' + id,
+    collection: 'experience' as const,
+    data: createAstroSchema(experienceContentModel, options).parse({
+      projectId: id,
+      classification: 'Business',
+      publication: id === 'automatic' ? 'Automatic' : 'Selected',
+      title: 'Lead',
+      description: 'Built ' + id,
+      startDate: '2020-01-01',
+      endDate: id === 'one' ? '2020-02-01' : '2020-03-01',
+      skills: ['one', 'two'].includes(id) ? ['c'] : ['python'],
+    }),
+  }));
+  const result = publishedExperience(roles, projects, owners);
+  expect(result.experience).toMatchObject([{ name: 'studio', projects: [{ name: 'two' }, { name: 'one' }] }]);
+  expect(JSON.stringify(result)).not.toMatch(/example.org\/(hidden|private|automatic)|"relatedProject"/);
+  expect(deriveSkillExperienceCoverage(result.experience, new Date('2020-04-01'))).toMatchObject([
+    { name: 'C', months: 3 },
+  ]);
 });

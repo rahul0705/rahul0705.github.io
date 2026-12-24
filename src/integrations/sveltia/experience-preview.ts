@@ -143,7 +143,7 @@ const renderSection = (h: CreateElement, title: string, content: PreviewElement)
   );
 
 const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
-  const organizationAndProject = [data.organization, data.project, data.classification, data.publication]
+  const organizationAndProject = [data.organization, data.title && data.project, data.classification, data.publication]
     .filter(Boolean)
     .join(' · ');
   const dateRange = data.startDate
@@ -155,7 +155,7 @@ const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
   return h(
     'header',
     { className: 'border-b border-base-300 pb-5' },
-    h('h1', { className: 'text-3xl font-bold tracking-tight text-base-content' }, data.title),
+    h('h1', { className: 'text-3xl font-bold tracking-tight text-base-content' }, data.title || data.project),
     organizationAndProject
       ? h('p', { className: 'mt-2 text-lg font-medium text-primary' }, organizationAndProject)
       : null,

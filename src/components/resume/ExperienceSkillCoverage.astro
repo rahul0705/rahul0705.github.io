@@ -71,7 +71,7 @@ const brandAliases = new Map([
               <ul class="space-y-2 pb-3 pl-4 text-sm">
                 {skill.references.map(({ id, organization, project, title, accomplishments }) => (
                   <li>
-                    <a class="link" href={`#${id}`}>{organization} · {project} · {title}</a>
+                    <a class="link" href={`#${id}`}>{[organization,project,title].filter(Boolean).join(' · ')}</a>
                     {accomplishments?.length ? (
                       <ul class="list-disc ps-5">
                         {accomplishments.map(item => (

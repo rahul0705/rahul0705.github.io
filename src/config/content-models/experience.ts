@@ -19,7 +19,7 @@ const projectFields = {
       label: 'Link',
     },
     label: 'Additional information',
-    help: 'Optional contracts, awards, reports, presentations, articles, or other project resources.',
+    help: 'Optional repository, demo, contracts, awards, reports, presentations, articles, or other project resources.',
     itemLabel: '{{fields.label}}',
   },
   financialScopeIds: {
@@ -63,7 +63,7 @@ export const projectModel = defineModel({
     ...sharedFields,
     organizationId: {
       kind: 'reference',
-      required: true,
+      help: 'Required except for standalone independent projects.',
       collection: 'organizations',
       valueField: 'slug',
       displayFields: ['name'],
@@ -101,7 +101,7 @@ export const experienceContentModel = defineModel({
     default: { field: 'startDate', direction: 'descending' },
   },
   fields: {
-    title: { kind: 'string', required: true, label: 'Role title' },
+    title: { kind: 'string', label: 'Role title', help: 'Optional for independent contributions.' },
     projectId: {
       kind: 'reference',
       collection: 'projects',
@@ -130,6 +130,7 @@ export const experienceContentModel = defineModel({
       kind: 'string',
       required: true,
       label: 'Resume summary',
+      help: 'Describe your contribution and maintenance history. Use separate dated entries for distinct periods.',
       multiline: true,
     },
     teamSize: { kind: 'string', label: 'Team size', help: 'Use 8, ~8 or 8+. Leave blank if unconfirmed.' },
@@ -221,7 +222,7 @@ export const experienceContentModel = defineModel({
       label: 'Résumé publication',
       default: 'Automatic',
       options: ['Automatic', 'Selected', 'Hidden'].map((value) => ({ value, label: value })),
-      help: 'Automatic includes employment only. Select verified business and independent roles explicitly. Drafts are always excluded.',
+      help: 'Automatic includes employment only. Select business and independent work only after confirming ownership, dates, contributions and permission. Drafts are always excluded.',
     },
     draft: { kind: 'boolean', default: false, label: 'Draft', help: 'Exclude this role from the public résumé.' },
   },

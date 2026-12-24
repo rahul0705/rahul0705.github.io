@@ -129,3 +129,28 @@ it('separates independent projects from professional roles', () => {
   expect(json.work).toEqual([]);
   expect(json.projects[0].name).toBe('Example Project');
 });
+
+it('exports standalone work without empty employer or role labels', () => {
+  const sample = {
+    ...input,
+    experience: [],
+    independentProjects: [
+      {
+        name: '',
+        projects: [
+          {
+            ...input.experience[0].projects[0],
+            href: 'https://example.org/demo',
+            roles: [{ title: '', startDate: '2024-01', description: 'Maintained a tool.' }],
+          },
+        ],
+      },
+    ],
+  };
+  const json = JSON.parse(JSON.stringify(toResumeJson({ ...sample, experienceSkillCoverage: [] })));
+  expect(json.projects[0]).not.toHaveProperty('entity');
+  expect(json.projects[0]).not.toHaveProperty('roles');
+  expect(toResumeMarkdown(sample)).toContain('### [Example Project]');
+  expect(toResumeMarkdown(sample)).not.toContain('Organization:');
+  expect(toResumeText(sample)).toContain('https://example.org/demo');
+});

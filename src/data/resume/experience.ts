@@ -118,7 +118,7 @@ const roleFromEntry = (entry: ExperienceEntry): ExperienceRole => {
 
   return {
     id: entry.id,
-    title: entry.data.title,
+    title: entry.data.title ?? '',
     startDate: toResumeMonth(entry.data.startDate),
     endDate: entry.data.endDate ? toResumeMonth(entry.data.endDate) : undefined,
     description: entry.data.description,
@@ -225,15 +225,18 @@ export const publishedExperience = (
   const owners = byId(organizations);
   const catalog = byId(projects);
   for (const { id, data } of projects) {
-    if (!owners.has(data.organizationId)) throw new Error('Unknown organization in ' + id);
+    if (data.organizationId && !owners.has(data.organizationId)) throw new Error('Unknown organization in ' + id);
     validateFinancialScopeIds(data.financialScopeIds ?? [], id);
   }
   const resolved: ResolvedEntry[] = [];
   for (const entry of entries) {
     const { data, id } = entry;
+    const independent = data.classification === 'Independent';
+    if (!independent && !data.title?.trim()) throw new Error('Missing role title in ' + id);
     if (!data.projectId) {
-      if (!data.organization || !data.project) throw new Error('Missing organization or project in ' + id);
-      resolved.push({ ...entry, data: { ...data, organization: data.organization, project: data.project } });
+      if ((!independent && !data.organization) || !data.project)
+        throw new Error('Missing organization or project in ' + id);
+      resolved.push({ ...entry, data: { ...data, organization: data.organization ?? '', project: data.project } });
       continue;
     }
     if (
@@ -247,8 +250,9 @@ export const publishedExperience = (
       throw new Error('Conflicting project fields in ' + id);
     const project = catalog.get(data.projectId)?.data;
     if (!project) throw new Error('Unknown project in ' + id);
-    const owner = owners.get(project.organizationId)?.data;
-    if (!owner || owner.hidden || owner.draft || project.hidden || project.draft) continue;
+    const owner = project.organizationId ? owners.get(project.organizationId)?.data : undefined;
+    if (!owner && !independent) throw new Error('Missing organization in ' + id);
+    if (owner?.hidden || owner?.draft || project.hidden || project.draft) continue;
     const { organizationId, mission, audience, constraints, projectUrl, additionalInformation, financialScopeIds } =
       project;
     resolved.push({
@@ -256,8 +260,8 @@ export const publishedExperience = (
       data: {
         ...data,
         organizationId,
-        organization: owner.name,
-        organizationUrl: owner.organizationUrl,
+        organization: owner?.name ?? '',
+        organizationUrl: owner?.organizationUrl,
         project: project.name,
         mission,
         audience,
