@@ -12,7 +12,7 @@ it('uses only the largest concurrent engineering scope and retains its qualifier
 
 it('publishes leadership before skills across resume formats', async () => {
   const { resumeJson, resumeText, resumeMarkdown } = await import('./index');
-  expect(resumeJson.leadership).toHaveLength(3);
+  expect(resumeJson.leadership).toHaveLength(4);
   for (const output of [resumeText, resumeMarkdown]) {
     expect(output).toMatch(/technical leadership and delivery[\s\S]+EVMS[\s\S]+competencies/i);
   }

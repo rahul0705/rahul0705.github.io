@@ -21,6 +21,7 @@ export default defineConfig({
     'Catppuccin',
     'CCSDS',
     'cookieless',
+    'cutover',
     'daisyui',
     'EAPS',
     'EVMS',

@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "Led the nine-person GCCS infrastructure team through the transition to operations and extended the platform to distribute real-time SOLAR-1 space weather data.",
+  "description": "Led the rollout of the subscription service and expanded delivery to include real-time space weather data from SOLAR-1.",
   "skillDetails": [
     {
       "skill": "aws",
@@ -67,7 +67,7 @@
   "accomplishments": [
     {
       "id": "priorities",
-      "text": "Set technical direction, schedules and delivery priorities for nine direct reports.",
+      "text": "Set technical priorities for eight direct reports and scheduled infrastructure releases.",
       "skills": [
         "technical-direction",
         "team-leadership"
@@ -75,26 +75,28 @@
     },
     {
       "id": "rollout",
-      "text": "Rolled out a subscription service that used Amazon SNS, SQS and Lambda to filter notifications by customer needs and direct users to products through S3 Access Points.",
+      "text": "Launched product-specific notifications with links that let customers retrieve files through S3 Access Points.",
       "skills": [
-        "amazon-sns",
-        "amazon-sqs",
-        "aws-lambda",
         "amazon-s3",
         "aws"
       ]
     },
     {
       "id": "security",
-      "text": "Adapted the delivery pattern to route security data across accounts to Security Hub and Splunk.",
+      "text": "Reused the SNS, SQS and Lambda design to route security data across AWS accounts to both AWS Security Hub and Splunk.",
       "skills": [
-        "event-driven-architecture"
+        "event-driven-architecture",
+        "amazon-sns",
+        "amazon-sqs",
+        "aws-lambda"
       ]
     },
     {
       "id": "review",
-      "text": "Supported the Service Transition Readiness Review completed on June 24, 2026.",
+      "text": "Supported the Service Transition Readiness Review, completed on June 24, 2026.",
       "skills": []
     }
-  ]
+  ],
+  "engineersLed": "8",
+  "leadershipHighlight": "Led eight GCCS infrastructure engineers through the transition to operations."
 }

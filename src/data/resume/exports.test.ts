@@ -32,7 +32,7 @@ it('exports only published evidence across formats in December 2026', async () =
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
       expect(output).not.toContain('withheld');
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
-      expect(output.split('The team moved GOES-R processing to the cloud.')).toHaveLength(2);
+      expect(output.split('The GEO Cloud Compute Subsystem (GCCS) modernized')).toHaveLength(2);
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
       featured: true,
       months: 65,

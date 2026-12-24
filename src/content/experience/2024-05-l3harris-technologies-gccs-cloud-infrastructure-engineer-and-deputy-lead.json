@@ -3,8 +3,12 @@
   "projectId": "gccs",
   "startDate": "2024-05-06",
   "endDate": "2025-06-24",
-  "description": "Designed and implemented the AWS foundation for the GEO Cloud Compute Subsystem (GCCS) as the team moved GOES-R processing to the cloud.",
+  "description": "Built AWS infrastructure for the GOES-R migration and designed and implemented the weather product subscription service.",
   "skillDetails": [
+    {
+      "skill": "amazon-eks",
+      "involvement": "Regular"
+    },
     {
       "skill": "amazon-s3",
       "involvement": "Core"
@@ -63,6 +67,7 @@
     }
   ],
   "skills": [
+    "amazon-eks",
     "amazon-s3",
     "amazon-sns",
     "amazon-sqs",
@@ -85,33 +90,48 @@
   ],
   "accomplishments": [
     {
-      "id": "training",
-      "text": "Championed AWS CDK and TypeScript and trained the infrastructure team to use both.",
+      "id": "subscription",
+      "text": "Wrote a TypeScript Lambda function to filter messages from Amazon SNS and SQS and route notifications by product. Designed S3 Access Point policies and rewrote bucket references in notifications so customers could retrieve files without direct bucket access.",
       "skills": [
-        "aws",
-        "cdk",
         "typescript",
-        "mentoring"
-      ]
-    },
-    {
-      "id": "network",
-      "text": "Co-designed the subnet layout and implemented least-privilege access for services in an isolated AWS environment.",
-      "skills": [
-        "aws",
-        "amazon-vpc",
-        "aws-iam"
+        "aws-lambda",
+        "amazon-sns",
+        "amazon-sqs",
+        "event-driven-architecture",
+        "amazon-s3"
       ]
     },
     {
       "id": "delivery",
-      "text": "Completed infrastructure work estimated at three months in less than one month.",
+      "text": "Completed an estimated three months of infrastructure work in under a month.",
       "skills": []
     },
     {
-      "id": "subscription",
-      "text": "Developed the first versions of a subscription service for weather product notifications.",
-      "skills": []
+      "id": "eks",
+      "text": "Designed and implemented isolated Amazon EKS infrastructure using AWS CDK, enabling containerized satellite processing workloads to operate without direct internet connectivity.",
+      "skills": [
+        "amazon-eks",
+        "cdk"
+      ]
+    },
+    {
+      "id": "network",
+      "text": "Co-designed the subnet layout and implemented it in AWS CDK. Set IAM permissions so each service could reach only the resources it needed.",
+      "skills": [
+        "amazon-vpc",
+        "cdk",
+        "aws-iam"
+      ]
+    },
+    {
+      "id": "training",
+      "text": "Advocated for AWS CDK and TypeScript over handwritten CloudFormation templates and trained the infrastructure team to define infrastructure in code.",
+      "skills": [
+        "cdk",
+        "typescript",
+        "mentoring",
+        "infrastructure-as-code"
+      ]
     }
   ]
 }

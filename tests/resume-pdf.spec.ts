@@ -41,7 +41,7 @@ test('PDF preserves project context and ordered accomplishments across pages', a
   const pages = await read('resume.pdf');
   const text = pages.join('');
   expect(pages[0]).toContain(compact('Support Services Systems Lead'));
-  expect(text.split(compact('The team moved GOES-R processing to the cloud.'))).toHaveLength(2);
+  expect(text.split(compact('The GEO Cloud Compute Subsystem (GCCS) modernized'))).toHaveLength(2);
   expect(text).toContain(compact('https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch'));
   expect(text).toContain(compact(publicSiteURL + '/blog/2012-11-01-tcp-keepalive'));
   const { work, projects } = (await (await page.request.get(sitePath('/resume.json'))).json()) as {

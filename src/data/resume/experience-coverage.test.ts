@@ -176,7 +176,20 @@ it('keeps the strongest overlap, retirement and resumed use, excluding future ev
 it('keeps incidental provisioning out of ratings and respects the testing transition', () => {
   const coverage = deriveSkillExperienceCoverage(recorded, new Date('2026-12-01'));
   expect(coverage.map((skill) => skill.id)).not.toContain('kubernetes');
-  expect(coverage.map((skill) => skill.id)).not.toContain('amazon-eks');
   expect(coverage.find(({ id }) => id === 'jest')?.lastUse).toBe('2026-09');
   expect(coverage.find(({ id }) => id === 'vitest')?.months).toBe(4);
+});
+
+it('credits Regular Amazon EKS work only to the GCCS deputy role', () => {
+  const deputy = flattenExperienceRoles(recorded).find(
+    ({ title }) => title === 'Cloud Infrastructure Engineer and Deputy Lead',
+  );
+  expect(deputy?.skillUsage).toContainEqual({
+    skill: 'amazon-eks',
+    involvement: 'Regular',
+    startDate: '2024-05',
+    endDate: '2025-06',
+  });
+  const coverage = deriveSkillExperienceCoverage(recorded, new Date('2026-12-01'));
+  expect(coverage.find(({ id }) => id === 'amazon-eks')?.roleIds).toEqual([deputy?.id]);
 });

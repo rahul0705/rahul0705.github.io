@@ -131,7 +131,7 @@ const roleMarkdown = (
     }${formatYearPeriod(role) ? ` (${formatYearPeriod(role)})` : ''}`,
     organization.name ? `Organization: **${organization.name}**` : undefined,
     formatPeriod(role),
-    projectContext(projectData, role),
+    wrapMarkdown(projectContext(projectData, role)),
     relatedAnchor && projectData.relatedProject && projectData.roles[0] === role
       ? `Related work: [${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}](#${relatedAnchor})`
       : undefined,

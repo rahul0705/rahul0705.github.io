@@ -2,9 +2,9 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "Lead the GCCS teams responsible for observability, infrastructure, shared services and security. Set technical priorities for the systems that support NOAA weather product delivery.",
+  "description": "Lead over 30 engineers across infrastructure, observability, shared services and security.",
   "engineersLed": "30+",
-  "leadershipHighlight": "Set technical direction for 30+ GCCS engineers across observability, infrastructure, shared services and security.",
+  "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
     {
       "skill": "aws",
@@ -77,23 +77,25 @@
   ],
   "accomplishments": [
     {
-      "id": "management",
-      "text": "Manage more than 12 direct reports across an organization of over 30 engineers.",
+      "id": "maintenance",
+      "text": "Own the 24/7 subscription service that handles notifications for over 7 million weather product files daily. Maintain its notification logic and guide changes to its AWS CDK infrastructure.",
       "skills": [
-        "team-leadership"
+        "aws",
+        "cdk",
+        "aws-lambda"
       ]
     },
     {
-      "id": "maintenance",
-      "text": "Maintain the product subscription service and guide changes to the AWS CDK infrastructure.",
+      "id": "management",
+      "text": "Guide about 12 direct reports day to day. The other engineers work under team leads who report to me.",
       "skills": [
-        "aws",
-        "cdk"
+        "team-leadership",
+        "technical-direction"
       ]
     },
     {
       "id": "testing",
-      "text": "Integrated existing cdk-nag rules into CI/CD to catch infrastructure issues earlier and migrated the test suite from Jest to Vitest.",
+      "text": "Added existing cdk-nag rules to the continuous integration pipeline so engineers could spot infrastructure issues before deployment. Migrated the test suite from Jest to Vitest.",
       "skills": [
         "cdk",
         "continuous-integration",

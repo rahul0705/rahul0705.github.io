@@ -252,9 +252,7 @@ test.describe('project timeline', () => {
       await page.setViewportSize({ width, height: 844 });
       await expect(menu).toBeVisible({ visible: width === 1280 });
       await expect(project.getByRole('link', { name: 'NOAA SOLAR-1 mission' })).toBeVisible();
-      const mission = await project
-        .getByText('The team moved GOES-R processing to the cloud.', { exact: true })
-        .boundingBox();
+      const mission = await project.getByText('The GEO Cloud Compute Subsystem (GCCS) modernized').boundingBox();
       const role = await roles.first().boundingBox();
       assert(mission && role);
       if (width === 390) expect(mission.y + mission.height).toBeLessThan(role.y);
