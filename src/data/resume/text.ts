@@ -92,6 +92,17 @@ const wrapMarkdown = (value: string, firstPrefix = '', continuationPrefix = '') 
   return lines.join('\n');
 };
 
+const roleHighlights = (role: ExperienceRole, markdown: boolean) =>
+  role.highlights
+    ?.map((highlight, index) => {
+      const links = role.accomplishments?.[index]?.references?.map(({ label, url }) =>
+        markdown ? `[${label}](${siteURL(url)})` : `${label} (${siteURL(url)})`,
+      );
+      const value = [highlight, ...(links ?? [])].join(' ');
+      return markdown ? wrapMarkdown(value, '- ', '  ') : `- ${value}`;
+    })
+    .join('\n');
+
 const roleText = (organization: ExperienceOrganization, projectData: ExperienceProject, role: ExperienceRole) => {
   const project = projectData.name;
 
@@ -105,7 +116,7 @@ const roleText = (organization: ExperienceOrganization, projectData: ExperienceP
       ? `Related work: ${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}`
       : undefined,
     role.description,
-    role.highlights?.map((highlight) => `- ${highlight}`).join('\n'),
+    roleHighlights(role, false),
     role.badges && role.badges.length > 0
       ? `Technologies: ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`
       : undefined,
@@ -136,7 +147,7 @@ const roleMarkdown = (
       ? `Related work: [${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}](#${relatedAnchor})`
       : undefined,
     role.description ? wrapMarkdown(role.description) : undefined,
-    role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
+    roleHighlights(role, true),
     role.badges && role.badges.length > 0
       ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`)
       : undefined,

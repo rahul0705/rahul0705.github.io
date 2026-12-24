@@ -15,6 +15,14 @@ it('exports only published evidence across formats in December 2026', async () =
     data: {
       ...entries[0].data,
       publication: 'Hidden',
+      accomplishments: [
+        {
+          id: 'example',
+          text: 'Example',
+          skills: ['typescript'],
+          references: [{ label: 'Example', url: 'https://example.org/withheld' }],
+        },
+      ],
       project: 'withheld',
       leadershipHighlight: 'withheld',
       skills: ['typescript'],
@@ -56,6 +64,10 @@ it('exports only published evidence across formats in December 2026', async () =
       expect(output).toContain('August 2021 - May 2024');
       expect(output).toMatch(/Senior Cloud Software Engineer.*Software Development Engineer.*Chief Software Engineer/s);
     }
+    const contribution = 'https://github.com/cdklabs/cdk-monitoring-constructs/pull/86';
+    expect(print).toContain(`href="${contribution}"`);
+    expect(resumeMarkdown.replace(/\s+/g, ' ')).toContain(`[CloudWatch log query contribution](${contribution})`);
+    expect(resumeText).toContain(`CloudWatch log query contribution (${contribution})`);
     const marketing = resumeJson.work.find((role) => role.position === 'Software Development Engineer');
     expect(marketing?.skills).toContain('TypeScript');
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);
