@@ -70,8 +70,16 @@ export const toResumeJson = ({
     highlights: role.highlights,
     keywords: role.skills?.map((skill) => skillCatalog[skill].name),
   })),
-  certificates: training.certifications.map(({ title, issued, ...rest }) => ({ name: title, date: issued, ...rest })),
-  continuingEducation: training.courses,
+  ...(training.certifications.length
+    ? {
+        certificates: training.certifications.map(({ title, issued, ...rest }) => ({
+          name: title,
+          date: issued,
+          ...rest,
+        })),
+      }
+    : {}),
+  ...(training.courses.length ? { continuingEducation: training.courses } : {}),
   education: education.map((entry) => ({
     institution: entry.title,
     url: entry.href,

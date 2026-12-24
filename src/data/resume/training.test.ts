@@ -1,8 +1,26 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { readTraining } from './training';
 
 const certificate = { issuer: 'Institute', title: 'Sample', issued: '2020-02-29', draft: false };
+it('expires at midnight UTC after the last valid day', () => {
+  const records = { certifications: [{ ...certificate, expires: '2024-02-29' }] };
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2024-02-29T23:59:59.999Z'));
+    expect(readTraining(records).certifications[0].expired).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(readTraining(records).certifications[0].expired).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+const drafts = {
+  certifications: [{ ...certificate, draft: true }],
+  courses: [{ provider: 'College', course: 'Hidden', date: '2021-01-01', status: 'Completed', draft: true }],
+};
+
 it('publishes only confirmed records and honors the last valid day', () => {
   const records = {
     certifications: [certificate, { ...certificate, expires: '2021-01-01' }, { ...certificate, draft: true }],
@@ -50,6 +68,13 @@ it('exports published training separately from formal education and work', async
     expect(output).toContain('In progress');
     expect(output).toContain('Sample');
   }
+  for (const records of [{}, drafts]) {
+    const hidden = { ...input, training: readTraining(records) };
+    expect(toResumeJson(hidden)).not.toHaveProperty('certificates');
+    expect(toResumeJson(hidden)).not.toHaveProperty('continuingEducation');
+    for (const output of [toResumeText(hidden), toResumeMarkdown(hidden)])
+      expect(output).not.toMatch(/certifications|continuing education|Sample|Hidden/i);
+  }
   const json = toResumeJson(input);
   expect(json).toMatchObject({
     work: [],
@@ -67,8 +92,10 @@ it('renders the same published sections for screen and print and hides empty gro
   const { experimental_AstroContainer: Container } = await import('astro/container');
   const { default: Training } = await import('../../components/resume/ResumeTraining.astro');
   const container = await Container.create();
-  const render = (data: unknown) => container.renderToString(Training, { props: { training: readTraining(data) } });
-  expect(await render({})).not.toContain('<h2');
+  const render = (data: unknown, print = false) =>
+    container.renderToString(Training, { props: { print, training: readTraining(data) } });
+  for (const records of [{}, drafts])
+    for (const print of [true, false]) expect((await render(records, print)).trim()).toBe('');
   const output = await render({
     certifications: [
       certificate,
