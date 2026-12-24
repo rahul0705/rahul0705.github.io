@@ -14,7 +14,7 @@ const { training, print } = Astro.props;
     {items.map(({ text, url }) => (
       <p class="print-avoid-break">
         {text}
-        {url && <a class="link" href={url}>{print ? url : 'Verify credential'}</a>}
+        {url && <a class="link" href={url}>Verify credential</a>}
       </p>
     ))}
   </section>

@@ -19,31 +19,46 @@ test('PDF preserves project context and ordered accomplishments across pages', a
   const read = async (name: string) => {
     const path = info.outputPath(name);
     await page.pdf({ path, format: 'Letter' });
-    return execFileSync(
+    const output = execFileSync(
       'swift',
       [
         '-e',
         `
  import PDFKit
  let pdf = PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments[1]))!
- for i in 0..<pdf.pageCount {
- print(pdf.page(at:i)!.string!, terminator:"\\u{c}")
+ let pages = (0..<pdf.pageCount).map { pdf.page(at: $0)! }
+ let links = pages.flatMap { $0.annotations }.compactMap { annotation -> String? in
+   if let action = annotation.action as? PDFActionURL { return action.url?.absoluteString }
+   if let action = annotation.action as? PDFActionGoTo, action.destination.page != nil { return "#" }
+   return nil
  }
+ let result = ["pages": pages.map { $0.string! }, "links": links]
+ print(String(data: try JSONSerialization.data(withJSONObject: result), encoding: .utf8)!)
  `,
         path,
       ],
       { encoding: 'utf8' },
-    )
-      .trim()
-      .split('\f')
-      .map(compact);
+    );
+    const { pages, links } = JSON.parse(output) as { pages: string[]; links: string[] };
+    return { pages: pages.map(compact), links };
   };
-  const pages = await read('resume.pdf');
+  const { pages, links } = await read('resume.pdf');
   const text = pages.join('');
   expect(pages[0]).toContain(compact('Support Services Systems Lead'));
   expect(text.split(compact('The GEO Cloud Compute Subsystem (GCCS) modernized'))).toHaveLength(2);
-  expect(text).toContain(compact('https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch'));
-  expect(text).toContain(compact(publicSiteURL + '/blog/2012-11-01-tcp-keepalive'));
+  expect(text).not.toMatch(/https?:\/\/|mailto:|www\.|\(#/i);
+  expect(text).toContain('LinkedInGitHub');
+  const expected = await page
+    .locator('.resume-print a[href]:visible')
+    .evaluateAll((anchors) =>
+      anchors.map((anchor) =>
+        anchor.getAttribute('href')?.startsWith('#') ? '#' : (anchor as HTMLAnchorElement).href,
+      ),
+    );
+  expect(links).toContain(publicSiteURL + '/blog/2012-11-01-tcp-keepalive');
+  expect(links).toContain('https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch');
+  expect(links).toContain('#');
+  expect(new Set(links)).toEqual(new Set(expected));
   const { work, projects } = (await (await page.request.get(sitePath('/resume.json'))).json()) as {
     work: Entry[];
     projects: Entry[];
@@ -69,7 +84,7 @@ test('PDF preserves project context and ordered accomplishments across pages', a
         list.append(item);
       }
     }, fixture);
-  const long = await read('long.pdf');
+  const { pages: long } = await read('long.pdf');
   expect(long.length).toBeGreaterThan(pages.length);
   expect(long.join('').replaceAll('•', '')).toContain(compact(fixture.join('')));
 });

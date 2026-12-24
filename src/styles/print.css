@@ -139,18 +139,10 @@
     text-shadow: none;
   }
 
-  .experience :not(.tooltip) > a::after {
-    content: ' (' attr(href) ')';
-    font-size: 8.5pt;
-    font-family: Arial, sans-serif;
-    font-weight: normal;
-    letter-spacing: normal;
-    text-transform: none;
-    overflow-wrap: anywhere;
-  }
-
-  .experience a[data-print-url]::after {
-    content: ' (' attr(data-print-url) ')';
+  .resume-print a[href] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.5pt;
+    text-underline-offset: 0.12em;
   }
 
   .experience ul[aria-label] {

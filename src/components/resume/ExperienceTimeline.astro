@@ -44,7 +44,12 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
           <header class="min-w-0 lg:card lg:bg-base-200 lg:p-5">
             {company.classification !== 'Business' && company.name && <p class={eyebrow}>{company.href ? <a class="link link-hover" href={sitePath(company.href)}>{company.name}</a> : company.name}</p>}
             <h3 class="mt-2 text-[1.65rem] leading-tight font-semibold text-balance">
-              {project.href ? <a class="link link-hover" href={sitePath(project.href)} data-print-url={siteURL(project.href)}>{project.name}</a> : project.name}
+              {project.href ? (
+                <>
+                  <a class="link link-hover no-print" href={sitePath(project.href)}>{project.name}</a>
+                  <a class="hidden print:inline" href={siteURL(project.href)}>{project.name}</a>
+                </>
+              ) : project.name}
             </h3>
             {roles.length > 1 && roles.every(role => role.title) && period && <p class="mt-2 text-sm text-primary print:hidden">{period} · {roles.length} roles</p>}
             {project.relatedProject && <p class="mt-2 text-sm">Related work: <a class="link" href={'#' + project.relatedProject.id}>{[project.relatedProject.name,project.relatedProject.organization].filter(Boolean).join(' · ')}</a></p>}

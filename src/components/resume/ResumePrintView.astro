@@ -4,11 +4,11 @@ import ResumeTraining from './ResumeTraining.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { formatPeriod } from './format-period';
 
-const contacts: Array<{ label: string; value: string; href: string }> = [
-  ...(resume.basics.email ? [{ label: 'Email', value: resume.basics.email, href: `mailto:${resume.basics.email}` }] : []),
+const contacts: Array<{ label: string; href: string }> = [
+  ...(resume.basics.email ? [{ label: resume.basics.email, href: `mailto:${resume.basics.email}` }] : []),
   ...resume.basics.profiles
     .filter((profile) => profile.network && profile.url)
-    .map((profile) => ({ label: profile.network, value: profile.url, href: profile.url })),
+    .map((profile) => ({ label: profile.network, href: profile.url })),
 ];
 ---
 
@@ -20,7 +20,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
       <ul class="resume-print-contact" aria-label="Contact information">
         {contacts.map((contact) => (
           <li>
-            <strong>{contact.label}:</strong> <a href={contact.href}>{contact.value}</a>
+            <a href={contact.href}>{contact.label}</a>
           </li>
         ))}
       </ul>
