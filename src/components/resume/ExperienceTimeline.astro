@@ -1,6 +1,6 @@
 ---
 import RoleHighlights from './RoleHighlights.astro';
-import { projectContext, type ExperienceOrganization } from '../../data/resume/experience';
+import { latestActivity, projectContext, type ExperienceOrganization } from '../../data/resume/experience';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
 import { sitePath, siteURL } from '../../lib/site-url';
 import FinancialScopeLinks from './FinancialScopeLinks.astro';
@@ -18,7 +18,7 @@ const financialScopes = await getFinancialScopeCatalog();
 const projects = companies.flatMap((company) => company.projects
   .filter(project => project.roles.length)
   .map(project => ({ company, project })))
-  .sort((a, b) => (b.project.roles[0].startDate ?? '').localeCompare(a.project.roles[0].startDate ?? ''));
+  .sort((a, b) => latestActivity(a.project.roles[0], b.project.roles[0]));
 const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-content';
 ---
 
@@ -43,6 +43,7 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
               {project.href ? <a class="link link-hover" href={sitePath(project.href)} data-print-url={siteURL(project.href)}>{project.name}</a> : project.name}
             </h3>
             {roles.length > 1 && period && <p class="mt-2 text-sm text-primary print:hidden">{period} · {roles.length} roles</p>}
+            {project.relatedProject && <p class="mt-2 text-sm">Related work: <a class="link" href={'#' + project.relatedProject.id}>{project.relatedProject.name} · {project.relatedProject.organization}</a></p>}
             {context && <p class="mt-2">{context}</p>}
             {roles.length > 1 && (
               <nav aria-label="Career progression" class="mt-6 hidden lg:block print:hidden">
@@ -70,7 +71,8 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
               <li class="min-w-0 print:block">
                 {i > 0 && <hr class="print:hidden" />}
                 <div class="timeline-middle print:hidden"><span class="inline-block size-3 rounded-full bg-primary"></span></div>
-                <article id={role.id} tabindex="-1" class="timeline-end mt-0 mb-7 ml-4 min-w-0 scroll-mt-20 self-start space-y-2 target:bg-primary/10">
+                <article id={role.id} tabindex="-1" class="group timeline-end mt-0 mb-7 ml-4 min-w-0 scroll-mt-20 self-start space-y-2 target:bg-primary/10">
+                  <p class="hidden group-target:block print:hidden">{company.name} · {project.name}</p>
                   <div class="flex flex-wrap justify-between gap-x-3 gap-y-1">
                     <h4 class="text-lg leading-tight font-semibold">{role.title}</h4>
                     <span class="text-sm text-primary">{formatPeriod(role)}</span>

@@ -1,19 +1,6 @@
 {
+  "projectId": "l3harris-rfims",
   "title": "Senior Cloud Software Engineer",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "RFIMS",
-  "projectUrl": "https://engage.l3harris.com/amd",
-  "additionalInformation": [
-    {
-      "label": "L3Harris spectrum-monitoring overview",
-      "url": "https://downloads.regulations.gov/USCG-2019-0608-0002/attachment_1.pdf"
-    }
-  ],
-  "financialScopeIds": [
-    "rfims-development",
-    "rfims-oms"
-  ],
   "startDate": "2021-09-07",
   "endDate": "2024-05-06",
   "description": "Provided part-time technical guidance to the RFIMS team while working at AWS. Helped engineers maintain the system and supported the transition to operations.",

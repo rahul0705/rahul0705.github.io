@@ -59,3 +59,18 @@ it('exports evidence beyond featured skills and curated badges', () => {
     resumeJson.skillEvidence.some(({ category }) => category === 'engineering-practices' || category === 'leadership'),
   ).toBe(false);
 });
+
+it('interleaves AWS with the two distinct L3Harris RFIMS roles and retains Harris and early work', () => {
+  expect(resumeJson.work.slice(3, 7)).toMatchObject([
+    {
+      name: 'L3Harris Technologies',
+      startDate: '2021-09',
+      endDate: '2024-05',
+      summary: expect.stringContaining('part-time'),
+    },
+    { name: 'Amazon Web Services', startDate: '2021-08', endDate: '2024-05' },
+    { name: 'L3Harris Technologies', startDate: '2019-06', endDate: '2021-08' },
+    { name: 'Harris Corporation', startDate: '2018-07', endDate: '2019-06' },
+  ]);
+  expect(resumeJson.work.at(-1)).toMatchObject({ name: 'Boston Scientific', startDate: '2012-05', endDate: '2012-08' });
+});

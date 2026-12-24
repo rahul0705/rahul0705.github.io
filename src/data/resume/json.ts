@@ -2,7 +2,7 @@ import { siteURL } from '../../lib/site-url';
 import type { Recognition } from './awards';
 import type { ResumeBasics } from './basics';
 import type { EducationEntry } from './education';
-import type { ExperienceOrganization } from './experience';
+import { orderedRoles, type ExperienceOrganization } from './experience';
 import type { SkillExperienceCoverage } from './experience-coverage';
 import type { SkillGroup } from './index';
 import type { ResumeInterest } from './interests';
@@ -44,37 +44,29 @@ export const toResumeJson = ({
       .filter((project) => project.id)
       .map(({ roles, ...project }) => ({ ...project, organizationId: org.id, roleIds: roles.map((role) => role.id) })),
   ),
-  work: experience.flatMap((organization) =>
-    organization.projects.flatMap((project) =>
-      project.roles.map((role) => ({
-        id: role.id,
-        name: organization.name,
-        position: role.title,
-        url: organization.href,
-        startDate: role.startDate,
-        endDate: role.endDate,
-        summary: role.description,
-        highlights: role.highlights,
-        skills: role.skills?.map((skill) => skillCatalog[skill].name),
-      })),
-    ),
-  ),
-  projects: independentProjects.flatMap((org) =>
-    org.projects.flatMap((project) =>
-      project.roles.map((role) => ({
-        id: role.id,
-        name: project.name,
-        entity: org.name,
-        roles: [role.title],
-        url: project.href,
-        startDate: role.startDate,
-        endDate: role.endDate,
-        description: role.description,
-        highlights: role.highlights,
-        keywords: role.skills?.map((skill) => skillCatalog[skill].name),
-      })),
-    ),
-  ),
+  work: orderedRoles(experience).map(({ organization, role }) => ({
+    id: role.id,
+    name: organization.name,
+    position: role.title,
+    url: organization.href,
+    startDate: role.startDate,
+    endDate: role.endDate,
+    summary: role.description,
+    highlights: role.highlights,
+    skills: role.skills?.map((skill) => skillCatalog[skill].name),
+  })),
+  projects: orderedRoles(independentProjects).map(({ organization: org, project, role }) => ({
+    id: role.id,
+    name: project.name,
+    entity: org.name,
+    roles: [role.title],
+    url: project.href,
+    startDate: role.startDate,
+    endDate: role.endDate,
+    description: role.description,
+    highlights: role.highlights,
+    keywords: role.skills?.map((skill) => skillCatalog[skill].name),
+  })),
   education: education.map((entry) => ({
     institution: entry.title,
     url: entry.href,

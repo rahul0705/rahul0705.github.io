@@ -19,6 +19,7 @@ export interface ExperienceRole {
 }
 
 export interface ExperienceProject {
+  relatedProject?: { id: string; organization: string; name: string };
   id?: string;
   mission?: string;
   audience?: string;
@@ -149,7 +150,9 @@ type ResolvedEntry = ExperienceEntry & {
 const groupExperienceEntries = (entries: ResolvedEntry[]): ExperienceOrganization[] => {
   const organizations: ExperienceOrganization[] = [];
 
-  for (const entry of [...entries].sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime())) {
+  for (const { entry, role } of entries
+    .map((entry) => ({ entry, role: roleFromEntry(entry) }))
+    .sort((a, b) => latestActivity(a.role, b.role))) {
     const classification = entry.data.classification ?? 'Employment';
     let organization = organizations.find(
       (candidate) =>
@@ -202,7 +205,7 @@ const groupExperienceEntries = (entries: ResolvedEntry[]): ExperienceOrganizatio
       }
     }
 
-    project.roles.push(roleFromEntry(entry));
+    project.roles.push(role);
   }
 
   return organizations;
@@ -271,10 +274,22 @@ export const publishedExperience = (
       (data.publication === 'Selected' ||
         ((data.publication ?? 'Automatic') === 'Automatic' && (data.classification ?? 'Employment') === 'Employment')),
   );
+  const experience = groupExperienceEntries(published);
+  const visible = new Map(
+    experience.flatMap((org) => org.projects.map((project) => [project.id, { project, org }] as const)),
+  );
+  for (const [id, { project }] of visible) {
+    if (!id) continue;
+    const target = catalog.get(id)?.data.relatedProjectId;
+    if (!target) continue;
+    if (!catalog.has(target) || target === id) throw new Error('Invalid related project in ' + id);
+    const related = visible.get(target);
+    if (related) project.relatedProject = { id: target, organization: related.org.name, name: related.project.name };
+  }
   return {
     experienceEntries: published,
     experienceFinancialScopeIds: financialScopeIdsFromEntries(published),
-    experience: groupExperienceEntries(published),
+    experience,
   };
 };
 export const { experienceEntries, experienceFinancialScopeIds, experience } = publishedExperience(
@@ -282,3 +297,18 @@ export const { experienceEntries, experienceFinancialScopeIds, experience } = pu
   await getCollection('projects'),
   await getCollection('organizations'),
 );
+
+export function latestActivity(a: ExperienceRole, b: ExperienceRole) {
+  return (
+    (b.endDate ?? (b.startDate ? 'Present' : '')).localeCompare(a.endDate ?? (a.startDate ? 'Present' : '')) ||
+    (b.startDate ?? '').localeCompare(a.startDate ?? '') ||
+    (a.id ?? '').localeCompare(b.id ?? '')
+  );
+}
+
+export const orderedRoles = (experience: ExperienceOrganization[]) =>
+  experience
+    .flatMap((organization) =>
+      organization.projects.flatMap((project) => project.roles.map((role) => ({ organization, project, role }))),
+    )
+    .sort((a, b) => latestActivity(a.role, b.role));

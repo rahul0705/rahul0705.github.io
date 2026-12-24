@@ -1,18 +1,6 @@
 {
+  "projectId": "l3harris-rfims",
   "title": "Chief Software Engineer",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "RFIMS",
-  "projectUrl": "https://engage.l3harris.com/amd",
-  "additionalInformation": [
-    {
-      "label": "L3Harris spectrum-monitoring overview",
-      "url": "https://downloads.regulations.gov/USCG-2019-0608-0002/attachment_1.pdf"
-    }
-  ],
-  "financialScopeIds": [
-    "rfims-development"
-  ],
   "startDate": "2019-06-29",
   "endDate": "2021-08-01",
   "description": "Led eight engineers taking the RFIMS pilot into operation. Managed CI/CD pipelines, deployed infrastructure and troubleshot issues while serving as software Control Account Manager.",

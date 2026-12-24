@@ -121,6 +121,19 @@ describe('published experience', () => {
     startDate: new Date('2020-01-01'),
     endDate: new Date('2021-01-01'),
   };
+  it('orders ongoing work first and breaks equal activity months by ID', () => {
+    const records = ['z', 'a', 'ongoing'].map((id) => ({
+      ...entry,
+      id,
+      data: {
+        ...role,
+        project: id,
+        startDate: new Date(id === 'ongoing' ? '2018-01-01' : '2020-01-01'),
+        endDate: id === 'ongoing' ? undefined : role.endDate,
+      },
+    }));
+    expect(publishedExperience(records).experience[0].projects.map((p) => p.name)).toEqual(['ongoing', 'a', 'z']);
+  });
   it('only publishes selected business and independent work alongside legacy employment', () => {
     const records = [
       {},
@@ -331,4 +344,19 @@ it('publishes ordered accomplishment text and rejects ambiguous or invalid evide
   expect(deriveSkillExperienceCoverage(publish([bullet]), date)).toEqual(
     deriveSkillExperienceCoverage(publish([]), date),
   );
+});
+
+it('links RFIMS only when both employers have eligible roles', async () => {
+  const roles = await getCollection('experience'),
+    projects = await getCollection('projects'),
+    owners = await getCollection('organizations');
+  const rfims = (entries: typeof roles) =>
+    publishedExperience(entries, projects, owners)
+      .experience.flatMap((o) => o.projects)
+      .filter((p) => p.name === 'RFIMS');
+  expect(rfims(roles)).toMatchObject([
+    { id: 'l3harris-rfims', relatedProject: { id: 'harris-rfims', organization: 'Harris Corporation' } },
+    { id: 'harris-rfims', relatedProject: { id: 'l3harris-rfims' } },
+  ]);
+  expect(rfims(roles.filter((e) => e.data.projectId !== 'harris-rfims'))[0].relatedProject).toBeUndefined();
 });

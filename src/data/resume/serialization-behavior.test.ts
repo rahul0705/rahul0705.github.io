@@ -66,6 +66,7 @@ describe('resume serialization behavior', () => {
     const output = JSON.parse(JSON.stringify(toResumeJson({ ...input, experienceSkillCoverage: [] })));
 
     expect(output.work).toEqual([
+      { name: 'Example Organization', position: 'Current role', startDate: '2024-05' },
       {
         name: 'Example Organization',
         position: 'Earlier role',
@@ -73,7 +74,6 @@ describe('resume serialization behavior', () => {
         endDate: '2024-05',
         highlights: ['Delivered a useful result'],
       },
-      { name: 'Example Organization', position: 'Current role', startDate: '2024-05' },
       { name: 'Example Organization', position: 'Undated role' },
     ]);
   });

@@ -41,6 +41,18 @@ it('exports only published evidence across formats in December 2026', async () =
     expect(resumeText).toContain('TypeScript: Extensive, 5y 5m');
     expect(resumeMarkdown).toContain('TypeScript: Extensive, 5y 5m');
     expect(print).toContain('5y 5m');
+    expect(print).toContain('href="#harris-rfims"');
+    expect(print).toContain('id="2018-07-harris-corporation-rfims-lead-software-engineer"');
+    expect(print).not.toContain('Jun 2019 - May 2024');
+    const early = print.split('aria-label="Clinical Study Data Migration"')[1].split('</section>')[0];
+    expect(early).toContain('May 2012 - Aug 2012');
+    expect(early).not.toMatch(/Career progression|<ul class="list-disc/);
+    expect(resumeMarkdown).toContain('[RFIMS · Harris Corporation](#lead-software-engineer-rfims-20182019)');
+    for (const output of [resumeMarkdown, resumeText]) {
+      expect(output).toContain('September 2021 - May 2024');
+      expect(output).toContain('August 2021 - May 2024');
+      expect(output).toMatch(/Senior Cloud Software Engineer.*Software Development Engineer.*Chief Software Engineer/s);
+    }
     const marketing = resumeJson.work.find((role) => role.position === 'Software Development Engineer');
     expect(marketing?.skills).toContain('TypeScript');
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);

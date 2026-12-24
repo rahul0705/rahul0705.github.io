@@ -1,18 +1,6 @@
 {
+  "projectId": "harris-rfims",
   "title": "Lead Software Engineer",
-  "organization": "Harris Corporation",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Harris_Corporation",
-  "project": "RFIMS",
-  "projectUrl": "https://engage.l3harris.com/amd",
-  "additionalInformation": [
-    {
-      "label": "L3Harris spectrum-monitoring overview",
-      "url": "https://downloads.regulations.gov/USCG-2019-0608-0002/attachment_1.pdf"
-    }
-  ],
-  "financialScopeIds": [
-    "rfims-development"
-  ],
   "startDate": "2018-07-01",
   "endDate": "2019-06-29",
   "description": "Guided an 11-person team building the Radio Frequency Interference Monitoring System (RFIMS) pilot. Helped design the flow of event summaries and spectrograms from on-site detectors to AWS.",

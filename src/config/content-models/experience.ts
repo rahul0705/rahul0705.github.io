@@ -70,6 +70,7 @@ export const projectModel = defineModel({
       searchFields: ['name'],
       label: 'Organization',
     },
+    relatedProjectId: { kind: 'string', label: 'Related project ID' },
     mission: { kind: 'string', multiline: true, label: 'Mission' },
     audience: { kind: 'string', label: 'Audience' },
     constraints: { kind: 'string', multiline: true, label: 'Constraints' },
