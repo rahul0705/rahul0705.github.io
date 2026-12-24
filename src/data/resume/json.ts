@@ -46,7 +46,15 @@ export const toResumeJson = ({
   experienceProjects: [...experience, ...independentProjects].flatMap((org) =>
     org.projects
       .filter((project) => project.id)
-      .map(({ roles, ...project }) => ({ ...project, organizationId: org.id, roleIds: roles.map((role) => role.id) })),
+      .map(({ roles, ...project }) => ({
+        ...project,
+        organizationId: org.id,
+        roleIds: roles.map((role) => role.id),
+        additionalInformation: [
+          ...project.additionalInformation,
+          ...roles.flatMap((role) => role.accomplishments?.flatMap((item) => item.references ?? []) ?? []),
+        ],
+      })),
   ),
   work: orderedRoles(experience).map(({ organization, role }) => ({
     id: role.id,

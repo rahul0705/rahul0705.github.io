@@ -59,10 +59,18 @@ test('PDF preserves project context and ordered accomplishments across pages', a
   expect(links).toContain('https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch');
   expect(links).toContain('#');
   expect(new Set(links)).toEqual(new Set(expected));
-  const { work, projects } = (await (await page.request.get(sitePath('/resume.json'))).json()) as {
+  const { work, projects, experienceProjects } = (await (await page.request.get(sitePath('/resume.json'))).json()) as {
+    experienceProjects: { mission?: string; additionalInformation: { label: string; url: string }[] }[];
     work: Entry[];
     projects: Entry[];
   };
+  for (const project of experienceProjects) {
+    if (project.mission) expect(text.split(compact(project.mission))).toHaveLength(2);
+    for (const link of project.additionalInformation) {
+      expect(text).toContain(compact(link.label));
+      expect(links).toContain(link.url);
+    }
+  }
   for (const entry of [...work, ...projects]) {
     let offset = 0;
     for (const line of [entry.summary ?? entry.description, ...(entry.highlights ?? [])]) {

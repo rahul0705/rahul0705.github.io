@@ -48,6 +48,40 @@ it('exports only published evidence across formats in December 2026', async () =
       expect(output.split('Built a Python uploader')).toHaveLength(2);
       expect(output.split('The GEO Cloud Compute Subsystem (GCCS) modernized')).toHaveLength(2);
     }
+    const { experience } = await import('./experience');
+    const downloads = [resumeMarkdown, resumeText].map((output) => output.replace(/\s+/g, ' '));
+    for (const organization of experience) {
+      for (const project of organization.projects) {
+        const exported = resumeJson.experienceProjects.find(({ id }) => id === project.id);
+        expect(exported?.mission).toBe(project.mission);
+        if (project.mission) for (const output of downloads) expect(output).toContain(project.mission);
+        for (const role of project.roles) {
+          const work = resumeJson.work.find(({ id }) => id === role.id);
+          expect(work?.summary).toBe(role.description);
+          expect(work?.highlights).toEqual(role.highlights);
+          expect(print).toContain('id="' + role.id + '"');
+          for (const output of downloads) {
+            let offset = output.indexOf(role.description ?? '');
+            expect(offset).toBeGreaterThanOrEqual(0);
+            for (const line of role.highlights ?? []) {
+              offset = output.indexOf(line, offset + 1);
+              expect(offset, line).toBeGreaterThanOrEqual(0);
+            }
+          }
+        }
+        const links = [
+          ...project.additionalInformation,
+          ...project.roles.flatMap((role) => role.accomplishments?.flatMap((item) => item.references ?? []) ?? []),
+        ];
+        for (const link of links) {
+          expect(exported?.additionalInformation).toContainEqual(link);
+          for (const output of [print, ...downloads]) {
+            expect(output).toContain(link.label);
+            expect(output).toContain(link.url);
+          }
+        }
+      }
+    }
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
       featured: true,
       months: 65,
