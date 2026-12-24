@@ -1,0 +1,7 @@
+{
+  "name": "GOES-R",
+  "organizationId": "harris",
+  "mission": "The GOES-R ground system processes satellite data into weather products.",
+  "projectUrl": "https://www.goes-r.gov/ground/overview.html",
+  "financialScopeIds": ["goes-r-ground-system"]
+}

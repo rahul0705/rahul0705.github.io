@@ -1,22 +1,8 @@
 {
   "title": "Software Engineer",
-  "organization": "Harris Corporation",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Harris_Corporation",
-  "project": "GOES-R",
-  "projectUrl": "https://www.goes-r.gov/ground/overview.html",
-  "additionalInformation": [
-    {
-      "label": "GOES-R algorithm study poster",
-      "url": "/assets/2017/AMS2017_Poster_Zaccheo_v5.pdf"
-    }
-  ],
-  "financialScopeIds": [
-    "goes-r-ground-system"
-  ],
   "startDate": "2016-04-01",
   "endDate": "2016-09-01",
-  "description": "Implemented a Java prototype that partitioned the GOES-R ground system’s Oracle Coherence data grid. The study measured a tenfold reduction in average CPU utilization.",
-  "highlights": [],
+  "description": "Investigated excessive CPU utilization in the GOES-R ground system and proposed sharding its Oracle Coherence data grid.",
   "skillDetails": [
     {
       "skill": "java",
@@ -35,5 +21,23 @@
     "java",
     "oracle-coherence",
     "performance-optimization"
+  ],
+  "projectId": "goes-r",
+  "accomplishments": [
+    {
+      "id": "sharding",
+      "text": "Developed a Java prototype that reduced average CPU utilization by 90% during benchmarking, leading to production adoption and increased processing capacity.",
+      "skills": [
+        "java",
+        "oracle-coherence",
+        "performance-optimization"
+      ],
+      "references": [
+        {
+          "label": "GOES-R algorithm study poster",
+          "url": "https://www.rahulmohandas.com/assets/2017/AMS2017_Poster_Zaccheo_v5.pdf"
+        }
+      ]
+    }
   ]
 }
