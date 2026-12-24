@@ -31,8 +31,11 @@ it('exports only published evidence across formats in December 2026', async () =
     const print = await (await AstroContainer.create()).renderToString(Print);
     for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
       expect(output).not.toContain('withheld');
-    for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)])
+    for (const output of [print, resumeMarkdown, resumeText, JSON.stringify(resumeJson)]) {
+      expect(output.split('Uncovered existing defects')).toHaveLength(2);
+      expect(output.split('Built a Python uploader')).toHaveLength(2);
       expect(output.split('The GEO Cloud Compute Subsystem (GCCS) modernized')).toHaveLength(2);
+    }
     expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
       featured: true,
       months: 65,

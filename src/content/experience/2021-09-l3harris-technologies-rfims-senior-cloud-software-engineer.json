@@ -3,12 +3,8 @@
   "title": "Senior Cloud Software Engineer",
   "startDate": "2021-09-07",
   "endDate": "2024-05-06",
-  "description": "Provided part-time technical guidance to the RFIMS team while working at AWS. Helped engineers maintain the system and supported the transition to operations.",
+  "description": "Continued as a part-time technical adviser while working at AWS. Provided weekly guidance and answered questions about RFIMS design and operations as they arose.",
   "leadershipHighlight": "Trained RFIMS team members to use AWS and cloud tools to investigate and resolve security findings.",
-  "highlights": [
-    "Trained engineers and wrote operational documentation to transfer system knowledge.",
-    "Led security team stand-ups and advised on remediation and subsequent authorization efforts."
-  ],
   "skillDetails": [
     {
       "skill": "poam-management",
@@ -30,5 +26,23 @@
     "system-architecture",
     "system-hardening",
     "technical-direction"
+  ],
+  "accomplishments": [
+    {
+      "id": "training",
+      "text": "Trained engineers to investigate security findings with AWS tools and wrote operational documentation for the team.",
+      "skills": [
+        "aws",
+        "technical-direction"
+      ]
+    },
+    {
+      "id": "security",
+      "text": "Led security team stand-ups and advised on remediation for subsequent Authorization to Operate and Authorization to Connect efforts.",
+      "skills": [
+        "poam-management",
+        "technical-direction"
+      ]
+    }
   ]
 }

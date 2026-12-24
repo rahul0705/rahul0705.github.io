@@ -3,15 +3,8 @@
   "title": "Chief Software Engineer",
   "startDate": "2019-06-29",
   "endDate": "2021-08-01",
-  "description": "Led eight engineers taking the RFIMS pilot into operation. Managed CI/CD pipelines, deployed infrastructure and troubleshot issues while serving as software Control Account Manager.",
+  "description": "Managed eight direct reports at L3Harris as the team adapted the Harris pilot for operations. Deployed and troubleshot AWS GovCloud infrastructure and managed the CI/CD pipelines for RFIMS.",
   "leadershipHighlight": "Led eight engineers and used EVMS to manage the RFIMS software budget, absorbing additional security work without exceeding it.",
-  "highlights": [
-    "Configured VPN tunnels and routing on the AWS side of each site connection and designed DNS routing across commercial AWS and AWS GovCloud.",
-    "Defined requirements and reviewed Terraform changes as the team expanded beyond its original Ansible provisioning approach.",
-    "Managed staffing and tracked progress using EVMS. Delivered within budget after taking on additional security responsibilities.",
-    "Led the software work for Authorization to Operate and Authorization to Connect, including interpreting security findings and planning remediation.",
-    "Helped write factory and site acceptance tests and demonstrated how the system met customer requirements."
-  ],
   "skillDetails": [
     {
       "skill": "aws",
@@ -61,5 +54,47 @@
     "system-hardening",
     "team-leadership",
     "terraform"
+  ],
+  "accomplishments": [
+    {
+      "id": "network",
+      "text": "Connected each detector site to GovCloud by configuring the AWS side of VPN tunnels and routing. Implemented Route 53 DNS routing across commercial AWS and GovCloud.",
+      "skills": [
+        "amazon-vpc",
+        "amazon-route53",
+        "aws"
+      ]
+    },
+    {
+      "id": "provisioning",
+      "text": "Defined requirements and reviewed the team’s Terraform implementation as provisioning grew too complex for the original Ansible playbooks.",
+      "skills": [
+        "terraform",
+        "code-reviews"
+      ]
+    },
+    {
+      "id": "authorization",
+      "text": "Led the software work for Authorization to Operate and Authorization to Connect, interpreting security findings and planning remediation.",
+      "skills": [
+        "poam-management"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Helped write factory and site acceptance tests and demonstrated to the customer how the software met requirements.",
+      "skills": [
+        "factory-acceptance-testing",
+        "site-acceptance-testing"
+      ]
+    },
+    {
+      "id": "budget",
+      "text": "As software Control Account Manager, used EVMS to track progress and delivered the software on schedule and within its budget despite added security responsibilities. The overall RFIMS program finished under budget.",
+      "skills": [
+        "control-account-management",
+        "evms"
+      ]
+    }
   ]
 }

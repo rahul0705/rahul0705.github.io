@@ -3,14 +3,7 @@
   "title": "Lead Software Engineer",
   "startDate": "2018-07-01",
   "endDate": "2019-06-29",
-  "description": "Guided an 11-person team building the Radio Frequency Interference Monitoring System (RFIMS) pilot. Helped design the flow of event summaries and spectrograms from on-site detectors to AWS.",
-  "highlights": [
-    "Led the replacement of a third-party workflow engine, reviewing the Node.js design and code that resolved data loss caused by database bottlenecks.",
-    "Introduced Packer images so EC2 Auto Scaling groups could launch processing-ready instances without configuring each new host from scratch.",
-    "Wrote most of the Ansible deployment roles and playbooks and introduced automated tests with Molecule.",
-    "Built a Python tool to upload spectrograms in parallel and keep pace with incoming files.",
-    "Served as Scrum Master, mentored engineers and reviewed the React interface for viewing event details."
-  ],
+  "description": "Provided technical direction for the 11-person Harris team that built the RFIMS pilot. Helped design the event-driven architecture, selected tools and served as Scrum Master.",
   "skillDetails": [
     {
       "skill": "amazon-ec2",
@@ -60,5 +53,48 @@
     "system-architecture",
     "system-hardening",
     "technical-direction"
+  ],
+  "accomplishments": [
+    {
+      "id": "workflow",
+      "text": "Directed the replacement of a vendor workflow engine after database bottlenecks caused dropped events. Reviewed the team’s Node.js design and code for the replacement, which resolved the data loss.",
+      "skills": [
+        "technical-direction",
+        "nodejs",
+        "code-reviews"
+      ]
+    },
+    {
+      "id": "deployment",
+      "text": "Wrote most of the Ansible roles and playbooks for cloud provisioning and deployment and introduced automated tests with Molecule.",
+      "skills": [
+        "ansible",
+        "infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "images",
+      "text": "Used Packer to preconfigure EC2 images so Auto Scaling groups could launch instances ready to process events.",
+      "skills": [
+        "packer",
+        "amazon-ec2"
+      ]
+    },
+    {
+      "id": "uploads",
+      "text": "Built a Python uploader that transferred spectrograms in parallel to keep pace with incoming files.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "interface",
+      "text": "Mentored engineers and reviewed the React interface for inspecting events and spectrograms.",
+      "skills": [
+        "mentoring",
+        "react",
+        "code-reviews"
+      ]
+    }
   ]
 }
