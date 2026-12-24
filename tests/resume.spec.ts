@@ -133,7 +133,7 @@ for (const width of [390, 1280]) {
     await expect(page.getByText('30+', { exact: true })).toBeVisible();
     await page.goto(sitePath('/resume/'));
     const leadership = page.getByRole('region', { name: 'Technical leadership and delivery' });
-    await expect(leadership.getByRole('listitem')).toHaveCount(3);
+    await expect(leadership.getByRole('listitem')).toHaveCount(4);
     await expect(leadership).toContainText('EVMS');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.emulateMedia({ media: 'print' });
@@ -146,7 +146,7 @@ test.describe('technical expertise without JavaScript', () => {
   const fragment = '#2024-05-l3harris-technologies-gccs-cloud-infrastructure-engineer-and-deputy-lead--training';
   test('opens a shared accomplishment directly', async ({ page }) => {
     await page.goto(sitePath('/resume/') + fragment);
-    await expect(page.locator(':target')).toContainText('Championed AWS CDK');
+    await expect(page.locator(':target')).toContainText('Advocated for AWS CDK');
     await expect(page.locator(':target')).toBeInViewport();
   });
   for (const width of [360, 1280])
@@ -191,13 +191,13 @@ test.describe('technical expertise without JavaScript', () => {
       await expect(duration).toBeHidden();
       await toggle.press('Enter');
       await expect(duration).toBeVisible();
-      const evidence = languages.getByRole('link', { name: /Championed AWS CDK/ });
+      const evidence = languages.getByRole('link', { name: /Advocated for AWS CDK/ });
       await expect(evidence).toHaveAttribute('href', fragment);
       await evidence.press('Enter');
       await expect(page.locator(':target')).toBeFocused();
       await page.goBack();
       await evidence.tap();
-      await expect(page.locator(':target')).toContainText('Championed AWS CDK');
+      await expect(page.locator(':target')).toContainText('Advocated for AWS CDK');
       await page.goBack();
       const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
       await expect(link).toBeVisible();
