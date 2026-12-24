@@ -7,12 +7,14 @@ import type { SkillExperienceCoverage } from './experience-coverage';
 import type { SkillGroup } from './index';
 import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
+import type { Training } from './training';
 
 interface ResumeJsonInput {
   leadership?: string[];
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
   independentProjects?: ExperienceOrganization[];
+  training?: Training;
   education: EducationEntry[];
   skillGroups: SkillGroup[];
   recognitions: Recognition[];
@@ -25,6 +27,7 @@ export const toResumeJson = ({
   basics,
   experience,
   independentProjects = [],
+  training = { certifications: [], courses: [] },
   education,
   skillGroups,
   recognitions,
@@ -67,6 +70,8 @@ export const toResumeJson = ({
     highlights: role.highlights,
     keywords: role.skills?.map((skill) => skillCatalog[skill].name),
   })),
+  certificates: training.certifications.map(({ title, issued, ...rest }) => ({ name: title, date: issued, ...rest })),
+  continuingEducation: training.courses,
   education: education.map((entry) => ({
     institution: entry.title,
     url: entry.href,

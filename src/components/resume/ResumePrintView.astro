@@ -1,5 +1,6 @@
 ---
 import { expertise, resume } from '../../data/resume';
+import ResumeTraining from './ResumeTraining.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { formatPeriod } from './format-period';
 
@@ -81,6 +82,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
     </section>
   )}
 
+  <ResumeTraining training={resume.training} print />
   {resume.skills.length > 0 && (
     <section class="print-only" aria-labelledby="print-skills-heading">
     <h2 id="print-skills-heading">Additional competencies</h2>

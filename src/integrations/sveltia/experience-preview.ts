@@ -37,7 +37,7 @@ export interface ExperiencePreviewData {
   organizationUrl: string;
 }
 
-const getCreateElement = (window: object): CreateElement => {
+export const getCreateElement = (window: object): CreateElement => {
   if (!('createElement' in window) || typeof window.createElement !== 'function') {
     throw new Error('The CMS preview requires a callable createElement in its parent window');
   }
@@ -61,7 +61,7 @@ const getStringList = (entry: PreviewEntry, field: string) => {
   return Array.isArray(items) ? items.filter((item): item is string => typeof item === 'string') : [];
 };
 
-const toPlainValue = (value: unknown): unknown =>
+export const toPlainValue = (value: unknown): unknown =>
   value && typeof value === 'object' && 'toJS' in value && typeof value.toJS === 'function' ? value.toJS() : value;
 
 const isContentLink = (value: unknown): value is ContentLink => {

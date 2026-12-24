@@ -14,6 +14,7 @@ describe('Sveltia CMS previews', () => {
   it('registers custom previews for exploring, articles and experience entries', () => {
     expect(vi.mocked(registerPreviewTemplate).mock.calls.map(([name]) => name)).toEqual([
       'exploring',
+      'training',
       'blog',
       'experience',
     ]);

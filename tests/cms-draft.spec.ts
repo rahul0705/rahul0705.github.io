@@ -305,3 +305,43 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   await expect(preview).toContainText(/git · Core · Jan 2020 to Apr 2021/i);
   await expect(preview).toContainText(/python · Regular · Jan 2020 to Present/i);
 });
+
+test('CMS reopens training with expiry and course status', async ({ page }) => {
+  await openLocalRepository(page);
+  await page.evaluate(async () => {
+    let dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('skill-test');
+    for (const part of ['src', 'data', 'resume']) dir = await dir.getDirectoryHandle(part, { create: true });
+    const writer = await (await dir.getFileHandle('training.json', { create: true })).createWritable();
+    await writer.write(
+      JSON.stringify({
+        certifications: [
+          { title: 'Example', issuer: 'Institute', issued: '2019-01-01', expires: '2020-01-01', draft: false },
+        ],
+        courses: [{ course: 'Systems', provider: 'College', date: '2022-01-01', status: 'In progress', draft: false }],
+      }),
+    );
+    await writer.close();
+  });
+  const open = async () => {
+    await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+    await page.getByRole('treeitem', { name: /^Résumé/ }).click();
+    await page.getByText('Certifications and continuing education', { exact: true }).first().click();
+  };
+  await open();
+  const editor = page.getByRole('group', { name: 'Content Editor' });
+  const preview = editor.frameLocator('iframe').locator('body');
+  await expect(preview).toContainText('Expired 2020-01-01');
+  await editor.getByRole('textbox', { name: 'Issuer' }).fill('New Institute');
+  await editor.getByRole('textbox', { name: 'Issuer' }).hover();
+  await page.mouse.wheel(0, 700);
+  await editor.getByRole('textbox', { name: 'Course', exact: true }).fill('New Systems');
+  await editor.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(editor).not.toBeVisible();
+  await page.getByRole('button', { name: 'Show Account Menu' }).click();
+  await page.getByRole('menuitem', { name: 'Sign Out', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Work with Local Repository' })).toBeVisible();
+  await page.reload();
+  await open();
+  await expect(preview).toContainText('New Institute');
+  await expect(preview).toContainText('New Systems — College — In progress');
+});

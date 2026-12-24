@@ -13,6 +13,7 @@ import {
 } from './experience';
 import type { ResumeInterest } from './interests';
 import { skillCatalog } from './skills';
+import { trainingSections, type Training } from './training';
 
 interface ResumeTextInput {
   expertise?: typeof import('./index').expertise;
@@ -20,6 +21,7 @@ interface ResumeTextInput {
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
   independentProjects?: ExperienceOrganization[];
+  training?: Training;
   education: EducationEntry[];
   skillGroups: Array<{ name: string; keywords: string[] }>;
   recognitions: Recognition[];
@@ -156,6 +158,7 @@ export const toResumeText = ({
   basics,
   experience,
   independentProjects = [],
+  training = { certifications: [], courses: [] },
   education,
   skillGroups,
   recognitions,
@@ -210,6 +213,12 @@ export const toResumeText = ({
     section('EXPERIENCE', experienceContent(experience)),
     section('SELECTED INDEPENDENT PROJECTS', experienceContent(independentProjects)),
     section('EDUCATION', educationContent),
+    ...trainingSections(training).map(({ heading, items }) =>
+      section(
+        heading.toUpperCase(),
+        items.map(({ text, url }) => text + (url ? ' ' + url : '')),
+      ),
+    ),
     section('ADDITIONAL COMPETENCIES', skillContent),
     section('AWARDS AND ACTIVITIES', awardContent),
   ]
@@ -223,6 +232,7 @@ export const toResumeMarkdown = ({
   basics,
   experience,
   independentProjects = [],
+  training = { certifications: [], courses: [] },
   education,
   skillGroups,
   recognitions,
@@ -308,6 +318,12 @@ export const toResumeMarkdown = ({
     section('## Experience', experienceContent(experience)),
     section('## Selected Independent Projects', experienceContent(independentProjects)),
     section('## Education', educationContent),
+    ...trainingSections(training).map(({ heading, items }) =>
+      section(
+        '## ' + heading,
+        items.map(({ text, url }) => wrapMarkdown(text + (url ? ' <' + url + '>' : ''))),
+      ),
+    ),
     section('## Additional competencies', skillContent),
     section('## Awards and Activities', awardContent),
   ]

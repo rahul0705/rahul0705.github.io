@@ -31,6 +31,7 @@ describe('Sveltia CMS configuration', () => {
           file: 'src/data/resume/exploring.json',
           fields: [{ name: 'interests', widget: 'list', required: false, max: 3 }],
         },
+        { name: 'training', file: 'src/data/resume/training.json' },
       ],
     });
   });

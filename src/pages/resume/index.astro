@@ -1,4 +1,5 @@
 ---
+import ResumeTraining from '../../components/resume/ResumeTraining.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResumeAwards from '../../components/resume/ResumeAwards.astro';
 import ResumeActions from '../../components/resume/ResumeActions.astro';
@@ -82,6 +83,7 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
         <div class="no-print grid gap-16">
           <ResumeSkillGroups groups={resume.skills} />
           <ResumeTimeline title="Education" items={resume.education} type="education" />
+          <ResumeTraining training={resume.training} />
           <ResumeAwards awards={resume.awards} />
         </div>
       </div>

@@ -13,6 +13,8 @@ import { toResumeJson } from './json';
 import { peakEngineers, scopeCount } from './leadership';
 import { skillCatalog, validateSkillIds } from './skills';
 import { toResumeMarkdown, toResumeText } from './text';
+import { readTraining } from './training';
+import trainingData from './training.json';
 
 export interface SkillGroup {
   name: string;
@@ -60,6 +62,7 @@ const leadership = experienceEntries
 const engineersLed = peakEngineers(experienceEntries.map(({ data }) => data.engineersLed));
 const experience = allExperience.filter((org) => org.classification !== 'Independent');
 const independentProjects = allExperience.filter((org) => org.classification === 'Independent');
+const training = readTraining(trainingData);
 export const resume = {
   leadership,
   engineersLed,
@@ -67,6 +70,7 @@ export const resume = {
   experience,
   independentProjects,
   education,
+  training,
   skills: additionalCompetencies,
   awards,
   interests,
@@ -87,6 +91,7 @@ export const resumeJson = toResumeJson({
   experience,
   independentProjects,
   education,
+  training,
   skillGroups,
   recognitions: awards,
   experienceSkillCoverage,
@@ -128,6 +133,7 @@ const resumeTextInput = {
   experience,
   independentProjects,
   education,
+  training,
   skillGroups: additionalCompetencies,
   recognitions: awards,
   interests,
