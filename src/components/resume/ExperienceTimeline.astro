@@ -2,7 +2,7 @@
 import RoleHighlights from './RoleHighlights.astro';
 import { projectContext, type ExperienceOrganization } from '../../data/resume/experience';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
-import { sitePath } from '../../lib/site-url';
+import { sitePath, siteURL } from '../../lib/site-url';
 import FinancialScopeLinks from './FinancialScopeLinks.astro';
 import SkillList from './SkillList.astro';
 import { formatPeriod } from './format-period';
@@ -23,8 +23,8 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
 ---
 
 {projects.length > 0 && (
-  <section>
-    <div class="mb-8 max-w-2xl">
+  <section class="experience">
+    <div class="mb-8 max-w-2xl print:mb-0">
       <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
       {description && <p class="mt-2 text-base-content/70">{description}</p>}
     </div>
@@ -36,11 +36,11 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
       const period = continuous && formatPeriod({ startDate: roles.at(-1)?.startDate, endDate: roles[0].endDate });
       // Latte primary falls below 4.5:1 on the rail and soft badges. Use its content color locally.
       return (
-        <section id={project.id} aria-label={project.name} class="mb-8 grid scroll-mt-20 items-start gap-6 border-b border-base-300 pb-8 wrap-anywhere [[data-theme=latte]_&]:[--color-primary:var(--color-base-content)] lg:grid-cols-[32%_1fr] lg:gap-8 print:block">
+        <section id={project.id} aria-label={project.name} class="mb-8 grid scroll-mt-20 items-start gap-6 border-b border-base-300 pb-8 print:pb-2 print:mb-2 wrap-anywhere [[data-theme=latte]_&]:[--color-primary:var(--color-base-content)] lg:grid-cols-[32%_1fr] lg:gap-8 print:block">
           <header class="min-w-0 lg:card lg:bg-base-200 lg:p-5">
             <p class={eyebrow}>{company.href ? <a class="link link-hover" href={sitePath(company.href)}>{company.name}</a> : company.name}</p>
             <h3 class="mt-2 text-[1.65rem] leading-tight font-semibold text-balance">
-              {project.href ? <a class="link link-hover" href={sitePath(project.href)}>{project.name}</a> : project.name}
+              {project.href ? <a class="link link-hover" href={sitePath(project.href)} data-print-url={siteURL(project.href)}>{project.name}</a> : project.name}
             </h3>
             {roles.length > 1 && period && <p class="mt-2 text-sm text-primary print:hidden">{period} · {roles.length} roles</p>}
             {context && <p class="mt-2">{context}</p>}
@@ -57,11 +57,11 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
               </nav>
             )}
             {project.additionalInformation.length > 0 && (
-              <div class="mt-4 flex flex-wrap gap-2">
+              <div class="mt-4 flex flex-wrap gap-2 print:block print:mt-0">
                 {project.additionalInformation.map(link => <a class="btn btn-sm btn-outline btn-primary h-auto min-h-9 max-w-full py-2 whitespace-normal" href={sitePath(link.url)}>{link.label}</a>)}
               </div>
             )}
-            {project.financialScopeIds.length > 0 && <div class="mt-4 text-sm">
+            {project.financialScopeIds.length > 0 && <div class="mt-4 text-sm print:mt-0">
               <FinancialScopeLinks scopes={project.financialScopeIds.map(id => financialScopes[id])} />
             </div>}
           </header>

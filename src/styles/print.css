@@ -110,10 +110,80 @@
     break-inside: avoid;
   }
 
-  .print-expertise {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  /* Fragment the timeline as ordinary blocks so long roles can span sheets. */
+  .experience .timeline,
+  .experience .timeline > li,
+  .experience article,
+  .experience header {
+    display: block;
+    width: auto;
+  }
+
+  .experience article {
+    margin: 0.6rem 0;
+    padding-left: 0.8rem;
+    border-left: 1pt solid #999;
+  }
+
+  .experience * {
+    color: inherit;
+    background: transparent;
+  }
+
+  .experience .btn {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  .experience :not(.tooltip) > a::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+
+  .experience a[data-print-url]::after {
+    content: ' (' attr(data-print-url) ')';
+  }
+
+  .experience ul[aria-label] {
+    break-before: avoid;
+    display: block;
+    padding: 0;
+    font-size: 9pt;
+  }
+
+  .experience .tooltip,
+  .experience .badge {
+    display: inline;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+  }
+
+  .experience .tooltip:not(:last-child) .badge::after {
+    content: ', ';
+  }
+
+  .resume-print h2,
+  .resume-print h3,
+  .experience article > div:first-child,
+  .experience header {
+    break-after: avoid;
+  }
+
+  .experience header,
+  .experience article > div:first-child,
+  .experience .list-disc > li,
+  .print-skill {
+    break-inside: avoid;
   }
 
   .print-skill {

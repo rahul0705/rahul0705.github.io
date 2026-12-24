@@ -67,12 +67,12 @@ test('the resume has a compact print presentation', async ({ page }) => {
   const printEntryCount = resume.work.length + resume.projects.length + resume.education.length + resume.awards.length;
   await page.emulateMedia({ media: 'print' });
 
-  await expect(page.locator('[data-resume-page]')).toBeHidden();
+  await expect(page.locator('article[id]').first()).toBeVisible();
   await expect(page.locator('.resume-print')).toBeVisible();
   await expect(page.locator('.resume-print .print-skill')).toHaveCount(await page.locator('[role=meter]').count());
   const printed = page.locator('.print-skill').filter({ hasText: 'TypeScript' });
   await expect(printed.locator('span')).toHaveText(['Extensive', /\d+[ym]/]);
-  await expect(page.locator('.resume-print-entry')).toHaveCount(printEntryCount);
+  await expect(page.locator('.resume-print-entry, .experience article')).toHaveCount(printEntryCount);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Additional competencies', exact: true })).toBeVisible();
 });

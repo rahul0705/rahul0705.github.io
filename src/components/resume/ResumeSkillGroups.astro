@@ -10,7 +10,7 @@ const populatedGroups = groups.filter((group) => group.name.trim().length > 0);
 ---
 
 {populatedGroups.length > 0 && (
-  <section class="print-avoid-break">
+  <section class="no-print">
   <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
   <div class="mt-6 grid gap-5 md:grid-cols-2">
     {populatedGroups.map((group) => (

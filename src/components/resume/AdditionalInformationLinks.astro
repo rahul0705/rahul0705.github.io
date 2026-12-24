@@ -5,19 +5,18 @@ import type { ContentLink } from '../../lib/content-link';
 interface Props {
   links: ContentLink[];
   separator?: string;
-  print?: boolean;
 }
 
-const { links, separator = ' · ', print = false } = Astro.props;
+const { links, separator = ' · ' } = Astro.props;
 ---
 
 {links.length > 0 && (
-  <p class:list={{ 'resume-print-keywords': print }}>
-    <strong class:list={{ 'font-medium text-base-content': !print }}>Additional information:</strong>{' '}
+  <p>
+    <strong class="font-medium text-base-content">Additional information:</strong>{' '}
     {links.map((link, index) => (
       <>
         {index > 0 && <span aria-hidden="true">{separator}</span>}
-        <a href={sitePath(link.url)} class:list={{ 'link link-hover': !print }}>{link.label}</a>
+        <a href={sitePath(link.url)} class="link link-hover">{link.label}</a>
       </>
     ))}
   </p>

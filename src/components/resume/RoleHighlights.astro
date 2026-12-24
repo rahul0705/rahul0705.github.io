@@ -4,19 +4,18 @@ import AdditionalInformationLinks from './AdditionalInformationLinks.astro';
 
 interface Props {
   role: ExperienceRole;
-  print?: boolean;
 }
 
-const { role, print = false } = Astro.props;
+const { role } = Astro.props;
 ---
 
 {role.highlights?.map((text, index) => {
   const item = role.accomplishments?.[index];
-  const anchor = !print && item ? `${role.id}--${item.id}` : undefined;
+  const anchor = item ? `${role.id}--${item.id}` : undefined;
   return (
     <li id={anchor} tabindex={anchor ? -1 : undefined} class:list={{ 'scroll-mt-20 target:bg-primary/10': anchor }}>
       {text}
-      {item?.references?.length ? <AdditionalInformationLinks links={item.references} print={print} /> : null}
+      {item?.references?.length ? <AdditionalInformationLinks links={item.references} /> : null}
     </li>
   );
 })}

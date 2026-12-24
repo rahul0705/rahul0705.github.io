@@ -1,39 +1,7 @@
 ---
-import RoleHighlights from './RoleHighlights.astro';
-import { sitePath } from '../../lib/site-url';
 import { expertise, resume } from '../../data/resume';
-import { projectContext } from '../../data/resume/experience';
-import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
-import { skillCatalog } from '../../data/resume/skills';
-import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
-import AdditionalInformationLinks from './AdditionalInformationLinks.astro';
-import FinancialScopeLinks from './FinancialScopeLinks.astro';
-
-interface PrintRole {
-  company: ExperienceOrganization;
-  project: ExperienceProject;
-  role: ExperienceRole;
-}
-
-const printRoles = (organizations: ExperienceOrganization[]): PrintRole[] => organizations
-  .flatMap((company) =>
-    company.projects.flatMap((project) => project.roles.map((role) => ({ company, project, role }))),
-  )
-  .sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
-const experienceSections = [
-  { id: 'experience', title: 'Experience', roles: printRoles(resume.experience) },
-  { id: 'projects', title: 'Selected Independent Projects', roles: printRoles(resume.independentProjects) },
-];
-const financialScopes = await getFinancialScopeCatalog();
-
-const formatDate = (value?: string) =>
-  value && new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}-01T00:00:00Z`));
-
-const formatPeriod = (entry: { startDate?: string; endDate?: string }) => {
-  const start = formatDate(entry.startDate);
-  const end = entry.endDate ? formatDate(entry.endDate) : entry.startDate ? 'Present' : undefined;
-  return [start, end].filter(Boolean).join(' - ');
-};
+import ExperienceTimeline from './ExperienceTimeline.astro';
+import { formatPeriod } from './format-period';
 
 const contacts: Array<{ label: string; value: string; href: string }> = [
   ...(resume.basics.email ? [{ label: 'Email', value: resume.basics.email, href: `mailto:${resume.basics.email}` }] : []),
@@ -43,8 +11,8 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
 ];
 ---
 
-<article class="resume-print print-only" aria-labelledby="print-resume-title">
-  <header class="resume-print-header">
+<div class="resume-print contents print:block">
+  <header class="resume-print-header print-only">
     <h1 id="print-resume-title">{resume.basics.name}</h1>
     {resume.basics.label && <p class="resume-print-label">{resume.basics.label}</p>}
     {contacts.length > 0 && (
@@ -57,9 +25,11 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
       </ul>
     )}
   </header>
+  <ExperienceTimeline title="Experience" companies={resume.experience} />
+  {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}
 
   {resume.interests.length > 0 && (
-    <section aria-labelledby="print-interests-heading" class="print-avoid-break">
+    <section class="print-only" aria-labelledby="print-interests-heading">
       <h2 id="print-interests-heading">Currently exploring</h2>
       <dl class="resume-print-skills">
         {resume.interests.map((interest) => (
@@ -73,13 +43,13 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
   )}
 
   {resume.leadership.length > 0 && (
-    <section aria-labelledby="print-leadership">
+    <section class="print-only" aria-labelledby="print-leadership">
       <h2 id="print-leadership">Technical leadership and delivery</h2>
       <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
     </section>
   )}
   {expertise.length > 0 && (
-    <section aria-labelledby="print-expertise">
+    <section class="print-only" aria-labelledby="print-expertise">
       <h2 id="print-expertise">Technical expertise</h2>
       <div class="print-expertise">
         {expertise.map(group => (
@@ -97,50 +67,8 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
       </div>
     </section>
   )}
-  {experienceSections.map(({ id, title, roles }) => roles.length > 0 && (
-    <section aria-labelledby={`print-${id}-heading`}>
-    <h2 id={`print-${id}-heading`}>{title}</h2>
-    {roles.map(({ company, project, role }) => (
-      <article class="resume-print-entry print-avoid-break">
-        <h3>{role.title}</h3>
-        <p class="resume-print-meta">
-          <strong>{company.name}</strong> - {
-            project.href ? (
-              <a href={sitePath(project.href)}>{project.name}</a>
-            ) : (
-              project.name
-            )
-          }{formatPeriod(role) && ` | ${formatPeriod(role)}`}
-        </p>
-        {projectContext(project,role) && <p>{projectContext(project,role)}</p>}
-        {role.description && <p>{role.description}</p>}
-        {role.highlights && role.highlights.length > 0 && (
-          <ul>
-            <RoleHighlights role={role} print />
-          </ul>
-        )}
-        {role.badges && role.badges.length > 0 && (
-          <p class="resume-print-keywords"><strong>Technologies:</strong> {role.badges.map((skill) => skillCatalog[skill].name).join(', ')}</p>
-        )}
-        <FinancialScopeLinks
-          scopes={project.financialScopeIds.map(
-            (id) => financialScopes[id],
-          )}
-          separator=", "
-          print
-        />
-        <AdditionalInformationLinks
-          links={project.additionalInformation}
-          separator=", "
-          print
-        />
-      </article>
-    ))}
-    </section>
-  ))}
-
   {resume.education.length > 0 && (
-    <section aria-labelledby="print-education-heading">
+    <section class="print-only" aria-labelledby="print-education-heading">
     <h2 id="print-education-heading">Education</h2>
     {resume.education.map((entry) => (
       <article class="resume-print-entry print-avoid-break">
@@ -154,7 +82,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
   )}
 
   {resume.skills.length > 0 && (
-    <section aria-labelledby="print-skills-heading" class="print-avoid-break">
+    <section class="print-only" aria-labelledby="print-skills-heading">
     <h2 id="print-skills-heading">Additional competencies</h2>
     <dl class="resume-print-skills">
       {resume.skills.map((group) => (
@@ -168,7 +96,7 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
   )}
 
   {resume.awards.length > 0 && (
-    <section aria-labelledby="print-awards-heading">
+    <section class="print-only" aria-labelledby="print-awards-heading">
     <h2 id="print-awards-heading">Awards and Activities</h2>
     {resume.awards.map((award) => (
       <article class="resume-print-entry print-avoid-break">
@@ -181,4 +109,4 @@ const contacts: Array<{ label: string; value: string; href: string }> = [
     ))}
     </section>
   )}
-</article>
+</div>
