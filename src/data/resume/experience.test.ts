@@ -95,6 +95,19 @@ describe('role badges', () => {
   });
 });
 
+const legacyEntry = {
+  ...experienceEntries[0],
+  data: {
+    ...experienceEntries[0].data,
+    projectId: undefined,
+    project: 'Example project',
+    organization: 'Example organization',
+    accomplishments: [],
+    skillDetails: [],
+    skills: ['c'],
+  },
+};
+
 describe('published experience', () => {
   const schema = createAstroSchema(experienceContentModel, {
     image: () => {
@@ -113,7 +126,7 @@ describe('published experience', () => {
       accomplishments,
     );
   });
-  const entry = experienceEntries[0];
+  const entry = legacyEntry;
   const role = {
     ...entry.data,
     skillDetails: [],
@@ -328,8 +341,7 @@ it('round-trips shared GCCS edits without changing role anchors or publishing hi
 });
 
 it('publishes ordered accomplishment text and rejects ambiguous or invalid evidence', () => {
-  const entry = experienceEntries.find(({ data }) => !data.projectId);
-  if (!entry) throw new Error('Expected legacy role');
+  const entry = legacyEntry;
   const bullet = { id: 'delivery', text: 'Delivered.', skills: [entry.data.skills[0]], references: [] };
   const publish = (
     accomplishments: { id: string; text: string; skills: string[]; references: { label: string; url: string }[] }[],

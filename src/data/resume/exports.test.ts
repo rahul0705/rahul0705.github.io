@@ -23,6 +23,8 @@ it('exports only published evidence across formats in December 2026', async () =
           references: [{ label: 'Example', url: 'https://example.org/withheld' }],
         },
       ],
+      projectId: undefined,
+      organization: 'withheld',
       project: 'withheld',
       leadershipHighlight: 'withheld',
       skills: ['typescript'],
@@ -57,7 +59,9 @@ it('exports only published evidence across formats in December 2026', async () =
     expect(print).not.toContain('Jun 2019 - May 2024');
     const early = print.split('aria-label="Clinical Study Data Migration"')[1].split('</section>')[0];
     expect(early).toContain('May 2012 - Aug 2012');
-    expect(early).not.toMatch(/Career progression|<ul class="list-disc/);
+    expect(early).not.toContain('Career progression');
+    expect(early).toContain('Independently designed and built a Perl tool');
+    expect(early).toContain('Documented the workflow');
     expect(resumeMarkdown).toContain('[RFIMS · Harris Corporation](#lead-software-engineer-rfims-20182019)');
     for (const output of [resumeMarkdown, resumeText]) {
       expect(output).toContain('September 2021 - May 2024');

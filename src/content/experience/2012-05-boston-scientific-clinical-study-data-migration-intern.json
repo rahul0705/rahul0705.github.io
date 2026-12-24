@@ -1,12 +1,9 @@
 {
   "title": "Intern",
-  "organization": "Boston Scientific",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Boston_Scientific",
-  "project": "Clinical Study Data Migration",
+  "projectId": "clinical-study-data-migration",
   "startDate": "2012-05-01",
   "endDate": "2012-08-01",
-  "description": "Independently built a Perl tool to extract and transform clinical study data for migration to a new database. Documented the process for the team, which continued using the tool after my internship.",
-  "highlights": [],
+  "description": "Boston Scientific leadership estimated that retiring a legacy database could save tens of millions of dollars. The team first needed to establish whether it could migrate the clinical study records.",
   "skillDetails": [
     {
       "skill": "perl",
@@ -15,5 +12,21 @@
   ],
   "skills": [
     "perl"
+  ],
+  "accomplishments": [
+    {
+      "id": "migration-feasibility",
+      "text": "Independently designed and built a Perl tool that demonstrated migration was feasible by extracting records, staging them locally and transforming them for the new database.",
+      "skills": [
+        "perl"
+      ]
+    },
+    {
+      "id": "tool-handoff",
+      "text": "Documented the workflow and handed off the tool to the team, which continued using it after my internship.",
+      "skills": [
+        "perl"
+      ]
+    }
   ]
 }
