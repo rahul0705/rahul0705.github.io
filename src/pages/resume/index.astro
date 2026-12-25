@@ -1,11 +1,11 @@
 ---
+import ResumeTraining from '../../components/resume/ResumeTraining.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResumeAwards from '../../components/resume/ResumeAwards.astro';
 import ResumeActions from '../../components/resume/ResumeActions.astro';
 import ResumeSkillGroups from '../../components/resume/ResumeSkillGroups.astro';
 import ExperienceSkillCoverage from '../../components/resume/ExperienceSkillCoverage.astro';
 import ResumeTimeline from '../../components/resume/ResumeTimeline.astro';
-import ExperienceTimeline from '../../components/resume/ExperienceTimeline.astro';
 import ResumePrintView from '../../components/resume/ResumePrintView.astro';
 import Container from '../../components/ui/Container.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
@@ -28,14 +28,14 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
     <PageHeader
       eyebrow={resume.basics.label}
       title={resume.basics.name}
-      description="Where I've worked, what I've built, and what I've learned along the way."
+      description={resume.basics.summary}
     />
   </div>
 
   <Container>
-    <div class="no-print pb-20" data-resume-page>
+    <div class="pb-20 print:pb-0" data-resume-page>
       {hasContactDetails && (
-        <section class="card mb-14 border border-base-300 bg-base-100 shadow-sm" aria-labelledby="contact-heading">
+        <section class="no-print card mb-14 border border-base-300 bg-base-100 shadow-sm" aria-labelledby="contact-heading">
         <div class="card-body gap-5 p-5 sm:p-6">
           <div>
             <p class="mb-1 font-mono text-xs uppercase tracking-[0.2em] text-primary">Contact</p>
@@ -70,22 +70,23 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
         </section>
       )}
 
-      <div class="grid gap-16">
+      <div class="grid gap-16 print:block">
         {resume.leadership.length > 0 && (
-          <section aria-labelledby="leadership">
+          <section class="no-print" aria-labelledby="leadership">
             <h2 class="text-2xl font-bold tracking-tight" id="leadership">Technical leadership and delivery</h2>
             <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
           </section>
         )}
         <ExperienceSkillCoverage groups={expertise} />
         <ResumeSkillGroups title="Currently exploring" groups={resume.interests} />
-        <ExperienceTimeline title="Experience" companies={resume.experience} />
-        {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}
-        <ResumeSkillGroups groups={resume.skills} />
-        <ResumeTimeline title="Education" items={resume.education} type="education" />
-        <ResumeAwards awards={resume.awards} />
+        <ResumePrintView />
+        <div class="no-print grid gap-16">
+          <ResumeSkillGroups groups={resume.competencies} />
+          <ResumeTimeline title="Education" items={resume.education} type="education" />
+          <ResumeTraining training={resume.training} />
+          <ResumeAwards awards={resume.awards} />
+        </div>
       </div>
     </div>
-    <ResumePrintView />
   </Container>
 </BaseLayout>

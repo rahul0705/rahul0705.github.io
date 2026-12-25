@@ -4,9 +4,16 @@ import { siteURL } from '../../lib/site-url';
 import type { Recognition } from './awards';
 import type { ResumeBasics } from './basics';
 import type { EducationEntry } from './education';
-import type { ExperienceOrganization, ExperienceRole } from './experience';
+import {
+  orderedRoles,
+  projectContext,
+  type ExperienceOrganization,
+  type ExperienceProject,
+  type ExperienceRole,
+} from './experience';
 import type { ResumeInterest } from './interests';
-import { skillCatalog } from './skills';
+import { competencyCatalog } from './skills';
+import { trainingSections, type Training } from './training';
 
 interface ResumeTextInput {
   expertise?: typeof import('./index').expertise;
@@ -14,8 +21,9 @@ interface ResumeTextInput {
   basics: ResumeBasics;
   experience: ExperienceOrganization[];
   independentProjects?: ExperienceOrganization[];
+  training?: Training;
   education: EducationEntry[];
-  skillGroups: Array<{ name: string; keywords: string[] }>;
+  competencyGroups: Array<{ name: string; keywords: string[] }>;
   recognitions: Recognition[];
   interests: ResumeInterest[];
 }
@@ -84,19 +92,35 @@ const wrapMarkdown = (value: string, firstPrefix = '', continuationPrefix = '') 
   return lines.join('\n');
 };
 
-const roleText = (organization: ExperienceOrganization, project: string, role: ExperienceRole) => {
-  const projectData = organization.projects.find((candidate) => candidate.name === project);
+const roleHighlights = (role: ExperienceRole, markdown: boolean) =>
+  role.highlights
+    ?.map((highlight, index) => {
+      const links = role.accomplishments?.[index]?.references?.map(({ label, url }) =>
+        markdown ? `[${label}](${siteURL(url)})` : `${label} (${siteURL(url)})`,
+      );
+      const value = [highlight, ...(links ?? [])].join(' ');
+      return markdown ? wrapMarkdown(value, '- ', '  ') : `- ${value}`;
+    })
+    .join('\n');
+
+const roleText = (organization: ExperienceOrganization, projectData: ExperienceProject, role: ExperienceRole) => {
+  const project = projectData.name;
 
   return [
     role.title,
     [organization.name, project].filter(Boolean).join(' | '),
+    projectData.href ? siteURL(projectData.href) : undefined,
     formatPeriod(role),
-    role.description,
-    role.highlights?.map((highlight) => `- ${highlight}`).join('\n'),
-    role.badges && role.badges.length > 0
-      ? `Technologies: ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`
+    projectContext(projectData, role),
+    projectData.relatedProject && projectData.roles[0] === role
+      ? `Related work: ${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}`
       : undefined,
-    projectData?.additionalInformation.length
+    role.description,
+    roleHighlights(role, false),
+    role.badges && role.badges.length > 0
+      ? `Technologies: ${role.badges.map((skill) => competencyCatalog[skill].name).join(', ')}`
+      : undefined,
+    projectData.additionalInformation.length
       ? `Additional information: ${projectData.additionalInformation.map((output) => `${output.label} (${siteURL(output.url)})`).join(', ')}`
       : undefined,
   ]
@@ -104,21 +128,30 @@ const roleText = (organization: ExperienceOrganization, project: string, role: E
     .join('\n');
 };
 
-const roleMarkdown = (organization: ExperienceOrganization, project: string, role: ExperienceRole) => {
-  const projectData = organization.projects.find((candidate) => candidate.name === project);
+const roleMarkdown = (
+  relatedAnchor: string | undefined,
+  organization: ExperienceOrganization,
+  projectData: ExperienceProject,
+  role: ExperienceRole,
+) => {
+  const project = projectData.name;
 
   return [
-    `### ${role.title}: ${
-      projectData?.href ? `[${project}](${siteURL(projectData.href)})` : project
+    `### ${role.title ? role.title + ': ' : ''}${
+      projectData.href ? `[${project}](${siteURL(projectData.href)})` : project
     }${formatYearPeriod(role) ? ` (${formatYearPeriod(role)})` : ''}`,
-    `Organization: **${organization.name}**`,
+    organization.name ? `Organization: **${organization.name}**` : undefined,
     formatPeriod(role),
-    role.description ? wrapMarkdown(role.description) : undefined,
-    role.highlights?.map((highlight) => wrapMarkdown(highlight, '- ', '  ')).join('\n'),
-    role.badges && role.badges.length > 0
-      ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`)
+    wrapMarkdown(projectContext(projectData, role)),
+    relatedAnchor && projectData.relatedProject && projectData.roles[0] === role
+      ? `Related work: [${[projectData.relatedProject.name, projectData.relatedProject.organization].filter(Boolean).join(' · ')}](#${relatedAnchor})`
       : undefined,
-    projectData?.additionalInformation.length
+    role.description ? wrapMarkdown(role.description) : undefined,
+    roleHighlights(role, true),
+    role.badges && role.badges.length > 0
+      ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => competencyCatalog[skill].name).join(', ')}`)
+      : undefined,
+    projectData.additionalInformation.length
       ? wrapMarkdown(
           `**Additional information:** ${projectData.additionalInformation
             .map((output) => `[${output.label}](${siteURL(output.url)})`)
@@ -130,23 +163,15 @@ const roleMarkdown = (organization: ExperienceOrganization, project: string, rol
     .join('\n\n');
 };
 
-const experienceEntries = (experience: ExperienceOrganization[]) =>
-  experience
-    .flatMap((organization) =>
-      organization.projects.flatMap((project) =>
-        project.roles.map((role) => ({ organization, project: project.name, role })),
-      ),
-    )
-    .sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
-
 export const toResumeText = ({
   expertise = [],
   leadership = [],
   basics,
   experience,
   independentProjects = [],
+  training = { certifications: [], courses: [] },
   education,
-  skillGroups,
+  competencyGroups,
   recognitions,
   interests,
 }: ResumeTextInput) => {
@@ -156,11 +181,11 @@ export const toResumeText = ({
     ...basics.profiles.map((profile) => `${profile.network}: ${profile.url}`),
   ].filter(Boolean);
   const experienceContent = (organizations: ExperienceOrganization[]) =>
-    experienceEntries(organizations).map(({ organization, project, role }) => roleText(organization, project, role));
+    orderedRoles(organizations).map(({ organization, project, role }) => roleText(organization, project, role));
   const educationContent = education.map((entry) =>
     [entry.title, entry.subtitle, formatPeriod(entry)].filter(Boolean).join('\n'),
   );
-  const skillContent = skillGroups.map((group) => `${group.name}: ${group.keywords.join(', ')}`);
+  const skillContent = competencyGroups.map((group) => `${group.name}: ${group.keywords.join(', ')}`);
   const awardContent = recognitions.map((recognition) =>
     [
       recognition.title,
@@ -179,6 +204,7 @@ export const toResumeText = ({
     basics.name,
     basics.label,
     contact.join('\n'),
+    basics.summary,
     section('CURRENTLY EXPLORING', interestContent),
     section(
       'TECHNICAL LEADERSHIP AND DELIVERY',
@@ -199,6 +225,12 @@ export const toResumeText = ({
     section('EXPERIENCE', experienceContent(experience)),
     section('SELECTED INDEPENDENT PROJECTS', experienceContent(independentProjects)),
     section('EDUCATION', educationContent),
+    ...trainingSections(training).map(({ heading, items }) =>
+      section(
+        heading.toUpperCase(),
+        items.map(({ text, url }) => text + (url ? ' ' + url : '')),
+      ),
+    ),
     section('ADDITIONAL COMPETENCIES', skillContent),
     section('AWARDS AND ACTIVITIES', awardContent),
   ]
@@ -212,16 +244,22 @@ export const toResumeMarkdown = ({
   basics,
   experience,
   independentProjects = [],
+  training = { certifications: [], courses: [] },
   education,
-  skillGroups,
+  competencyGroups,
   recognitions,
   interests,
 }: ResumeTextInput) => {
   const anchors = new Map(
-    experienceEntries([...experience, ...independentProjects]).map(({ role, project }) => [
+    orderedRoles([...experience, ...independentProjects]).map(({ role, project }) => [
       role.id,
-      slug(`${role.title}: ${project} (${formatYearPeriod(role)})`.trim()),
+      slug(`${role.title ? role.title + ': ' : ''}${project.name} (${formatYearPeriod(role)})`.trim()),
     ]),
+  );
+  const projectAnchors = new Map(
+    [...experience, ...independentProjects].flatMap((org) =>
+      org.projects.map((project) => [project.id, anchors.get(project.roles[0]?.id)] as const),
+    ),
   );
   const contact = [
     basics.email && `[${basics.email}](mailto:${basics.email})`,
@@ -229,15 +267,20 @@ export const toResumeMarkdown = ({
     ...basics.profiles.map((profile) => `[${profile.network}](${profile.url})`),
   ].filter(Boolean);
   const experienceContent = (organizations: ExperienceOrganization[]) =>
-    experienceEntries(organizations).map(({ organization, project, role }) =>
-      roleMarkdown(organization, project, role),
+    orderedRoles(organizations).map(({ organization, project, role }) =>
+      roleMarkdown(
+        project.relatedProject && projectAnchors.get(project.relatedProject.id),
+        organization,
+        project,
+        role,
+      ),
     );
   const educationContent = education.map((entry) =>
     [`### ${entry.href ? `[${entry.title}](${entry.href})` : entry.title}`, entry.subtitle, formatPeriod(entry)]
       .filter(Boolean)
       .join('\n\n'),
   );
-  const skillContent = skillGroups.map((group) =>
+  const skillContent = competencyGroups.map((group) =>
     wrapMarkdown(`**${group.name}:** ${group.keywords.join(', ')}`, '- ', '  '),
   );
   const awardContent = recognitions.map((recognition) =>
@@ -263,6 +306,7 @@ export const toResumeMarkdown = ({
     `# ${basics.name}`,
     basics.label,
     wrapMarkdown(contact.join(' | ')),
+    ...basics.summary.split('\n\n').map((paragraph) => wrapMarkdown(paragraph)),
     section('## Currently exploring', interestContent),
     section(
       '## Technical leadership and delivery',
@@ -287,6 +331,12 @@ export const toResumeMarkdown = ({
     section('## Experience', experienceContent(experience)),
     section('## Selected Independent Projects', experienceContent(independentProjects)),
     section('## Education', educationContent),
+    ...trainingSections(training).map(({ heading, items }) =>
+      section(
+        '## ' + heading,
+        items.map(({ text, url }) => wrapMarkdown(text + (url ? ' <' + url + '>' : ''))),
+      ),
+    ),
     section('## Additional competencies', skillContent),
     section('## Awards and Activities', awardContent),
   ]

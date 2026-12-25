@@ -1,18 +1,9 @@
 {
   "title": "Software Development Engineer",
-  "organization": "Amazon Web Services",
-  "organizationUrl": "https://en.wikipedia.org/wiki/Amazon_Web_Services",
-  "project": "Marketing Technology",
+  "projectId": "aws-marketing-technology",
   "startDate": "2021-08-01",
   "endDate": "2024-05-03",
-  "description": "Developed a self-service marketing platform across React, TypeScript and Java microservices. Became the team’s subject-matter expert for React and CI/CD and regularly served as Scrum Master.",
-  "highlights": [
-    "Introduced reusable components and shared React Query patterns while delivering new features.",
-    "Extended Smithy code generation from Java servers to TypeScript clients after uncovering a date serialization defect.",
-    "Linked campaigns to customer segments and built the frontend and backend integration with a separate budget approval tool.",
-    "Standardized pipeline configuration through shared components, established an 85% code coverage threshold and introduced UI testing with Cypress and React Testing Library.",
-    "Built CloudWatch dashboards with AWS CDK and contributed a log query improvement to the open-source monitoring library."
-  ],
+  "description": "I built features across the React and TypeScript frontend and Java microservices running on AWS Lambda. I served as the team’s React and CI/CD specialist, advised other teams on implementation and regularly acted as Scrum Master.",
   "skillDetails": [
     {
       "skill": "amazon-kinesis",
@@ -81,10 +72,56 @@
     "typescript",
     "ui-ux"
   ],
-  "additionalInformation": [
+  "accomplishments": [
     {
-      "label": "CloudWatch log query contribution",
-      "url": "https://github.com/cdklabs/cdk-monitoring-constructs/pull/86"
+      "id": "api-clients",
+      "text": "Replaced handwritten clients with TypeScript clients generated from the Smithy models used by the Java services. Found a date serialization bug during an API audit.",
+      "skills": [
+        "smithy",
+        "typescript",
+        "java"
+      ]
+    },
+    {
+      "id": "pipelines",
+      "text": "Built reusable CI constructs that standardized pipeline configuration across the team.",
+      "skills": [
+        "continuous-integration",
+        "cdk"
+      ]
+    },
+    {
+      "id": "campaign-segments",
+      "text": "Linked campaigns to customer segments so marketers could see the intended audience without consulting separate records. Also integrated the application with a budget approval tool.",
+      "skills": [
+        "react",
+        "typescript",
+        "java"
+      ]
+    },
+    {
+      "id": "ui-testing",
+      "text": "Helped standardize React components and data fetching with React Query. Set up Jest, React Testing Library and Cypress to test user workflows.",
+      "skills": [
+        "react",
+        "jest",
+        "react-testing-library",
+        "cypress"
+      ]
+    },
+    {
+      "id": "log-streams",
+      "text": "Built CloudWatch dashboards with AWS CDK and contributed a query change to cdk-monitoring-constructs so engineers could trace log entries to their source streams.",
+      "skills": [
+        "amazon-cloud-watch",
+        "cdk"
+      ],
+      "references": [
+        {
+          "label": "CloudWatch log query contribution",
+          "url": "https://github.com/cdklabs/cdk-monitoring-constructs/pull/86"
+        }
+      ]
     }
   ]
 }

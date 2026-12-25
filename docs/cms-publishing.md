@@ -92,3 +92,21 @@ Markdownlint check; Markdown quality rules and Astro schema validation remain in
 To roll back activation, remove the custom frontmatter format registration in `src/pages/admin/index.astro` and rebuild.
 This restores native Sveltia saves without changing existing content. Before deploying or reloading a different build,
 finish the pending save or copy unsaved edits; rollout does not migrate an open editor's in-memory draft.
+
+## Shared résumé projects
+
+Use a permanent filename slug for each organization, project and role. Keep it when editing a title, date or name. In
+Projects, select the organization and edit the mission, audience, constraints, public links and financial scopes. In
+Experience, select the shared project and clear the legacy organization, project, URL, link and scope fields. Existing
+flat entries still use those fields. A hidden or draft parent excludes linked roles from publication. Sveltia disables
+deletion of shared records. Resolve references before removing a record in Git.
+
+The GCCS pilot keeps all three role filenames. Its mission comes from the May 2024 summary. The July 2026 role listed
+only GGSS. The two earlier roles also listed the GOES-R ground system. The project keeps the former displayed union.
+JSON consumers can join `experienceProjects` to existing work entries by `roleIds`.
+
+For a migration dry run, compare both revisions at December 2026 before publishing. Check all 13 role IDs, dates,
+summaries, highlights, badges, skill coverage, leadership fields and project links and scopes. Investigate any
+difference before migrating more roles. To roll back this pilot, restore the three GCCS role files from `c804c046` and
+remove the GCCS project and L3Harris organization if unused. Preserve subsequent role edits. Run the résumé tests and
+rebuild before publishing.

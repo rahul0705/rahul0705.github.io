@@ -60,7 +60,7 @@ describe('catalog value validation', () => {
 
   it('preserves valid skill data', async () => {
     vi.mocked(getCollection).mockResolvedValue([skill]);
-    const { skillCatalog } = await import('./skills');
-    expect(skillCatalog['example-skill']).toEqual(skill.data);
+    const { competencyCatalog } = await import('./skills');
+    expect(competencyCatalog['example-skill']).toEqual(skill.data);
   });
 });

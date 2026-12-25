@@ -1,62 +1,56 @@
 import { createAstroSchema } from '@rm-industries/content-model/astro';
+import { getCollection } from 'astro:content';
 import { describe, expect, it } from 'vitest';
 
-import { experienceContentModel } from '../../config/content-models/experience';
-import { skillCategories } from '../../config/skill-categories';
+import { experienceContentModel, organizationModel, projectModel } from '../../config/content-models/experience';
+import { competencyCategories } from '../../config/skill-categories';
 import { selectToolkit } from '../home';
 import { education } from './education';
 import { experienceEntries, publishedExperience, selectRoleBadges } from './experience';
-import { deriveSkillExperienceCoverage, groupFeaturedSkills } from './experience-coverage';
-import { createExperienceSlug } from './experience-slug';
-import { categorizedSkills, skillCatalog, type SkillId, validateSkillIds } from './skills';
+import { deriveTechnicalEvidence, groupFeaturedExpertise } from './experience-coverage';
+import { categorizedCompetencies, competencyCatalog, type CompetencyId, validateCompetencyIds } from './skills';
 
 describe('experience content', () => {
   it('places every catalog skill in exactly one configured category', () => {
-    expect(categorizedSkills.map(({ value, label }) => ({ value, label }))).toEqual(skillCategories);
-    expect(categorizedSkills.every(({ skills }) => skills.length > 0)).toBe(true);
-    expect(categorizedSkills.flatMap(({ skills }) => skills.map(({ id }) => id)).sort()).toEqual(
-      Object.keys(skillCatalog).sort(),
+    expect(categorizedCompetencies.map(({ value, label }) => ({ value, label }))).toEqual(competencyCategories);
+    expect(categorizedCompetencies.every(({ skills }) => skills.length > 0)).toBe(true);
+    expect(categorizedCompetencies.flatMap(({ skills }) => skills.map(({ id }) => id)).sort()).toEqual(
+      Object.keys(competencyCatalog).sort(),
     );
-  });
-
-  it('uses the start-date-organization-project-role filename schema', () => {
-    experienceEntries.forEach((entry) => {
-      expect(entry.id).toBe(createExperienceSlug(entry.data));
-    });
   });
 
   it('provides a substantive summary, up to five highlights, and skills for every role', () => {
     experienceEntries.forEach((entry) => {
       expect(entry.data.description.trim().length, entry.id).toBeGreaterThanOrEqual(80);
-      expect(entry.data.highlights.length, entry.id).toBeLessThanOrEqual(5);
+      expect(entry.data.highlights.length + (entry.data.accomplishments?.length ?? 0), entry.id).toBeLessThanOrEqual(5);
       expect(entry.data.skills.length, entry.id).toBeGreaterThan(0);
     });
   });
 
   it('only catalogs skills evidenced by experience or education', () => {
-    const evidencedSkills = new Set<SkillId>([
+    const evidencedSkills = new Set<CompetencyId>([
       ...experienceEntries.flatMap((entry) => entry.data.skills),
       ...education.flatMap((entry) => entry.skills ?? []),
     ]);
 
-    expect(Object.keys(skillCatalog).filter((skill) => !evidencedSkills.has(skill))).toEqual([]);
+    expect(Object.keys(competencyCatalog).filter((skill) => !evidencedSkills.has(skill))).toEqual([]);
   });
 
   it('resolves every education skill through the catalog', () => {
     education.forEach((entry) =>
-      entry.skills?.forEach((skill) => expect(skillCatalog, `${entry.title}: ${skill}`).toHaveProperty(skill)),
+      entry.skills?.forEach((skill) => expect(competencyCatalog, `${entry.title}: ${skill}`).toHaveProperty(skill)),
     );
   });
 
   it('uses readable kebab-case filename IDs for experience relations', () => {
-    expect(skillCatalog['amazon-cloud-watch'].name).toBe('Amazon CloudWatch');
-    expect(skillCatalog['aws-iam'].name).toBe('AWS IAM');
-    expect(skillCatalog['tcp-ip'].name).toBe('TCP/IP');
-    expect(Object.keys(skillCatalog).every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))).toBe(true);
+    expect(competencyCatalog['amazon-cloud-watch'].name).toBe('Amazon CloudWatch');
+    expect(competencyCatalog['aws-iam'].name).toBe('AWS IAM');
+    expect(competencyCatalog['tcp-ip'].name).toBe('TCP/IP');
+    expect(Object.keys(competencyCatalog).every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))).toBe(true);
   });
 
   it('rejects dangling skill relations with their referring content entry', () => {
-    expect(() => validateSkillIds(['missing-skill'], 'example-experience')).toThrow(
+    expect(() => validateCompetencyIds(['missing-skill'], 'example-experience')).toThrow(
       'Unknown skill ID in example-experience: missing-skill',
     );
   });
@@ -64,7 +58,11 @@ describe('experience content', () => {
 
 describe('role badges', () => {
   const now = new Date('2026-12-01');
-  const item = (skill: string, involvement = 'Regular', startDate = '2025-01') => ({ skill, involvement, startDate });
+  const item = (skill: string, involvement = 'Regular', startDate = '2025-01') => ({
+    competency: skill,
+    involvement,
+    startDate,
+  });
   it('prioritizes Core, featured, then longer usage and displays results alphabetically', () => {
     const usage = [
       item('perl', 'Core'),
@@ -101,13 +99,38 @@ describe('role badges', () => {
   });
 });
 
+const legacyEntry = {
+  ...experienceEntries[0],
+  data: {
+    ...experienceEntries[0].data,
+    projectId: undefined,
+    project: 'Example project',
+    organization: 'Example organization',
+    accomplishments: [],
+    skillDetails: [],
+    skills: ['c'],
+  },
+};
+
 describe('published experience', () => {
   const schema = createAstroSchema(experienceContentModel, {
     image: () => {
       throw new Error('No images in experience');
     },
   });
-  const entry = experienceEntries[0];
+  it('reloads reordered GCCS accomplishments with stable IDs, skills and references', () => {
+    const pilot = experienceEntries.find(({ data }) => data.projectId === 'gccs');
+    if (!pilot) throw new Error('Expected GCCS role');
+    const accomplishments = [...pilot.data.accomplishments].reverse();
+    accomplishments[0] = {
+      ...accomplishments[0],
+      references: [{ label: 'Report', url: 'https://example.org/report' }],
+    };
+    expect(schema.parse(JSON.parse(JSON.stringify({ ...pilot.data, accomplishments }))).accomplishments).toEqual(
+      accomplishments,
+    );
+  });
+  const entry = legacyEntry;
   const role = {
     ...entry.data,
     skillDetails: [],
@@ -115,6 +138,19 @@ describe('published experience', () => {
     startDate: new Date('2020-01-01'),
     endDate: new Date('2021-01-01'),
   };
+  it('orders ongoing work first and breaks equal activity months by ID', () => {
+    const records = ['z', 'a', 'ongoing'].map((id) => ({
+      ...entry,
+      id,
+      data: {
+        ...role,
+        project: id,
+        startDate: new Date(id === 'ongoing' ? '2018-01-01' : '2020-01-01'),
+        endDate: id === 'ongoing' ? undefined : role.endDate,
+      },
+    }));
+    expect(publishedExperience(records).experience[0].projects.map((p) => p.name)).toEqual(['ongoing', 'a', 'z']);
+  });
   it('only publishes selected business and independent work alongside legacy employment', () => {
     const records = [
       {},
@@ -126,6 +162,7 @@ describe('published experience', () => {
       { publication: 'Selected', draft: true },
     ].map((fields, index) => ({
       ...entry,
+      id: String(index),
       data: schema.parse(JSON.parse(JSON.stringify({ ...role, project: String(index), ...fields }))),
     }));
     const result = publishedExperience(records);
@@ -138,6 +175,7 @@ describe('published experience', () => {
       { ...entry, data: { ...role, skills: ['gitlab'], endDate: new Date('2020-02-01') } },
       {
         ...entry,
+        id: 'independent',
         data: {
           ...role,
           classification: 'Independent',
@@ -147,10 +185,10 @@ describe('published experience', () => {
           skillDetails: [{ skill: 'c', involvement: 'Regular', startDate: undefined, endDate: new Date('2020-03-01') }],
         },
       },
-      { ...entry, data: { ...role, publication: 'Hidden', skills: ['python'] } },
+      { ...entry, id: 'hidden', data: { ...role, publication: 'Hidden', skills: ['python'] } },
     ]);
-    const coverage = deriveSkillExperienceCoverage(experience, new Date('2020-04-01'));
-    expect(selectToolkit(groupFeaturedSkills(coverage, new Set(['gitlab', 'c'])))).toEqual(['C', 'GitLab']);
+    const coverage = deriveTechnicalEvidence(experience, new Date('2020-04-01'));
+    expect(selectToolkit(groupFeaturedExpertise(coverage, new Set(['gitlab', 'c'])))).toEqual(['C', 'GitLab']);
     expect(coverage).toMatchObject([
       { name: 'GitLab', months: 4 },
       { name: 'C', months: 2 },
@@ -158,7 +196,7 @@ describe('published experience', () => {
   });
   it('inherits role dates unless narrowed and excludes draft roles', () => {
     const entries = publishedExperience([
-      { ...entry, data: { ...role, draft: true } },
+      { ...entry, id: 'draft', data: { ...role, draft: true } },
       {
         ...entry,
         data: schema.parse(
@@ -173,9 +211,9 @@ describe('published experience', () => {
     ]);
     expect(entries.experience[0].projects[0].roles).toMatchObject([
       {
-        skillUsage: [
-          { skill: 'gitlab', involvement: 'Occasional', startDate: '2020-03', endDate: '2021-01' },
-          { skill: 'c', involvement: 'Regular', startDate: '2020-01', endDate: '2021-01' },
+        competencyUsage: [
+          { competency: 'gitlab', involvement: 'Occasional', startDate: '2020-03', endDate: '2021-01' },
+          { competency: 'c', involvement: 'Regular', startDate: '2020-01', endDate: '2021-01' },
         ],
       },
     ]);
@@ -217,21 +255,199 @@ it('groups editorial picks by raw score, duration and name and rejects unsupport
     score: i === 3 ? 50.001 : 50,
   }));
   const picks = new Set(['java', 'python', 'react', 'typescript']);
-  expect(groupFeaturedSkills(rows, picks)[0].skills.map((skill) => skill.name)).toEqual([
+  expect(groupFeaturedExpertise(rows, picks)[0].skills.map((skill) => skill.name)).toEqual([
     'TypeScript',
     'React',
     'Java',
     'Python',
   ]);
-  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Java']);
+  expect(selectToolkit(groupFeaturedExpertise(rows, picks))).toEqual(['TypeScript', 'React', 'Java']);
   picks.delete('java');
-  expect(selectToolkit(groupFeaturedSkills(rows, picks))).toEqual(['TypeScript', 'React', 'Python']);
-  expect(selectToolkit(groupFeaturedSkills(rows, new Set()))).toEqual([]);
-  expect(groupFeaturedSkills(rows, picks)[0].skills).toHaveLength(3);
+  expect(selectToolkit(groupFeaturedExpertise(rows, picks))).toEqual(['TypeScript', 'React', 'Python']);
+  expect(selectToolkit(groupFeaturedExpertise(rows, new Set()))).toEqual([]);
+  expect(groupFeaturedExpertise(rows, picks)[0].skills).toHaveLength(3);
   rows[1].score = 60;
-  const updated = groupFeaturedSkills(rows, picks);
+  const updated = groupFeaturedExpertise(rows, picks);
   expect(updated[0].skills[0].name).toBe('Python');
   expect(selectToolkit(updated)).toEqual(['Python', 'TypeScript', 'React']);
   picks.add('aws');
-  expect(() => groupFeaturedSkills(rows, picks)).toThrow('aws');
+  expect(() => groupFeaturedExpertise(rows, picks)).toThrow('aws');
+});
+
+it('round-trips shared GCCS edits without changing role anchors or publishing hidden ancestors', async () => {
+  const entries = (await getCollection('experience')).filter((e) => e.data.projectId === 'gccs');
+  const organizations = await getCollection('organizations');
+  const projects = await getCollection('projects');
+  const project = projects.find((p) => p.id === 'gccs');
+  if (!project) throw new Error('Missing GCCS project');
+  const schema = createAstroSchema(projectModel, {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  });
+  const edited = {
+    ...project,
+    data: schema.parse(
+      JSON.parse(
+        JSON.stringify({
+          ...project.data,
+          name: 'Renamed',
+          mission: 'Edited',
+          audience: 'Readers',
+          constraints: 'Offline',
+        }),
+      ),
+    ),
+  };
+  const result = publishedExperience(entries, [edited], organizations);
+  expect(result.experience).toMatchObject([
+    {
+      id: 'l3harris',
+      projects: [
+        {
+          id: 'gccs',
+          name: 'Renamed',
+          mission: 'Edited',
+          audience: 'Readers',
+          constraints: 'Offline',
+          additionalInformation: [{ label: 'NOAA SOLAR-1 mission' }],
+          financialScopeIds: ['ggss', 'goes-r-ground-system'],
+        },
+      ],
+    },
+  ]);
+  expect(result.experience[0].projects[0].roles.map((r) => r.id)).toEqual([
+    '2026-07-l3harris-technologies-gccs-support-services-systems-lead',
+    '2025-06-l3harris-technologies-gccs-infrastructure-team-lead',
+    '2024-05-l3harris-technologies-gccs-cloud-infrastructure-engineer-and-deputy-lead',
+  ]);
+  expect(
+    publishedExperience(entries, [{ ...edited, data: { ...edited.data, hidden: true } }], organizations)
+      .experienceEntries,
+  ).toEqual([]);
+  expect(
+    publishedExperience(
+      entries,
+      projects,
+      organizations.map((o) => ({ ...o, data: { ...o.data, draft: true } })),
+    ).experienceFinancialScopeIds,
+  ).toEqual([]);
+  expect(() => publishedExperience(entries, [], organizations)).toThrow('Unknown project');
+  expect(() => publishedExperience(entries, projects, [])).toThrow('Unknown organization');
+  expect(() => publishedExperience([...entries, entries[0]], projects, organizations)).toThrow('Duplicate');
+  expect(() =>
+    publishedExperience(
+      [{ ...entries[0], data: { ...entries[0].data, organization: 'Other' } }],
+      projects,
+      organizations,
+    ),
+  ).toThrow('Conflicting');
+});
+
+it('publishes ordered accomplishment text and rejects ambiguous or invalid evidence', () => {
+  const entry = legacyEntry;
+  const bullet = { id: 'delivery', text: 'Delivered.', skills: [entry.data.skills[0]], references: [] };
+  const publish = (
+    accomplishments: { id: string; text: string; skills: string[]; references: { label: string; url: string }[] }[],
+  ) => publishedExperience([{ ...entry, data: { ...entry.data, highlights: ['Legacy'], accomplishments } }]).experience;
+  expect(publish([bullet])[0].projects[0].roles[0].highlights).toEqual(['Delivered.', 'Legacy']);
+  expect(() => publish([bullet, bullet])).toThrow(/duplicate/i);
+  expect(() => publish([{ ...bullet, skills: ['missing'] }])).toThrow(/skill/i);
+  expect(() => publish([{ ...bullet, references: [{ label: 'Bad', url: 'javascript:alert(1)' }] }])).toThrow(
+    /reference/i,
+  );
+  const date = new Date('2026-12-01');
+  expect(deriveTechnicalEvidence(publish([bullet]), date)).toEqual(deriveTechnicalEvidence(publish([]), date));
+});
+
+it('links RFIMS only when both employers have eligible roles', async () => {
+  const roles = await getCollection('experience'),
+    projects = await getCollection('projects'),
+    owners = await getCollection('organizations');
+  const rfims = (entries: typeof roles) =>
+    publishedExperience(entries, projects, owners)
+      .experience.flatMap((o) => o.projects)
+      .filter((p) => p.name === 'RFIMS');
+  expect(rfims(roles)).toMatchObject([
+    { id: 'l3harris-rfims', relatedProject: { id: 'harris-rfims', organization: 'Harris Corporation' } },
+    { id: 'harris-rfims', relatedProject: { id: 'l3harris-rfims' } },
+  ]);
+  expect(rfims(roles.filter((e) => e.data.projectId !== 'harris-rfims'))[0].relatedProject).toBeUndefined();
+});
+
+it('publishes a selected standalone contribution without an employer or title', () => {
+  const options = {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  };
+  const project = {
+    id: 'tool',
+    collection: 'projects' as const,
+    data: createAstroSchema(projectModel, options).parse({
+      name: 'Sample tool',
+      additionalInformation: [{ label: 'Demo', url: 'https://example.org/demo' }],
+    }),
+  };
+  const entry = {
+    id: 'build',
+    collection: 'experience' as const,
+    data: createAstroSchema(experienceContentModel, options).parse({
+      projectId: 'tool',
+      classification: 'Independent',
+      publication: 'Selected',
+      startDate: '2020-01-01',
+      description: 'Built a tool.',
+      highlights: [],
+      skills: ['c'],
+    }),
+  };
+  expect(publishedExperience([entry], [project]).experience).toMatchObject([
+    { name: '', projects: [{ name: 'Sample tool', roles: [{ title: '', description: 'Built a tool.' }] }] },
+  ]);
+  expect(() =>
+    publishedExperience([{ ...entry, data: { ...entry.data, classification: 'Business', title: 'Lead' } }], [project]),
+  ).toThrow(/organization/i);
+});
+
+it('groups selected products and counts shared months only after excluding private ancestors', () => {
+  const options = {
+    image: () => {
+      throw new Error('Unexpected image');
+    },
+  };
+  const owners = ['studio', 'private'].map((id) => ({
+    id,
+    collection: 'organizations' as const,
+    data: createAstroSchema(organizationModel, options).parse({ name: id, draft: id === 'private' }),
+  }));
+  const projects = ['one', 'two', 'hidden', 'private', 'automatic'].map((id) => ({
+    id,
+    collection: 'projects' as const,
+    data: createAstroSchema(projectModel, options).parse({
+      name: id,
+      organizationId: id === 'private' ? 'private' : 'studio',
+      hidden: id === 'hidden',
+      projectUrl: 'https://example.org/' + id,
+      relatedProjectId: id === 'one' ? 'hidden' : undefined,
+    }),
+  }));
+  const roles = projects.map(({ id }) => ({
+    id: 'role-' + id,
+    collection: 'experience' as const,
+    data: createAstroSchema(experienceContentModel, options).parse({
+      projectId: id,
+      classification: 'Business',
+      publication: id === 'automatic' ? 'Automatic' : 'Selected',
+      title: 'Lead',
+      description: 'Built ' + id,
+      startDate: '2020-01-01',
+      endDate: id === 'one' ? '2020-02-01' : '2020-03-01',
+      skills: ['one', 'two'].includes(id) ? ['c'] : ['python'],
+    }),
+  }));
+  const result = publishedExperience(roles, projects, owners);
+  expect(result.experience).toMatchObject([{ name: 'studio', projects: [{ name: 'two' }, { name: 'one' }] }]);
+  expect(JSON.stringify(result)).not.toMatch(/example.org\/(hidden|private|automatic)|"relatedProject"/);
+  expect(deriveTechnicalEvidence(result.experience, new Date('2020-04-01'))).toMatchObject([{ name: 'C', months: 3 }]);
 });

@@ -122,3 +122,23 @@ describe('Sveltia experience preview', () => {
     expect(rendered).not.toContain('Additional information');
   });
 });
+
+it('previews reordered evidence and flags only unsupported Core skills', () => {
+  const { props } = createProps({
+    ...data,
+    skillDetails: ['c', 'flask'].map((skill) => ({ skill, involvement: 'Core' })),
+    accomplishments: [
+      {
+        id: 'api',
+        text: 'Built API',
+        skills: ['flask'],
+        references: [{ label: 'Source', url: 'https://example.org' }],
+      },
+      { id: 'design', text: 'Designed API' },
+    ],
+  });
+  const preview = JSON.stringify(renderExperiencePreview(props));
+  expect(preview).toMatch(/Built API.*Source.*Designed API/);
+  expect(preview).toContain('No linked accomplishment for C');
+  expect(preview).not.toContain('No linked accomplishment for Flask');
+});

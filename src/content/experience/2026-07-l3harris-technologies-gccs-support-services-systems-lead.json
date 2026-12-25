@@ -1,27 +1,10 @@
 {
   "title": "Support Services Systems Lead",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "GCCS",
-  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
-  "additionalInformation": [
-    {
-      "label": "NOAA SOLAR-1 mission",
-      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
-    }
-  ],
-  "financialScopeIds": [
-    "ggss"
-  ],
+  "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "Lead the GCCS teams responsible for observability, infrastructure, shared services and security. Set technical priorities for the systems that support NOAA weather product delivery.",
+  "description": "I now set technical priorities for more than 30 engineers across infrastructure, observability, shared services and security.",
   "engineersLed": "30+",
-  "leadershipHighlight": "Set technical direction for 30+ GCCS engineers across observability, infrastructure, shared services and security.",
-  "highlights": [
-    "Manage more than 12 direct reports across an organization of over 30 engineers.",
-    "Maintain the product subscription service and guide changes to the AWS CDK infrastructure.",
-    "Integrated existing cdk-nag rules into CI/CD to catch infrastructure issues earlier and migrated the test suite from Jest to Vitest."
-  ],
+  "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
     {
       "skill": "aws",
@@ -91,5 +74,39 @@
     "technical-direction",
     "typescript",
     "vitest"
+  ],
+  "accomplishments": [
+    {
+      "id": "maintenance",
+      "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
+      "skills": [
+        "aws",
+        "cdk",
+        "aws-lambda"
+      ]
+    },
+    {
+      "id": "management",
+      "text": "Provide day-to-day guidance to about 12 direct reports, including team leads.",
+      "skills": [
+        "team-leadership",
+        "technical-direction"
+      ]
+    },
+    {
+      "id": "testing",
+      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment. Migrated the test suite from Jest to Vitest.",
+      "skills": [
+        "cdk",
+        "continuous-integration",
+        "jest",
+        "vitest"
+      ]
+    },
+    {
+      "id": "costs",
+      "text": "Manage Kubernetes upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
+      "skills": []
+    }
   ]
 }

@@ -1,12 +1,12 @@
-import type { SkillCategory } from '../../config/skill-categories';
+import type { CompetencyCategory } from '../../config/skill-categories';
 import type { ExperienceOrganization, ExperienceRole } from './experience';
-import { isTechnical, skillCatalog, type SkillId } from './skills';
+import { isTechnical, competencyCatalog, type CompetencyId } from './skills';
 
-export interface SkillExperienceCoverage {
+export interface TechnicalEvidence {
   name: string;
-  category: SkillCategory;
+  category: CompetencyCategory;
   months: number;
-  id: SkillId;
+  id: CompetencyId;
   score: number;
   roleIds: string[];
   lastUse: string;
@@ -35,16 +35,19 @@ export const orderRolesNewestFirst = (roles: ExperienceRole[]) =>
 
 const retention = (age: number) => 0.5 ** (Math.max(0, age - 11) / 48);
 
-export const deriveSkillExperienceCoverage = (
+export const deriveTechnicalEvidence = (
   experience: ExperienceOrganization[],
   currentDate: Date,
-): SkillExperienceCoverage[] => {
+): TechnicalEvidence[] => {
   const current = currentDate.getUTCFullYear() * 12 + currentDate.getUTCMonth();
-  const evidence = new Map<SkillId, { weights: Map<number, number>; roleIds: string[] }>();
+  const evidence = new Map<CompetencyId, { weights: Map<number, number>; roleIds: string[] }>();
   for (const role of flattenExperienceRoles(experience).filter(hasStartDate)) {
-    for (const skill of new Set([...(role.skills ?? []), ...(role.skillUsage ?? []).map((item) => item.skill)])) {
+    for (const skill of new Set([
+      ...(role.competencies ?? []),
+      ...(role.competencyUsage ?? []).map((item) => item.competency),
+    ])) {
       if (!isTechnical(skill)) continue;
-      const usage = role.skillUsage?.find((item) => item.skill === skill);
+      const usage = role.competencyUsage?.find((item) => item.competency === skill);
       const start = monthIndex(usage?.startDate ?? role.startDate);
       const endDate = usage?.endDate ?? role.endDate;
       const end = endDate ? Math.min(current, monthIndex(endDate)) : current;
@@ -72,7 +75,7 @@ export const deriveSkillExperienceCoverage = (
       const last = Math.max(...weights.keys());
       const score =
         (70 * (1 - Math.exp(-weighted / 18)) + (30 * recent) / 36) * (0.6 + 0.4 * retention(current - last));
-      const { name, category } = skillCatalog[id];
+      const { name, category } = competencyCatalog[id];
       return {
         id,
         name,
@@ -83,10 +86,10 @@ export const deriveSkillExperienceCoverage = (
         lastUse: new Date(Date.UTC(Math.floor(last / 12), last % 12)).toISOString().slice(0, 7),
       };
     })
-    .sort(compareSkills);
+    .sort(compareEvidence);
 };
 
-export const skillLevel = (score: number) => {
+export const familiarityLevel = (score: number) => {
   if (score >= 80) return 'Extensive';
   if (score >= 60) return 'Strong';
   if (score >= 40) return 'Established';
@@ -94,11 +97,11 @@ export const skillLevel = (score: number) => {
   return 'Limited';
 };
 
-const compareSkills = (a: SkillExperienceCoverage, b: SkillExperienceCoverage) =>
+const compareEvidence = (a: TechnicalEvidence, b: TechnicalEvidence) =>
   b.score - a.score || b.months - a.months || a.name.localeCompare(b.name);
 
-export const groupFeaturedSkills = (coverage: SkillExperienceCoverage[], featured: ReadonlySet<SkillId>) => {
-  const selected = coverage.filter((skill) => featured.has(skill.id)).sort(compareSkills);
+export const groupFeaturedExpertise = (coverage: TechnicalEvidence[], featured: ReadonlySet<CompetencyId>) => {
+  const selected = coverage.filter((skill) => featured.has(skill.id)).sort(compareEvidence);
   for (const id of featured)
     if (!selected.some((skill) => skill.id === id && skill.roleIds.length))
       throw new Error(`Unsupported featured skill: ${id}`);

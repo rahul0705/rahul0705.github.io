@@ -1,12 +1,9 @@
 {
   "title": "Volunteer Research Assistant",
-  "organization": "Professor Charles Killian",
-  "project": "TCP Keep-Alive Research",
-  "projectUrl": "/blog/2012-11-01-tcp-keepalive",
+  "projectId": "tcp-keep-alive-research",
   "startDate": "2012-09-01",
   "endDate": "2012-12-01",
-  "description": "Wrote a C client and server to test how Linux TCP connections respond when one end silently loses network connectivity.",
-  "highlights": [],
+  "description": "I tested how Linux TCP connections behave when one computer silently loses network connectivity.",
   "skillDetails": [
     {
       "skill": "c",
@@ -25,5 +22,16 @@
     "c",
     "network-testing",
     "tcp-ip"
+  ],
+  "accomplishments": [
+    {
+      "id": "keep-alive-validation",
+      "text": "Wrote a C client and server to validate TCP keep-alive behavior across multiple Linux distributions. After the server’s network cable was unplugged, the client could continue sending messages without reporting a socket error.",
+      "skills": [
+        "c",
+        "network-testing",
+        "tcp-ip"
+      ]
+    }
   ]
 }

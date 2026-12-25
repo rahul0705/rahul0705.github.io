@@ -6,7 +6,18 @@ import { contentModels } from '../../config/content-models/registry';
 import { siteConfig } from '../../config/site';
 import { sitePath } from '../../lib/site-url';
 
+const draftField = { name: 'draft', label: 'Draft', widget: 'boolean', default: true } as const;
+const trainingDate = (name: string, label: string, required = true) => ({
+  name,
+  label,
+  required,
+  widget: 'datetime' as const,
+  format: 'YYYY-MM-DD',
+  time_format: false as const,
+  default: '',
+});
 const collectionOptions = (model: ContentCollectionModel): SveltiaCollectionOptions | undefined => {
+  if (model.name === 'projects' || model.name === 'organizations') return { summary: '{{name}}' };
   if (model.name === 'blog')
     return {
       customizeField: (field, context) => {
@@ -22,7 +33,7 @@ const collectionOptions = (model: ContentCollectionModel): SveltiaCollectionOpti
     };
   if (model.name === 'skills' || model.name === 'financial-scopes') return { summary: '{{name}}' };
   if (model.name === 'experience')
-    return { summary: "{{startDate | date('YYYY-MM')}} | {{organization}} | {{project}} | {{title}}" };
+    return { summary: "{{startDate | date('YYYY-MM')}} | {{title}} | {{projectId}}{{project}}" };
   return undefined;
 };
 
@@ -52,7 +63,11 @@ const config = {
   },
   collections: [
     ...createSveltiaCollections(contentModels, collectionOptions).map((collection) =>
-      collection.slug === '{{fields._slug}}' ? { ...collection, slug: { editable: true } } : collection,
+      collection.name === 'projects' || collection.name === 'organizations'
+        ? { ...collection, delete: false, slug: { editable: true } }
+        : collection.slug === '{{fields._slug}}'
+          ? { ...collection, slug: { editable: true } }
+          : collection,
     ),
     {
       name: 'resume',
@@ -70,6 +85,48 @@ const config = {
               required: false,
               max: 3,
               field: { name: 'interest', label: 'Interest', widget: 'string' },
+            },
+          ],
+        },
+        {
+          name: 'training',
+          label: 'Certifications and continuing education',
+          file: 'src/data/resume/training.json',
+          fields: [
+            {
+              name: 'certifications',
+              label: 'Certifications',
+              widget: 'list',
+              required: false,
+              collapsed: false,
+              fields: [
+                draftField,
+                { name: 'title', label: 'Title', widget: 'string' },
+                { name: 'issuer', label: 'Issuer', widget: 'string' },
+                trainingDate('issued', 'Issued'),
+                trainingDate('expires', 'Expires', false),
+                {
+                  name: 'url',
+                  label: 'Public verification URL',
+                  widget: 'string',
+                  required: false,
+                  pattern: ['^https://', 'Use a public HTTPS link'],
+                },
+              ],
+            },
+            {
+              name: 'courses',
+              label: 'Continuing education',
+              widget: 'list',
+              required: false,
+              collapsed: false,
+              fields: [
+                draftField,
+                { name: 'course', label: 'Course', widget: 'string' },
+                { name: 'provider', label: 'Provider', widget: 'string' },
+                { name: 'status', label: 'Status', widget: 'select', options: ['In progress', 'Completed'] },
+                trainingDate('date', 'Status date'),
+              ],
             },
           ],
         },

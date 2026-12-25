@@ -1,13 +1,11 @@
 ---
-import type { ExperienceOrganization, ExperienceProject, ExperienceRole } from '../../data/resume/experience';
+import RoleHighlights from './RoleHighlights.astro';
+import { latestActivity, projectContext, type ExperienceOrganization } from '../../data/resume/experience';
 import { getFinancialScopeCatalog } from '../../data/resume/financial-scopes';
-import Timeline from './Timeline.astro';
-
-interface TimelineRole {
-  company: ExperienceOrganization;
-  project: ExperienceProject;
-  role: ExperienceRole;
-}
+import { sitePath, siteURL } from '../../lib/site-url';
+import FinancialScopeLinks from './FinancialScopeLinks.astro';
+import SkillList from './SkillList.astro';
+import { formatPeriod } from './format-period';
 
 interface Props {
   title: string;
@@ -17,34 +15,91 @@ interface Props {
 
 const { title, description, companies } = Astro.props;
 const financialScopes = await getFinancialScopeCatalog();
-const roles: TimelineRole[] = companies.flatMap((company) =>
-  company.projects.flatMap((project) => project.roles.map((role) => ({ company, project, role }))),
-).sort((a, b) => (b.role.startDate ?? '').localeCompare(a.role.startDate ?? ''));
-
-const timelineItems = roles.map(({ company, project, role }) => ({
-  id: role.id,
-  title: role.title,
-  subtitle: company.name,
-  subtitleHref: company.href,
-  subtitleDetail: project.name,
-  subtitleDetailHref: project.href,
-  additionalInformation: project.additionalInformation,
-  financialScopes: project.financialScopeIds.map((id) => financialScopes[id]),
-  startDate: role.startDate,
-  endDate: role.endDate,
-  description: role.description,
-  highlights: role.highlights,
-  skills: role.badges,
-}));
+const groups = companies.flatMap(company => {
+  const projects = company.projects.filter(project => project.roles.length);
+  if (company.classification === 'Business' && projects.length) return [{ company, projects }];
+  return projects.map(project => ({ company, projects: [project] }));
+}).sort((a, b) => latestActivity(a.projects[0].roles[0], b.projects[0].roles[0]));
+const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-content';
 ---
 
-{roles.length > 0 && (
-  <section>
-    <div class="mb-8 max-w-2xl">
+{groups.length > 0 && (
+  <section class="experience">
+    <div class="mb-8 max-w-2xl print:mb-0">
       <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
       {description && <p class="mt-2 text-base-content/70">{description}</p>}
     </div>
-
-    <Timeline items={timelineItems} type="work" />
+    {groups.map(({ company, projects }) => (
+      <div>
+      {company.classification === 'Business' && <h3 class="mb-4 text-xl font-semibold">Business · {company.href ? <a class="link" href={sitePath(company.href)}>{company.name}</a> : company.name}</h3>}
+      {projects.map(project => {
+      const { roles } = project;
+      const context = projectContext(project, roles[0]);
+      // Only summarize a continuous sequence of handoffs. Keep gaps visible in role dates.
+      const continuous = roles.every((role, i) => i === 0 || (role.endDate && role.endDate === roles[i - 1].startDate));
+      const period = continuous && formatPeriod({ startDate: roles.at(-1)?.startDate, endDate: roles[0].endDate });
+      // Latte primary falls below 4.5:1 on the rail and soft badges. Use its content color locally.
+      return (
+        <section id={project.id} aria-label={project.name} class="mb-8 grid scroll-mt-20 items-start gap-6 border-b border-base-300 pb-8 print:pb-2 print:mb-2 wrap-anywhere [[data-theme=latte]_&]:[--color-primary:var(--color-base-content)] lg:grid-cols-[32%_1fr] lg:gap-8 print:block">
+          <header class="min-w-0 lg:card lg:bg-base-200 lg:p-5">
+            {company.classification !== 'Business' && company.name && <p class={eyebrow}>{company.href ? <a class="link link-hover" href={sitePath(company.href)}>{company.name}</a> : company.name}</p>}
+            <h3 class="mt-2 text-[1.65rem] leading-tight font-semibold text-balance">
+              {project.href ? (
+                <>
+                  <a class="link link-hover no-print" href={sitePath(project.href)}>{project.name}</a>
+                  <a class="hidden print:inline" href={siteURL(project.href)}>{project.name}</a>
+                </>
+              ) : project.name}
+            </h3>
+            {roles.length > 1 && roles.every(role => role.title) && period && <p class="mt-2 text-sm text-primary print:hidden">{period} · {roles.length} roles</p>}
+            {project.relatedProject && <p class="mt-2 text-sm">Related work: <a class="link" href={'#' + project.relatedProject.id}>{[project.relatedProject.name,project.relatedProject.organization].filter(Boolean).join(' · ')}</a></p>}
+            {context && <p class="mt-2">{context}</p>}
+            {roles.length > 1 && roles.every(role => role.title) && (
+              <nav aria-label="Career progression" class="mt-6 hidden lg:block print:hidden">
+                <h4 class={eyebrow}>Career progression</h4>
+                <ul class="menu mt-2 w-full p-0">
+                  {roles.map(role => <li class="border-t border-base-300">
+                    <a class="block px-1 py-2 font-medium" href={'#' + role.id}>{role.title}
+                      <span class="block text-sm text-primary">{formatPeriod(role)}</span>
+                    </a>
+                  </li>)}
+                </ul>
+              </nav>
+            )}
+            {project.additionalInformation.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-2 print:block print:mt-0">
+                {project.additionalInformation.map(link => <a class="btn btn-sm btn-outline btn-primary h-auto min-h-9 max-w-full py-2 whitespace-normal" href={sitePath(link.url)}>{link.label}</a>)}
+              </div>
+            )}
+            {project.financialScopeIds.length > 0 && <div class="mt-4 text-sm print:mt-0">
+              <FinancialScopeLinks scopes={project.financialScopeIds.map(id => financialScopes[id])} />
+            </div>}
+          </header>
+          <ol class="timeline timeline-vertical timeline-compact timeline-snap-icon min-w-0 print:block">
+            {roles.map((role, i) => (
+              <li class="min-w-0 print:block">
+                {i > 0 && <hr class="print:hidden" />}
+                <div class="timeline-middle print:hidden"><span class="inline-block size-3 rounded-full bg-primary"></span></div>
+                <article id={role.id} tabindex="-1" class="group timeline-end mt-0 mb-7 ml-4 min-w-0 scroll-mt-20 self-start space-y-2 target:bg-primary/10">
+                  <p class="hidden group-target:block print:hidden">{[company.name,project.name].filter(Boolean).join(' · ')}</p>
+                  <div class="flex flex-wrap justify-between gap-x-3 gap-y-1">
+                    {role.title && <h4 class="text-lg leading-tight font-semibold">{role.title}</h4>}
+                    <span class="text-sm text-primary">{formatPeriod(role)}</span>
+                  </div>
+                  {role.description && <p>{role.description}</p>}
+                  {role.highlights && role.highlights.length > 0 && <ul class="list-disc space-y-2 ps-5 marker:text-primary">
+                    <RoleHighlights role={role} />
+                  </ul>}
+                  <SkillList skills={role.badges} label={(role.title || project.name) + ' competencies'} />
+                </article>
+                {i < roles.length - 1 && <hr class="print:hidden" />}
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+    })}
+      </div>
+    ))}
   </section>
 )}

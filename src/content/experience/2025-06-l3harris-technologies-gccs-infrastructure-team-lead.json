@@ -1,28 +1,9 @@
 {
   "title": "Infrastructure Team Lead",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "GCCS",
-  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
-  "additionalInformation": [
-    {
-      "label": "NOAA SOLAR-1 mission",
-      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
-    }
-  ],
-  "financialScopeIds": [
-    "ggss",
-    "goes-r-ground-system"
-  ],
+  "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "Led the nine-person GCCS infrastructure team through the transition to operations and extended the platform to distribute real-time SOLAR-1 space weather data.",
-  "highlights": [
-    "Set technical direction, schedules and delivery priorities for nine direct reports.",
-    "Rolled out a subscription service that used Amazon SNS, SQS and Lambda to filter notifications by customer needs and direct users to products through S3 Access Points.",
-    "Adapted the delivery pattern to route security data across accounts to Security Hub and Splunk.",
-    "Supported the Service Transition Readiness Review completed on June 24, 2026."
-  ],
+  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
   "skillDetails": [
     {
       "skill": "aws",
@@ -82,5 +63,45 @@
     "team-leadership",
     "technical-direction",
     "typescript"
-  ]
+  ],
+  "accomplishments": [
+    {
+      "id": "rollout",
+      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1.",
+      "skills": [
+        "amazon-s3",
+        "aws"
+      ]
+    },
+    {
+      "id": "priorities",
+      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
+      "skills": [
+        "technical-direction",
+        "team-leadership"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "text": "Built a TypeScript generator that uses Zod to validate GitLab CI pipelines for approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of a failed release.",
+      "skills": []
+    },
+    {
+      "id": "review",
+      "text": "Established disaster recovery procedures for rebuilding infrastructure with AWS CDK to meet multi-hour recovery objectives.",
+      "skills": []
+    },
+    {
+      "id": "security",
+      "text": "Adapted the SNS, SQS and Lambda design to route security data across AWS accounts to AWS Security Hub and Splunk.",
+      "skills": [
+        "event-driven-architecture",
+        "amazon-sns",
+        "amazon-sqs",
+        "aws-lambda"
+      ]
+    }
+  ],
+  "engineersLed": "8",
+  "leadershipHighlight": "Led eight GCCS infrastructure engineers through the transition to operations."
 }

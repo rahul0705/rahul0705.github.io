@@ -5,20 +5,20 @@ import Coverage from '../../components/resume/ExperienceSkillCoverage.astro';
 import { experience as recorded } from './experience';
 import type { ExperienceOrganization, ExperienceRole } from './experience';
 import {
-  deriveSkillExperienceCoverage,
+  deriveTechnicalEvidence,
   flattenExperienceRoles,
   orderRolesNewestFirst,
-  skillLevel,
+  familiarityLevel,
   yearsOfExperience,
 } from './experience-coverage';
 import { formatExpertise } from './index';
-import type { SkillId } from './skills';
+import type { CompetencyId } from './skills';
 
-const role = (title: string, startDate: string, endDate?: string, skills?: SkillId[]): ExperienceRole => ({
+const role = (title: string, startDate: string, endDate?: string, competencies?: CompetencyId[]): ExperienceRole => ({
   title,
   startDate,
   endDate,
-  skills,
+  competencies,
 });
 const experience: ExperienceOrganization[] = [
   {
@@ -49,7 +49,7 @@ describe('experience coverage', () => {
     expect(yearsOfExperience(experience, new Date('2024-06-15T00:00:00Z'))).toBe(2);
   });
   it('derives ongoing-role coverage', () => {
-    expect(deriveSkillExperienceCoverage(experience, new Date('2024-06-15T00:00:00Z'))).toMatchObject([
+    expect(deriveTechnicalEvidence(experience, new Date('2024-06-15T00:00:00Z'))).toMatchObject([
       { name: 'TypeScript', category: 'languages-frameworks', months: 30, lastUse: '2024-06' },
       { name: 'Python', category: 'languages-frameworks', months: 24, lastUse: '2023-12' },
     ]);
@@ -63,21 +63,21 @@ describe('experience coverage', () => {
             name: 'Undated project',
             additionalInformation: [],
             financialScopeIds: [],
-            roles: [{ title: 'Undated role', skills: ['python'] }],
+            roles: [{ title: 'Undated role', competencies: ['python'] }],
           },
         ],
       },
     ];
     const today = new Date('2024-06-15T00:00:00Z');
     expect(yearsOfExperience(undated, today)).toBe(0);
-    expect(deriveSkillExperienceCoverage(undated, today)).toEqual([]);
+    expect(deriveTechnicalEvidence(undated, today)).toEqual([]);
     expect(yearsOfExperience([...experience, ...undated], today)).toBe(yearsOfExperience(experience, today));
-    expect(deriveSkillExperienceCoverage([...experience, ...undated], today)).toEqual(
-      deriveSkillExperienceCoverage(experience, today),
+    expect(deriveTechnicalEvidence([...experience, ...undated], today)).toEqual(
+      deriveTechnicalEvidence(experience, today),
     );
   });
   it('maps coverage to five levels', () => {
-    expect([0, 20, 40, 60, 80, 100].map(skillLevel)).toEqual([
+    expect([0, 20, 40, 60, 80, 100].map(familiarityLevel)).toEqual([
       'Limited',
       'Developing',
       'Established',
@@ -92,10 +92,10 @@ it('reproduces the December 2026 calibration', () => {
   const snapshot = structuredClone(experience);
   const gccs = (startDate: string, endDate?: string): ExperienceRole => ({
     ...role('GCCS', startDate, endDate, ['aws', 'typescript', 'python']),
-    skillUsage: [
-      { skill: 'aws', startDate, endDate, involvement: 'Core' },
-      { skill: 'python', startDate, endDate, involvement: 'Occasional' },
-      { skill: 'typescript', startDate, endDate, involvement: startDate === '2024-05' ? 'Core' : 'Regular' },
+    competencyUsage: [
+      { competency: 'aws', startDate, endDate, involvement: 'Core' },
+      { competency: 'python', startDate, endDate, involvement: 'Occasional' },
+      { competency: 'typescript', startDate, endDate, involvement: startDate === '2024-05' ? 'Core' : 'Regular' },
     ],
   });
   snapshot[0].projects[0].roles = [
@@ -111,7 +111,7 @@ it('reproduces the December 2026 calibration', () => {
     gccs('2025-06', '2026-07'),
     gccs('2026-07'),
   ];
-  const coverage = deriveSkillExperienceCoverage(snapshot, new Date('2026-12-01'));
+  const coverage = deriveTechnicalEvidence(snapshot, new Date('2026-12-01'));
   expect(coverage.map((s) => [s.id, s.months, Number(s.score.toFixed(1))])).toEqual([
     ['aws', 102, 99.6],
     ['typescript', 65, 90.2],
@@ -127,8 +127,8 @@ it('renders a stronger meter for Core use without changing duration', async () =
   const render = async (involvement: string) => {
     const copy = structuredClone(experience);
     const current = flattenExperienceRoles(copy)[0];
-    current.skillUsage = [{ skill: 'typescript', startDate: '2024-01', involvement }];
-    const skills = deriveSkillExperienceCoverage(copy, new Date('2024-06-01'));
+    current.competencyUsage = [{ competency: 'typescript', startDate: '2024-01', involvement }];
+    const skills = deriveTechnicalEvidence(copy, new Date('2024-06-01'));
     return container.renderToString(Coverage, {
       props: { groups: formatExpertise([{ name: 'Languages & frameworks', skills }]) },
     });
@@ -143,7 +143,7 @@ it('renders a stronger meter for Core use without changing duration', async () =
 function coverageFor(roles: ExperienceRole[]) {
   const copy = structuredClone(experience);
   copy[0].projects[0].roles = roles;
-  return deriveSkillExperienceCoverage(copy, new Date('2026-12-01'));
+  return deriveTechnicalEvidence(copy, new Date('2026-12-01'));
 }
 
 it.each([
@@ -159,7 +159,7 @@ it('keeps the strongest overlap, retirement and resumed use, excluding future ev
   const retired = {
     ...role('Retired', '2020-01', undefined, ['python']),
     id: 'old',
-    skillUsage: [{ skill: 'python', startDate: '2024-01', endDate: '2024-03', involvement: 'Core' }],
+    competencyUsage: [{ competency: 'python', startDate: '2024-01', endDate: '2024-03', involvement: 'Core' }],
   };
   const overlap = { ...role('Overlap', '2024-02', '2024-03', ['python']), id: 'parallel' };
   const resumed = { ...role('Resumed', '2026-12', '2027-04', ['python']), id: 'new' };
@@ -174,9 +174,22 @@ it('keeps the strongest overlap, retirement and resumed use, excluding future ev
 });
 
 it('keeps incidental provisioning out of ratings and respects the testing transition', () => {
-  const coverage = deriveSkillExperienceCoverage(recorded, new Date('2026-12-01'));
+  const coverage = deriveTechnicalEvidence(recorded, new Date('2026-12-01'));
   expect(coverage.map((skill) => skill.id)).not.toContain('kubernetes');
-  expect(coverage.map((skill) => skill.id)).not.toContain('amazon-eks');
   expect(coverage.find(({ id }) => id === 'jest')?.lastUse).toBe('2026-09');
   expect(coverage.find(({ id }) => id === 'vitest')?.months).toBe(4);
+});
+
+it('credits Regular Amazon EKS work only to the GCCS deputy role', () => {
+  const deputy = flattenExperienceRoles(recorded).find(
+    ({ title }) => title === 'Cloud Infrastructure Engineer and Deputy Lead',
+  );
+  expect(deputy?.competencyUsage).toContainEqual({
+    competency: 'amazon-eks',
+    involvement: 'Regular',
+    startDate: '2024-05',
+    endDate: '2025-06',
+  });
+  const coverage = deriveTechnicalEvidence(recorded, new Date('2026-12-01'));
+  expect(coverage.find(({ id }) => id === 'amazon-eks')?.roleIds).toEqual([deputy?.id]);
 });

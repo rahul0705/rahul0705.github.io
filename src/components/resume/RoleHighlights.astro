@@ -1,0 +1,21 @@
+---
+import type { ExperienceRole } from '../../data/resume/experience';
+import AdditionalInformationLinks from './AdditionalInformationLinks.astro';
+
+interface Props {
+  role: ExperienceRole;
+}
+
+const { role } = Astro.props;
+---
+
+{role.highlights?.map((text, index) => {
+  const item = role.accomplishments?.[index];
+  const anchor = item ? `${role.id}--${item.id}` : undefined;
+  return (
+    <li id={anchor} tabindex={anchor ? -1 : undefined} class:list={{ 'scroll-mt-20 target:bg-primary/10': anchor }}>
+      {text}
+      {item?.references?.length ? <AdditionalInformationLinks links={item.references} /> : null}
+    </li>
+  );
+})}

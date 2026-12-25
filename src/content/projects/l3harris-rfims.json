@@ -1,0 +1,14 @@
+{
+  "name": "RFIMS",
+  "organizationId": "l3harris",
+  "relatedProjectId": "harris-rfims",
+  "projectUrl": "https://engage.l3harris.com/amd",
+  "additionalInformation": [
+    {
+      "label": "L3Harris spectrum-monitoring overview",
+      "url": "https://downloads.regulations.gov/USCG-2019-0608-0002/attachment_1.pdf"
+    }
+  ],
+  "financialScopeIds": ["rfims-development", "rfims-oms"],
+  "mission": "After the FCC auctioned commercial wireless licenses, NOAA needed to protect weather satellite reception in shared spectrum at ground stations nationwide. The Radio Frequency Interference Monitoring System (RFIMS) monitors for potential interference and alerts carriers to investigate. On-site detectors send event summaries to AWS and upload full spectrograms separately for detailed analysis."
+}

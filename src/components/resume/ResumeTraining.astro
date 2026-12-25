@@ -1,0 +1,21 @@
+---
+import { trainingSections, type Training } from '../../data/resume/training';
+
+interface Props {
+  training: Training;
+  print?: boolean;
+}
+const { training, print } = Astro.props;
+---
+
+{trainingSections(training).map(({ heading, items }) => (
+  <section class:list={['wrap-anywhere', { 'print-only': print }]}>
+    <h2 class="text-2xl font-bold tracking-tight">{heading}</h2>
+    {items.map(({ text, url }) => (
+      <p class="print-avoid-break">
+        {text}
+        {url && <a class="link" href={url}>Verify credential</a>}
+      </p>
+    ))}
+  </section>
+))}

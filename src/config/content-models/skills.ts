@@ -1,8 +1,8 @@
 import { defineModel } from '@rm-industries/content-model';
 
-import { skillCategories } from '../skill-categories';
+import { competencyCategories } from '../skill-categories';
 
-export const skillContentModel = defineModel({
+export const competencyContentModel = defineModel({
   name: 'skills',
   label: 'Competencies',
   labelSingular: 'Competency',
@@ -17,7 +17,7 @@ export const skillContentModel = defineModel({
     category: {
       kind: 'string',
       required: true,
-      options: skillCategories,
+      options: competencyCategories,
       label: 'Category',
     },
     description: {

@@ -1,0 +1,13 @@
+{
+  "name": "GCCS",
+  "organizationId": "l3harris",
+  "mission": "The GEO Cloud Compute Subsystem (GCCS) modernized NOAA’s GOES-R ground processing by moving workloads from bare-metal servers to Amazon EKS while preserving the scientific algorithms. GCCS turns observations from two operational satellites into calibrated data and weather products around the clock. It also processes test and spare satellite data on demand. The platform spans dozens of EKS clusters and petabyte-scale storage, with distribution deadlines measured in seconds.",
+  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
+  "additionalInformation": [
+    {
+      "label": "NOAA SOLAR-1 mission",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
+    }
+  ],
+  "financialScopeIds": ["ggss", "goes-r-ground-system"]
+}

@@ -37,7 +37,7 @@ export interface ExperiencePreviewData {
   organizationUrl: string;
 }
 
-const getCreateElement = (window: object): CreateElement => {
+export const getCreateElement = (window: object): CreateElement => {
   if (!('createElement' in window) || typeof window.createElement !== 'function') {
     throw new Error('The CMS preview requires a callable createElement in its parent window');
   }
@@ -61,7 +61,7 @@ const getStringList = (entry: PreviewEntry, field: string) => {
   return Array.isArray(items) ? items.filter((item): item is string => typeof item === 'string') : [];
 };
 
-const toPlainValue = (value: unknown): unknown =>
+export const toPlainValue = (value: unknown): unknown =>
   value && typeof value === 'object' && 'toJS' in value && typeof value.toJS === 'function' ? value.toJS() : value;
 
 const isContentLink = (value: unknown): value is ContentLink => {
@@ -107,7 +107,7 @@ const getObjects = (entry: PreviewEntry, field: string): unknown[] => {
 export const getExperiencePreviewData = (entry: PreviewEntry): ExperiencePreviewData => ({
   title: getString(entry, 'title'),
   organization: getString(entry, 'organization'),
-  project: getString(entry, 'project'),
+  project: getString(entry, 'projectId') || getString(entry, 'project'),
   classification: getString(entry, 'classification') || 'Employment',
   publication: getString(entry, 'publication') || 'Automatic',
   projectUrl: getString(entry, 'projectUrl'),
@@ -143,7 +143,7 @@ const renderSection = (h: CreateElement, title: string, content: PreviewElement)
   );
 
 const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
-  const organizationAndProject = [data.organization, data.project, data.classification, data.publication]
+  const organizationAndProject = [data.organization, data.title && data.project, data.classification, data.publication]
     .filter(Boolean)
     .join(' · ');
   const dateRange = data.startDate
@@ -155,7 +155,7 @@ const renderHeader = (h: CreateElement, data: ExperiencePreviewData) => {
   return h(
     'header',
     { className: 'border-b border-base-300 pb-5' },
-    h('h1', { className: 'text-3xl font-bold tracking-tight text-base-content' }, data.title),
+    h('h1', { className: 'text-3xl font-bold tracking-tight text-base-content' }, data.title || data.project),
     organizationAndProject
       ? h('p', { className: 'mt-2 text-lg font-medium text-primary' }, organizationAndProject)
       : null,
@@ -218,6 +218,25 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
   const h = getCreateElement(window.parent);
   const data = getExperiencePreviewData(entry);
   const details = getObjects(entry, 'skillDetails');
+  const accomplishments = getObjects(entry, 'accomplishments').flatMap((item) => {
+    if (!item || typeof item !== 'object' || !('text' in item) || typeof item.text !== 'string') return [];
+    return [
+      {
+        text: item.text,
+        skills:
+          'skills' in item && Array.isArray(item.skills)
+            ? item.skills.filter((skill): skill is string => typeof skill === 'string')
+            : [],
+        references:
+          'references' in item && Array.isArray(item.references)
+            ? item.references
+                .filter(isContentLink)
+                .filter(({ url }) => URL.canParse(url) && new URL(url).protocol === 'https:')
+            : [],
+      },
+    ];
+  });
+  const warnings: string[] = [];
   const labels = relationLabels(fieldsMetaData, 'skills', data.skills).map((name, index) => {
     const detail = details.find(
       (item) => item && typeof item === 'object' && 'skill' in item && item.skill === data.skills[index],
@@ -227,6 +246,11 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
       const field: unknown = Reflect.get(detail, key);
       return typeof field === 'string' ? field : '';
     };
+    if (
+      value('involvement') === 'Core' &&
+      !accomplishments.some((item) => item.text.trim() && item.skills.includes(data.skills[index]))
+    )
+      warnings.push('No linked accomplishment for ' + name);
     const start = value('startDate') || data.startDate;
     const end = value('endDate') || data.endDate;
     return `${name} · ${value('involvement') || 'Regular'} · ${formatDate(start)} to ${end ? formatDate(end) : 'Present'}`;
@@ -242,7 +266,17 @@ export const renderExperiencePreview = ({ document, entry, fieldsMetaData, windo
     data.teamsLed ? h('p', null, 'Teams led: ', data.teamsLed) : null,
     data.engineersLed ? h('p', null, 'Engineers led: ', data.engineersLed) : null,
     data.leadershipHighlight ? h('p', null, 'Leadership highlight: ', data.leadershipHighlight) : null,
+    ...accomplishments.map(({ text, skills, references }) =>
+      h(
+        'section',
+        null,
+        h('p', null, text),
+        renderBadges(h, 'Related competencies', skills),
+        renderLinks(h, 'Public references', references),
+      ),
+    ),
     renderHighlights(h, data.highlights),
+    ...warnings.map((message) => h('p', null, message)),
     renderBadges(h, 'Competencies', labels),
     renderLinks(h, 'Primary links', [
       ...(data.organizationUrl ? [{ label: 'Organization', url: data.organizationUrl }] : []),

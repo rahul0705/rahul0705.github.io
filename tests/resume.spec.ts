@@ -59,20 +59,27 @@ test('the resume has a compact print presentation', async ({ page }) => {
   await page.goto(sitePath('/resume/'));
   const resumeJson = await page.request.get(sitePath('/resume.json'));
   const resume: unknown = await resumeJson.json();
-  assert(resume && typeof resume === 'object', 'Expected a JSON Resume object');
+  assert(resume && typeof resume === 'object', 'Expected a resume object in JSON');
   assert('work' in resume && Array.isArray(resume.work), 'Expected resume work entries');
   assert('education' in resume && Array.isArray(resume.education), 'Expected resume education entries');
   assert('awards' in resume && Array.isArray(resume.awards), 'Expected resume award entries');
   assert('projects' in resume && Array.isArray(resume.projects));
+  expect(resume).toMatchObject({
+    skills: expect.arrayContaining([expect.objectContaining({ keywords: expect.arrayContaining(['TypeScript']) })]),
+    work: expect.arrayContaining([expect.objectContaining({ skills: expect.arrayContaining(['TypeScript']) })]),
+    competencyEvidence: expect.arrayContaining([expect.objectContaining({ id: 'typescript' })]),
+  });
+  expect(resume).not.toHaveProperty('skillEvidence');
+  expect(resume).not.toHaveProperty('competencies');
   const printEntryCount = resume.work.length + resume.projects.length + resume.education.length + resume.awards.length;
   await page.emulateMedia({ media: 'print' });
 
-  await expect(page.locator('[data-resume-page]')).toBeHidden();
+  await expect(page.locator('article[id]').first()).toBeVisible();
   await expect(page.locator('.resume-print')).toBeVisible();
   await expect(page.locator('.resume-print .print-skill')).toHaveCount(await page.locator('[role=meter]').count());
   const printed = page.locator('.print-skill').filter({ hasText: 'TypeScript' });
   await expect(printed.locator('span')).toHaveText(['Extensive', /\d+[ym]/]);
-  await expect(page.locator('.resume-print-entry')).toHaveCount(printEntryCount);
+  await expect(page.locator('.resume-print-entry, .experience article')).toHaveCount(printEntryCount);
   await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Additional competencies', exact: true })).toBeVisible();
 });
@@ -94,13 +101,13 @@ test('resume text endpoints provide plain text and Markdown', async ({ request }
 test('resume role skills retain their documentation links and descriptions', async ({ page }) => {
   await page.goto(sitePath('/resume/'));
 
-  const softwareDevelopmentSkills = page.getByRole('list', { name: 'Software Development Engineer skills' });
+  const softwareDevelopmentSkills = page.getByRole('list', { name: 'Software Development Engineer competencies' });
   await expect(softwareDevelopmentSkills.getByRole('listitem')).toHaveCount(6);
-  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead skills' });
+  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead competencies' });
   const typeScriptSkill = gccs.locator('a[aria-label="TypeScript: Programming Language"]');
   await expect(typeScriptSkill).toHaveAttribute('href', 'https://www.typescriptlang.org/');
   expect(await page.locator('li.tooltip[data-tip="Programming Language"]').count()).toBeGreaterThan(0);
-  const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
+  const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer competencies' });
   expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
   expect(await gccs.getByRole('listitem').count()).toBeLessThanOrEqual(6);
@@ -133,7 +140,7 @@ for (const width of [390, 1280]) {
     await expect(page.getByText('30+', { exact: true })).toBeVisible();
     await page.goto(sitePath('/resume/'));
     const leadership = page.getByRole('region', { name: 'Technical leadership and delivery' });
-    await expect(leadership.getByRole('listitem')).toHaveCount(3);
+    await expect(leadership.getByRole('listitem')).toHaveCount(4);
     await expect(leadership).toContainText('EVMS');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.emulateMedia({ media: 'print' });
@@ -143,6 +150,12 @@ for (const width of [390, 1280]) {
 
 test.describe('technical expertise without JavaScript', () => {
   test.use({ javaScriptEnabled: false, hasTouch: true });
+  const fragment = '#2024-05-l3harris-technologies-gccs-cloud-infrastructure-engineer-and-deputy-lead--training';
+  test('opens a shared accomplishment directly', async ({ page }) => {
+    await page.goto(sitePath('/resume/') + fragment);
+    await expect(page.locator(':target')).toContainText('Advocated for AWS CDK');
+    await expect(page.locator(':target')).toBeInViewport();
+  });
   for (const width of [360, 1280])
     test(`featured skills at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -185,6 +198,14 @@ test.describe('technical expertise without JavaScript', () => {
       await expect(duration).toBeHidden();
       await toggle.press('Enter');
       await expect(duration).toBeVisible();
+      const evidence = languages.getByRole('link', { name: /Advocated for AWS CDK/ });
+      await expect(evidence).toHaveAttribute('href', fragment);
+      await evidence.press('Enter');
+      await expect(page.locator(':target')).toBeFocused();
+      await page.goBack();
+      await evidence.tap();
+      await expect(page.locator(':target')).toContainText('Advocated for AWS CDK');
+      await page.goBack();
       const link = languages.getByRole('link', { name: /Marketing Technology/i }).first();
       await expect(link).toBeVisible();
       await expect(languages.getByRole('link', { name: 'TypeScript documentation' })).toHaveAttribute(
@@ -223,3 +244,31 @@ for (const width of [360, 1280])
     await expect(toolkit.getByRole('listitem')).toHaveText(expected);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
+
+test.describe('project timeline', () => {
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+
+  test('GCCS keeps one overview above or beside the roles without scripts', async ({ page }) => {
+    await page.goto(sitePath('/resume/'));
+    const project = page.getByRole('region', { name: 'GCCS', exact: true });
+    const roles = project.getByRole('article');
+    await expect(roles).toHaveCount(3);
+    await expect(project).toContainText('May 2024 - Present · 3 roles');
+    const menu = project.getByRole('navigation', { name: 'Career progression' });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(menu).toBeVisible({ visible: width === 1280 });
+      await expect(project.getByRole('link', { name: 'NOAA SOLAR-1 mission' })).toBeVisible();
+      const mission = await project.getByText('The GEO Cloud Compute Subsystem (GCCS) modernized').boundingBox();
+      const role = await roles.first().boundingBox();
+      assert(mission && role);
+      if (width === 390) expect(mission.y + mission.height).toBeLessThan(role.y);
+      else expect(mission.x + mission.width).toBeLessThan(role.x);
+    }
+    const link = menu.getByRole('link', { name: /Infrastructure Team Lead/ });
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(roles.nth(1)).toBeInViewport();
+    await expect(roles.nth(1)).toBeFocused();
+  });
+});

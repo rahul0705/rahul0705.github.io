@@ -1,29 +1,14 @@
 {
   "title": "Cloud Infrastructure Engineer and Deputy Lead",
-  "organization": "L3Harris Technologies",
-  "organizationUrl": "https://en.wikipedia.org/wiki/L3Harris_Technologies",
-  "project": "GCCS",
-  "projectUrl": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
-  "additionalInformation": [
-    {
-      "label": "NOAA SOLAR-1 mission",
-      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/solar-1-launch"
-    }
-  ],
-  "financialScopeIds": [
-    "ggss",
-    "goes-r-ground-system"
-  ],
+  "projectId": "gccs",
   "startDate": "2024-05-06",
   "endDate": "2025-06-24",
-  "description": "Designed and implemented the AWS foundation for the GEO Cloud Compute Subsystem (GCCS) as the team moved GOES-R processing to the cloud.",
-  "highlights": [
-    "Championed AWS CDK and TypeScript and trained the infrastructure team to use both.",
-    "Co-designed the subnet layout and implemented least-privilege access for services in an isolated AWS environment.",
-    "Completed infrastructure work estimated at three months in less than one month.",
-    "Developed the first versions of a subscription service for weather product notifications."
-  ],
+  "description": "I designed and built the weather product subscription service and the infrastructure for satellite processing without direct internet access.",
   "skillDetails": [
+    {
+      "skill": "amazon-eks",
+      "involvement": "Regular"
+    },
     {
       "skill": "amazon-s3",
       "involvement": "Core"
@@ -82,6 +67,7 @@
     }
   ],
   "skills": [
+    "amazon-eks",
     "amazon-s3",
     "amazon-sns",
     "amazon-sqs",
@@ -101,5 +87,51 @@
     "python",
     "system-architecture",
     "typescript"
+  ],
+  "accomplishments": [
+    {
+      "id": "training",
+      "text": "Advocated for AWS CDK and TypeScript over handwritten CloudFormation templates. Trained the infrastructure team to define AWS resources in TypeScript.",
+      "skills": [
+        "cdk",
+        "typescript",
+        "mentoring",
+        "infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "eks",
+      "text": "Built reusable AWS CDK constructs to provision EKS clusters through configuration alone.",
+      "skills": [
+        "amazon-eks",
+        "cdk"
+      ]
+    },
+    {
+      "id": "network",
+      "text": "Co-designed the subnet layout and configured private service endpoints and least-privilege IAM permissions in AWS CDK.",
+      "skills": [
+        "amazon-vpc",
+        "cdk",
+        "aws-iam"
+      ]
+    },
+    {
+      "id": "subscription",
+      "text": "Wrote a TypeScript Lambda function to filter and route product notifications from SNS and SQS. Designed S3 Access Point policies and rewrote file links so customers could retrieve products without direct bucket access.",
+      "skills": [
+        "typescript",
+        "aws-lambda",
+        "amazon-sns",
+        "amazon-sqs",
+        "event-driven-architecture",
+        "amazon-s3"
+      ]
+    },
+    {
+      "id": "delivery",
+      "text": "Completed an estimated three months of infrastructure work in under a month.",
+      "skills": []
+    }
   ]
 }

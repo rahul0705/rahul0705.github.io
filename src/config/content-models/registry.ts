@@ -1,13 +1,15 @@
 import { defineModels } from '@rm-industries/content-model';
 
 import { blogContentModel } from './blog';
-import { experienceContentModel } from './experience';
+import { experienceContentModel, organizationModel, projectModel } from './experience';
 import { financialScopeContentModel } from './financial-scopes';
-import { skillContentModel } from './skills';
+import { competencyContentModel } from './skills';
 
 export const contentModels = defineModels([
   blogContentModel,
-  skillContentModel,
+  competencyContentModel,
   financialScopeContentModel,
+  organizationModel,
+  projectModel,
   experienceContentModel,
 ]);

@@ -19,7 +19,7 @@ describe('site configuration', () => {
     expect(basics).toMatchObject({
       url: publicSiteURL,
       name: siteConfig.author.name,
-      label: siteConfig.author.role,
+      label: 'Software & Platform Engineer | Distributed Systems',
       email: siteConfig.author.email,
     });
   });

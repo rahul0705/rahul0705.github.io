@@ -6,9 +6,9 @@ import { blogContentModel } from '../../config/content-models/blog';
 import { experienceContentModel } from '../../config/content-models/experience';
 import { financialScopeContentModel } from '../../config/content-models/financial-scopes';
 import { contentModels } from '../../config/content-models/registry';
-import { skillContentModel } from '../../config/content-models/skills';
+import { competencyContentModel } from '../../config/content-models/skills';
 import { siteConfig } from '../../config/site';
-import { skillCategories } from '../../config/skill-categories';
+import { competencyCategories } from '../../config/skill-categories';
 import { sveltiaConfig } from './config';
 
 describe('Sveltia CMS configuration', () => {
@@ -31,6 +31,7 @@ describe('Sveltia CMS configuration', () => {
           file: 'src/data/resume/exploring.json',
           fields: [{ name: 'interests', widget: 'list', required: false, max: 3 }],
         },
+        { name: 'training', file: 'src/data/resume/training.json' },
       ],
     });
   });
@@ -111,8 +112,8 @@ describe('Sveltia CMS configuration', () => {
       folder: 'src/content/experience',
       format: 'json',
       extension: 'json',
-      slug: "{{startDate | date('YYYY-MM')}}-{{organization}}-{{project}}-{{title}}",
-      summary: "{{startDate | date('YYYY-MM')}} | {{organization}} | {{project}} | {{title}}",
+      slug: { editable: true },
+      summary: "{{startDate | date('YYYY-MM')}} | {{title}} | {{projectId}}{{project}}",
       sortable_fields: {
         fields: ['startDate'],
         default: { field: 'startDate', direction: 'descending' },
@@ -120,6 +121,7 @@ describe('Sveltia CMS configuration', () => {
     });
     expect(experience.fields.map((field) => field.name)).toEqual([
       'title',
+      'projectId',
       'organization',
       'organizationUrl',
       'project',
@@ -134,6 +136,7 @@ describe('Sveltia CMS configuration', () => {
       'teamsLed',
       'engineersLed',
       'leadershipHighlight',
+      'accomplishments',
       'highlights',
       'skills',
       'skillDetails',
@@ -172,7 +175,7 @@ describe('Sveltia CMS configuration', () => {
   });
 
   it('exposes skills and financial scopes as stable-ID JSON collections', () => {
-    const skills = sveltiaConfig.collections.find((collection) => collection.name === skillContentModel.name);
+    const skills = sveltiaConfig.collections.find((collection) => collection.name === competencyContentModel.name);
     assert(skills && 'fields' in skills, 'Expected the configured content collection');
     const financialScopes = sveltiaConfig.collections.find(
       (collection) => collection.name === financialScopeContentModel.name,
@@ -192,8 +195,23 @@ describe('Sveltia CMS configuration', () => {
     expect(skills.fields.find((field) => field.name === 'category')).toMatchObject({
       widget: 'select',
       required: true,
-      options: skillCategories,
+      options: competencyCategories,
     });
     expect(financialScopes.folder).toBe('src/content/financial-scopes');
   });
+});
+it('protects shared records from deletion and links by filename', () => {
+  for (const name of ['organizations', 'projects'])
+    expect(sveltiaConfig.collections.find((c) => c.name === name)).toMatchObject({ delete: false });
+  for (const [name, field, collection] of [
+    ['experience', 'projectId', 'projects'],
+    ['projects', 'organizationId', 'organizations'],
+  ]) {
+    const model = sveltiaConfig.collections.find((c) => c.name === name);
+    expect(model && 'fields' in model && model.fields.find((f) => f.name === field)).toMatchObject({
+      widget: 'relation',
+      collection,
+      value_field: '{{slug}}',
+    });
+  }
 });
