@@ -153,3 +153,52 @@ test('production pages have complete metadata and working internal references', 
   expect(resume.basics.name).toBe(siteConfig.author.name);
   expect(resume.work.length).toBeGreaterThan(0);
 });
+
+test('structured data links the publisher, profiles, résumé and articles', async ({ page }) => {
+  const publisher = { '@id': publicSiteURL + '/#publisher' };
+  const article = '/blog/2019-05-16-how-to-use-git-effectively/';
+  for (const path of ['/', '/about/', '/resume/', article]) {
+    await page.goto(sitePath(path));
+    const script = page.locator('script[type="application/ld+json"]');
+    await expect(script).toHaveCount(1);
+    const graph = JSON.parse(await script.innerText())['@graph'];
+    const node = (type: string) => graph.find((item: Record<string, string>) => item['@type'] === type);
+    const person = node('Person');
+    expect(person).toMatchObject({ ...publisher, name: siteConfig.author.name, jobTitle: siteConfig.author.role });
+    expect(person).not.toHaveProperty('email');
+    expect(person.sameAs.sort()).toEqual(
+      siteConfig.socialLinks
+        .map((link) => link.href)
+        .filter((link) => link.startsWith('https://'))
+        .sort(),
+    );
+    expect(node('WebSite').publisher).toEqual(publisher);
+    const profile = path === '/about/' || path === '/resume/';
+    const web = node(profile ? 'ProfilePage' : 'WebPage');
+    expect(web.url).toBe(publicSiteURL + path);
+    if (profile) expect(web.mainEntity).toEqual(publisher);
+    if (path === article) {
+      expect(node('BlogPosting')).toMatchObject({
+        ...web.mainEntity,
+        author: publisher,
+        headline: 'How to use Git effectively',
+      });
+      expect(node('BreadcrumbList').itemListElement).toHaveLength(3);
+    } else expect(node('BlogPosting')).toBeUndefined();
+    if (path === '/resume/') {
+      const resume = await (await page.request.get(sitePath('/resume.json'))).json();
+      const current = resume.work.filter((role: { endDate?: string }) => !role.endDate);
+      expect(person.hasOccupation.map((entry: { name: string }) => entry.name)).toEqual(
+        current.map((role: { position: string }) => role.position),
+      );
+      expect(person.worksFor.map((entry: { name: string }) => entry.name)).toEqual(
+        current.map((role: { name: string }) => role.name),
+      );
+      expect(person.knowsAbout).toEqual(
+        resume.competencyEvidence
+          .filter((entry: { featured: boolean }) => entry.featured)
+          .map((entry: { name: string }) => entry.name),
+      );
+    }
+  }
+});

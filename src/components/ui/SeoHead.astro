@@ -1,4 +1,5 @@
 ---
+import { structuredData } from '../../lib/structured-data';
 import { sitePath } from '../../lib/site-url';
 import { siteConfig } from '../../config/site';
 import { site } from '../../data/site';
@@ -15,6 +16,7 @@ interface Props {
   updatedAt?: Date;
   articleSection?: string;
   articleTags?: string[];
+  draft?: boolean;
   noindex?: boolean;
 }
 
@@ -43,9 +45,12 @@ const canonicalUrl = new URL(mountedPath, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const pageTitle = title ? `${title} - ${siteConfig.title}` : siteConfig.title;
 const socialImageAlt = imageAlt ?? pageTitle;
+const graph = structuredData({ canonical: canonicalUrl, title: title ?? pageTitle, description, image: imageUrl,
+  type, publishedAt, updatedAt, draft: Astro.props.draft, noindex });
 ---
 
 <title>{pageTitle}</title>
+{graph && <script is:inline type="application/ld+json" set:html={graph} />}
 <meta name="description" content={description} />
 <meta name="theme-color" content={siteThemeColor} />
 <link rel="canonical" href={canonicalUrl} />

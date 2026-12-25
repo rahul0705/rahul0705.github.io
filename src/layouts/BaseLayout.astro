@@ -19,6 +19,7 @@ interface Props {
   updatedAt?: Date;
   articleSection?: string;
   articleTags?: string[];
+  draft?: boolean;
   noindex?: boolean;
 }
 
@@ -52,6 +53,7 @@ const {
       {updatedAt}
       {articleSection}
       {articleTags}
+      draft={Astro.props.draft}
       {noindex}
     />
     {!noindex && <Analytics />}

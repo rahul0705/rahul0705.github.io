@@ -6,8 +6,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { requiredOutputPaths, validateBuild } from './validate-build';
 
+const graph = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': ['Person', 'WebSite', 'WebPage'].map((type) => ({ '@id': 'https://example.org/#' + type, '@type': type })),
+})}</script>`;
 let root: string;
-const write = (file: string, value = 'fixture') => {
+const write = (file: string, value = file.endsWith('.html') ? graph : 'fixture') => {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), value);
 };
@@ -35,6 +39,16 @@ describe('production build smoke check', () => {
   ])('reports missing %s', (file) => {
     rmSync(join(root, 'dist', file));
     expect(validate).toThrow(file);
+  });
+  it.each([
+    '<html></html>',
+    graph + graph,
+    graph.replace('WebSite', '<'),
+    graph.replace('{', '!'),
+    graph.replaceAll('WebSite', 'Person'),
+  ])('rejects invalid structured data %#', (html) => {
+    write('dist/index.html', html);
+    expect(validate).toThrow('index.html: expected exactly one valid JSON-LD graph');
   });
   it('rejects empty output', () => {
     write('dist/resume.txt', '');
