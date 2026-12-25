@@ -44,7 +44,7 @@ describe('production build smoke check', () => {
     '<html></html>',
     graph + graph,
     graph.replace('WebSite', '<'),
-    graph.replace('{', '!'),
+    '<script type="application/ld+json">{</script>',
     graph.replaceAll('WebSite', 'Person'),
   ])('rejects invalid structured data %#', (html) => {
     write('dist/index.html', html);
