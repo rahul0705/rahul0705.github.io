@@ -27,6 +27,29 @@ export const requiredOutputPaths = [
   'sitemap-0.xml',
 ] as const;
 
+function validGraph(html: string): boolean {
+  const blocks = [
+    ...html.matchAll(/<script\b[^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
+  ];
+  if (blocks.length !== 1 || blocks[0][1].includes('<')) return false;
+  try {
+    const data = JSON.parse(blocks[0][1]);
+    const nodes = data?.['@graph'];
+    if (data?.['@context'] !== 'https://schema.org' || !Array.isArray(nodes)) return false;
+    const ids = new Set(nodes.map((node) => node['@id']));
+    const types = new Set(nodes.map((node) => node['@type']));
+    return (
+      ids.size === nodes.length &&
+      nodes.every((node) => node['@type'] && URL.canParse(node['@id'])) &&
+      types.has('Person') &&
+      types.has('WebSite') &&
+      (types.has('WebPage') || types.has('ProfilePage'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function validateBuild(outputDirectory: string, contentDirectory: string): void {
   const output = resolve(outputDirectory);
   if (!existsSync(output) || !statSync(output).isDirectory()) {
@@ -57,7 +80,11 @@ export function validateBuild(outputDirectory: string, contentDirectory: string)
     const descriptor = openSync(path, 'r');
     try {
       if (!fstatSync(descriptor).isFile()) continue;
-      const token = readFileSync(descriptor, 'utf8').match(/__FORGE_[A-Z0-9_]+__|FORGE_[A-Z0-9_]+_PLACEHOLDER/);
+      const content = readFileSync(descriptor, 'utf8');
+      if (file.endsWith('.html') && !['404.html', 'admin/index.html'].includes(file) && !validGraph(content)) {
+        errors.push(`${file}: expected exactly one valid JSON-LD graph`);
+      }
+      const token = content.match(/__FORGE_[A-Z0-9_]+__|FORGE_[A-Z0-9_]+_PLACEHOLDER/);
       if (token) errors.push(`${file}: unresolved template token ${token[0]}`);
     } finally {
       closeSync(descriptor);

@@ -42,7 +42,7 @@ export const siteConfig = {
   title: 'Rahul Mohandas',
   author: {
     name: 'Rahul Mohandas',
-    role: 'Software Development Engineer',
+    role: 'Software & Platform Engineer',
     email: 'rahul@rahulmohandas.com',
   },
   repository: {
