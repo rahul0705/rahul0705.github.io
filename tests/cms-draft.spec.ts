@@ -264,15 +264,26 @@ test('CMS saves skill usage and previews it after reopening', async ({ page }) =
   };
   await open();
   const editor = page.getByRole('group', { name: 'Content Editor' });
-  // Sveltia mounts the involvement controls as the editor scrolls.
-  await editor.getByRole('textbox', { name: 'Role title' }).hover();
+  // Sveltia mounts fields as its form scrolls. Target the form even if the preview moves the pointer.
+  const title = editor.getByRole('textbox', { name: 'Role title' });
+  await expect(title).toBeVisible();
   const core = editor.getByRole('radio', { name: 'Core', exact: true });
   await expect
-    .poll(async () => {
-      if (await core.isVisible()) return true;
-      await page.mouse.wheel(0, 500);
-      return false;
-    })
+    .poll(
+      async () => {
+        if (await core.isVisible()) return true;
+        await title.evaluate((field) => {
+          for (let parent = field.parentElement; parent; parent = parent.parentElement) {
+            if (parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY)) {
+              parent.scrollTop += parent.clientHeight;
+              return;
+            }
+          }
+        });
+        return false;
+      },
+      { intervals: [150], timeout: 10_000 },
+    )
     .toBe(true);
   const preview = editor.frameLocator('iframe').locator('body');
   await expect(preview).toContainText(/git · Regular · Jan 2020 to Apr 2021/i);
