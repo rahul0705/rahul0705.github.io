@@ -57,9 +57,9 @@ it('exports published training separately from formal education and work', async
     training,
     experience: [],
     education: [],
-    skillGroups: [],
+    competencyGroups: [],
     recognitions: [],
-    experienceSkillCoverage: [],
+    technicalEvidence: [],
     interests: [],
   };
   for (const output of [toResumeText(input), toResumeMarkdown(input)]) {

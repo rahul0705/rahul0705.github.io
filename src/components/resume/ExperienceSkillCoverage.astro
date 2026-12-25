@@ -1,7 +1,7 @@
 ---
 import { icons } from '@iconify-json/simple-icons';
 import type { expertise } from '../../data/resume';
-import { skillCatalog } from '../../data/resume/skills';
+import { competencyCatalog } from '../../data/resume/skills';
 
 interface Props {
   groups: typeof expertise;
@@ -62,7 +62,7 @@ const brandAliases = new Map([
                   <ul aria-label="Related services" class="flex flex-wrap gap-2">
                     {skill.relatedServices.map(({ id, name }) => (
                       <li class="rounded-md bg-base-200 px-2 py-1">
-                        {skillCatalog[id].href ? <a class="link" href={skillCatalog[id].href}>{name}</a> : name}
+                        {competencyCatalog[id].href ? <a class="link" href={competencyCatalog[id].href}>{name}</a> : name}
                       </li>
                     ))}
                   </ul>
@@ -81,7 +81,7 @@ const brandAliases = new Map([
                     ) : null}
                   </li>
                 ))}
-                {skillCatalog[skill.id].href && <li><a class="link link-primary" href={skillCatalog[skill.id].href}>{skill.name} documentation</a></li>}
+                {competencyCatalog[skill.id].href && <li><a class="link link-primary" href={competencyCatalog[skill.id].href}>{skill.name} documentation</a></li>}
               </ul>
             </details>
           );})}

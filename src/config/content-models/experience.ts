@@ -2,7 +2,7 @@ import { defineModel } from '@rm-industries/content-model';
 
 import { financialScopeContentModel } from './financial-scopes';
 import { contentLinkFields } from './shared-fields';
-import { skillContentModel } from './skills';
+import { competencyContentModel } from './skills';
 
 const projectFields = {
   projectUrl: {
@@ -80,7 +80,7 @@ export const projectModel = defineModel({
 const competencyField = {
   kind: 'reference',
   default: [],
-  collection: skillContentModel.name,
+  collection: competencyContentModel.name,
   multiple: true,
   valueField: 'slug',
   displayFields: ['name'],
@@ -184,20 +184,20 @@ export const experienceContentModel = defineModel({
       default: [],
       label: 'Competency details',
       itemLabel: '{{fields.skill}}',
-      help: 'Choose a selected skill once to change its involvement or narrow its dates. Include meaningful maintenance and set an end date when use stops.',
+      help: 'Choose a selected competency once to change its involvement or narrow its dates. Include meaningful maintenance and set an end date when use stops.',
       items: {
         kind: 'object',
         required: true,
-        label: 'Skill usage',
+        label: 'Competency usage',
         fields: {
           skill: {
             kind: 'reference',
             required: true,
-            collection: skillContentModel.name,
+            collection: competencyContentModel.name,
             valueField: 'slug',
             displayFields: ['name'],
             searchFields: ['name'],
-            label: 'Skill',
+            label: 'Competency',
           },
           involvement: {
             kind: 'string',

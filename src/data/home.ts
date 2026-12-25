@@ -1,6 +1,6 @@
-import { featuredSkillGroups } from './resume';
+import { featuredExpertise } from './resume';
 
-export const selectToolkit = (groups: typeof featuredSkillGroups) =>
+export const selectToolkit = (groups: typeof featuredExpertise) =>
   groups.flatMap(({ skills }) => skills.slice(0, 3).map((skill) => skill.name));
 
 export const home = {
@@ -35,7 +35,7 @@ export const home = {
   toolkit: {
     title: 'Technical Toolkit',
     description: 'Tools I use to build things and keep them running.',
-    items: selectToolkit(featuredSkillGroups),
+    items: selectToolkit(featuredExpertise),
   },
   dotfiles: {
     title: 'Dotfiles',

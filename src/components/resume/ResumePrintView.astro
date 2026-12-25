@@ -84,11 +84,11 @@ const contacts: Array<{ label: string; href: string }> = [
   )}
 
   <ResumeTraining training={resume.training} print />
-  {resume.skills.length > 0 && (
+  {resume.competencies.length > 0 && (
     <section class="print-only" aria-labelledby="print-skills-heading">
     <h2 id="print-skills-heading">Additional competencies</h2>
     <dl class="resume-print-skills">
-      {resume.skills.map((group) => (
+      {resume.competencies.map((group) => (
         <div>
           <dt>{group.name}</dt>
           <dd>{group.keywords.join(', ')}</dd>

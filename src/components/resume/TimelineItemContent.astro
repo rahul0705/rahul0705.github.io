@@ -1,7 +1,7 @@
 ---
 import { sitePath } from '../../lib/site-url';
 import type { ContentLink } from '../../lib/content-link';
-import type { SkillId } from '../../data/resume/skills';
+import type { CompetencyId } from '../../data/resume/skills';
 import type { FinancialScope } from '../../data/resume/financial-scopes';
 import AdditionalInformationLinks from './AdditionalInformationLinks.astro';
 import FinancialScopeLinks from './FinancialScopeLinks.astro';
@@ -17,7 +17,7 @@ interface Props {
   period?: string;
   description?: string;
   highlights?: string[];
-  skills?: SkillId[];
+  skills?: CompetencyId[];
   additionalInformation?: ContentLink[];
   financialScopes?: FinancialScope[];
 }
@@ -55,7 +55,7 @@ const item = Astro.props;
       {item.highlights.map((highlight) => <li>{highlight}</li>)}
     </ul>
   )}
-  {item.skills && item.skills.length > 0 && <SkillList skills={item.skills} label={`${item.title} skills`} />}
+  {item.skills && item.skills.length > 0 && <SkillList skills={item.skills} label={`${item.title} competencies`} />}
   {((item.financialScopes && item.financialScopes.length > 0) ||
     (item.additionalInformation && item.additionalInformation.length > 0)) && (
     <div class="border-t border-base-300 pt-3 text-sm text-base-content/70">

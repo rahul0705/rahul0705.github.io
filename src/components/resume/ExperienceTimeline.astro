@@ -90,7 +90,7 @@ const eyebrow = 'text-xs font-semibold tracking-widest uppercase text-base-conte
                   {role.highlights && role.highlights.length > 0 && <ul class="list-disc space-y-2 ps-5 marker:text-primary">
                     <RoleHighlights role={role} />
                   </ul>}
-                  <SkillList skills={role.badges} label={(role.title || project.name) + ' skills'} />
+                  <SkillList skills={role.badges} label={(role.title || project.name) + ' competencies'} />
                 </article>
                 {i < roles.length - 1 && <hr class="print:hidden" />}
               </li>

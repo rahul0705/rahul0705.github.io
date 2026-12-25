@@ -81,7 +81,7 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
         <ResumeSkillGroups title="Currently exploring" groups={resume.interests} />
         <ResumePrintView />
         <div class="no-print grid gap-16">
-          <ResumeSkillGroups groups={resume.skills} />
+          <ResumeSkillGroups groups={resume.competencies} />
           <ResumeTimeline title="Education" items={resume.education} type="education" />
           <ResumeTraining training={resume.training} />
           <ResumeAwards awards={resume.awards} />

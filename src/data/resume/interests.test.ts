@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 
 import { home } from '../home';
-import { featuredSkillGroups, resume } from './index';
+import { featuredExpertise, resume } from './index';
 import { readInterests } from './interests';
 
 it('preserves up to three edited names across a JSON reload', () => {
@@ -15,7 +15,6 @@ vi.mock('./exploring.json', () => ({ default: { interests: ['Learning only'] } }
 
 it('keeps learning interests out of featured expertise and the homepage toolkit', () => {
   expect(resume.interests).toEqual([{ name: 'Learning only' }]);
-  for (const group of featuredSkillGroups)
-    expect(group.skills.map((skill) => skill.name)).not.toContain('Learning only');
+  for (const group of featuredExpertise) expect(group.skills.map((skill) => skill.name)).not.toContain('Learning only');
   expect(home.toolkit.items).not.toContain('Learning only');
 });

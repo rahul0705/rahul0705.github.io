@@ -3,10 +3,10 @@ import type { Recognition } from './awards';
 import type { ResumeBasics } from './basics';
 import type { EducationEntry } from './education';
 import { orderedRoles, type ExperienceOrganization } from './experience';
-import type { SkillExperienceCoverage } from './experience-coverage';
-import type { SkillGroup } from './index';
+import type { TechnicalEvidence } from './experience-coverage';
+import type { CompetencyGroup } from './index';
 import type { ResumeInterest } from './interests';
-import { skillCatalog } from './skills';
+import { competencyCatalog } from './skills';
 import type { Training } from './training';
 
 interface ResumeJsonInput {
@@ -16,9 +16,9 @@ interface ResumeJsonInput {
   independentProjects?: ExperienceOrganization[];
   training?: Training;
   education: EducationEntry[];
-  skillGroups: SkillGroup[];
+  competencyGroups: CompetencyGroup[];
   recognitions: Recognition[];
-  experienceSkillCoverage: SkillExperienceCoverage[];
+  technicalEvidence: TechnicalEvidence[];
   interests: ResumeInterest[];
 }
 
@@ -29,9 +29,9 @@ export const toResumeJson = ({
   independentProjects = [],
   training = { certifications: [], courses: [] },
   education,
-  skillGroups,
+  competencyGroups,
   recognitions,
-  experienceSkillCoverage,
+  technicalEvidence,
   interests,
 }: ResumeJsonInput) => ({
   leadership,
@@ -65,7 +65,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     summary: role.description,
     highlights: role.highlights,
-    skills: role.skills?.map((skill) => skillCatalog[skill].name),
+    skills: role.competencies?.map((skill) => competencyCatalog[skill].name),
   })),
   projects: orderedRoles(independentProjects).map(({ organization: org, project, role }) => ({
     id: role.id,
@@ -77,7 +77,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     description: role.description,
     highlights: role.highlights,
-    keywords: role.skills?.map((skill) => skillCatalog[skill].name),
+    keywords: role.competencies?.map((skill) => competencyCatalog[skill].name),
   })),
   ...(training.certifications.length
     ? {
@@ -95,13 +95,13 @@ export const toResumeJson = ({
     area: entry.subtitle,
     endDate: entry.endDate,
   })),
-  skillEvidence: experienceSkillCoverage.map((skill) => ({
+  skillEvidence: technicalEvidence.map((skill) => ({
     ...skill,
-    featured: Boolean(skillCatalog[skill.id].featured),
+    featured: Boolean(competencyCatalog[skill.id].featured),
   })),
   skills: [
-    { name: 'Programming and tooling', keywords: experienceSkillCoverage.map((skill) => skill.name) },
-    ...skillGroups.map((group) => ({ name: group.name, keywords: group.keywords })),
+    { name: 'Programming and tooling', keywords: technicalEvidence.map((skill) => skill.name) },
+    ...competencyGroups.map((group) => ({ name: group.name, keywords: group.keywords })),
   ],
   awards: recognitions.map((recognition) => ({
     title: recognition.title,

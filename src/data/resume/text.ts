@@ -12,7 +12,7 @@ import {
   type ExperienceRole,
 } from './experience';
 import type { ResumeInterest } from './interests';
-import { skillCatalog } from './skills';
+import { competencyCatalog } from './skills';
 import { trainingSections, type Training } from './training';
 
 interface ResumeTextInput {
@@ -23,7 +23,7 @@ interface ResumeTextInput {
   independentProjects?: ExperienceOrganization[];
   training?: Training;
   education: EducationEntry[];
-  skillGroups: Array<{ name: string; keywords: string[] }>;
+  competencyGroups: Array<{ name: string; keywords: string[] }>;
   recognitions: Recognition[];
   interests: ResumeInterest[];
 }
@@ -118,7 +118,7 @@ const roleText = (organization: ExperienceOrganization, projectData: ExperienceP
     role.description,
     roleHighlights(role, false),
     role.badges && role.badges.length > 0
-      ? `Technologies: ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`
+      ? `Technologies: ${role.badges.map((skill) => competencyCatalog[skill].name).join(', ')}`
       : undefined,
     projectData.additionalInformation.length
       ? `Additional information: ${projectData.additionalInformation.map((output) => `${output.label} (${siteURL(output.url)})`).join(', ')}`
@@ -149,7 +149,7 @@ const roleMarkdown = (
     role.description ? wrapMarkdown(role.description) : undefined,
     roleHighlights(role, true),
     role.badges && role.badges.length > 0
-      ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => skillCatalog[skill].name).join(', ')}`)
+      ? wrapMarkdown(`**Technologies:** ${role.badges.map((skill) => competencyCatalog[skill].name).join(', ')}`)
       : undefined,
     projectData.additionalInformation.length
       ? wrapMarkdown(
@@ -171,7 +171,7 @@ export const toResumeText = ({
   independentProjects = [],
   training = { certifications: [], courses: [] },
   education,
-  skillGroups,
+  competencyGroups,
   recognitions,
   interests,
 }: ResumeTextInput) => {
@@ -185,7 +185,7 @@ export const toResumeText = ({
   const educationContent = education.map((entry) =>
     [entry.title, entry.subtitle, formatPeriod(entry)].filter(Boolean).join('\n'),
   );
-  const skillContent = skillGroups.map((group) => `${group.name}: ${group.keywords.join(', ')}`);
+  const skillContent = competencyGroups.map((group) => `${group.name}: ${group.keywords.join(', ')}`);
   const awardContent = recognitions.map((recognition) =>
     [
       recognition.title,
@@ -246,7 +246,7 @@ export const toResumeMarkdown = ({
   independentProjects = [],
   training = { certifications: [], courses: [] },
   education,
-  skillGroups,
+  competencyGroups,
   recognitions,
   interests,
 }: ResumeTextInput) => {
@@ -280,7 +280,7 @@ export const toResumeMarkdown = ({
       .filter(Boolean)
       .join('\n\n'),
   );
-  const skillContent = skillGroups.map((group) =>
+  const skillContent = competencyGroups.map((group) =>
     wrapMarkdown(`**${group.name}:** ${group.keywords.join(', ')}`, '- ', '  '),
   );
   const awardContent = recognitions.map((recognition) =>

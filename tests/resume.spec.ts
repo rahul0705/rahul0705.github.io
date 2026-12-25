@@ -94,13 +94,13 @@ test('resume text endpoints provide plain text and Markdown', async ({ request }
 test('resume role skills retain their documentation links and descriptions', async ({ page }) => {
   await page.goto(sitePath('/resume/'));
 
-  const softwareDevelopmentSkills = page.getByRole('list', { name: 'Software Development Engineer skills' });
+  const softwareDevelopmentSkills = page.getByRole('list', { name: 'Software Development Engineer competencies' });
   await expect(softwareDevelopmentSkills.getByRole('listitem')).toHaveCount(6);
-  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead skills' });
+  const gccs = page.getByRole('list', { name: 'Support Services Systems Lead competencies' });
   const typeScriptSkill = gccs.locator('a[aria-label="TypeScript: Programming Language"]');
   await expect(typeScriptSkill).toHaveAttribute('href', 'https://www.typescriptlang.org/');
   expect(await page.locator('li.tooltip[data-tip="Programming Language"]').count()).toBeGreaterThan(0);
-  const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer skills' });
+  const seniorCloudSkills = page.getByRole('list', { name: 'Senior Cloud Software Engineer competencies' });
   expect(await seniorCloudSkills.getByRole('link').count()).toBeLessThanOrEqual(6);
   await expect(seniorCloudSkills.getByText('YAML', { exact: true })).toBeHidden();
   expect(await gccs.getByRole('listitem').count()).toBeLessThanOrEqual(6);

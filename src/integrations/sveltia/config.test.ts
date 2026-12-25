@@ -6,9 +6,9 @@ import { blogContentModel } from '../../config/content-models/blog';
 import { experienceContentModel } from '../../config/content-models/experience';
 import { financialScopeContentModel } from '../../config/content-models/financial-scopes';
 import { contentModels } from '../../config/content-models/registry';
-import { skillContentModel } from '../../config/content-models/skills';
+import { competencyContentModel } from '../../config/content-models/skills';
 import { siteConfig } from '../../config/site';
-import { skillCategories } from '../../config/skill-categories';
+import { competencyCategories } from '../../config/skill-categories';
 import { sveltiaConfig } from './config';
 
 describe('Sveltia CMS configuration', () => {
@@ -175,7 +175,7 @@ describe('Sveltia CMS configuration', () => {
   });
 
   it('exposes skills and financial scopes as stable-ID JSON collections', () => {
-    const skills = sveltiaConfig.collections.find((collection) => collection.name === skillContentModel.name);
+    const skills = sveltiaConfig.collections.find((collection) => collection.name === competencyContentModel.name);
     assert(skills && 'fields' in skills, 'Expected the configured content collection');
     const financialScopes = sveltiaConfig.collections.find(
       (collection) => collection.name === financialScopeContentModel.name,
@@ -195,7 +195,7 @@ describe('Sveltia CMS configuration', () => {
     expect(skills.fields.find((field) => field.name === 'category')).toMatchObject({
       widget: 'select',
       required: true,
-      options: skillCategories,
+      options: competencyCategories,
     });
     expect(financialScopes.folder).toBe('src/content/financial-scopes');
   });

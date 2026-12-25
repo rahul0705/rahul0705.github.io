@@ -3,30 +3,30 @@ import { basics } from './basics';
 import { education } from './education';
 import { referenceMonth, experience as allExperience, experienceEntries } from './experience';
 import {
-  groupFeaturedSkills,
-  skillLevel,
-  deriveSkillExperienceCoverage,
-  type SkillExperienceCoverage,
+  groupFeaturedExpertise,
+  familiarityLevel,
+  deriveTechnicalEvidence,
+  type TechnicalEvidence,
 } from './experience-coverage';
 import { interests } from './interests';
 import { toResumeJson } from './json';
 import { peakEngineers, scopeCount } from './leadership';
-import { skillCatalog, validateSkillIds } from './skills';
+import { competencyCatalog, validateCompetencyIds } from './skills';
 import { toResumeMarkdown, toResumeText } from './text';
 import { readTraining } from './training';
 import trainingData from './training.json';
 
-export interface SkillGroup {
+export interface CompetencyGroup {
   name: string;
   keywords: string[];
 }
 
-const additionalCompetencies: SkillGroup[] = [
+const additionalCompetencies: CompetencyGroup[] = [
   { name: 'Languages', keywords: ['Spanish (fluent)'] },
   { name: 'Operating Systems', keywords: ['Windows', 'macOS', 'GNU/Linux'] },
 ];
 
-const skillGroups: SkillGroup[] = [
+const competencyGroups: CompetencyGroup[] = [
   ...additionalCompetencies,
   {
     name: 'Specializations',
@@ -71,18 +71,18 @@ export const resume = {
   independentProjects,
   education,
   training,
-  skills: additionalCompetencies,
+  competencies: additionalCompetencies,
   awards,
   interests,
 };
 
-for (const entry of education) validateSkillIds(entry.skills ?? [], `education entry ${entry.title}`);
+for (const entry of education) validateCompetencyIds(entry.skills ?? [], `education entry ${entry.title}`);
 
-const experienceSkillCoverage: SkillExperienceCoverage[] = deriveSkillExperienceCoverage(allExperience, referenceMonth);
+const technicalEvidence: TechnicalEvidence[] = deriveTechnicalEvidence(allExperience, referenceMonth);
 
-export const featuredSkillGroups = groupFeaturedSkills(
-  experienceSkillCoverage,
-  new Set(Object.keys(skillCatalog).filter((id) => skillCatalog[id].featured)),
+export const featuredExpertise = groupFeaturedExpertise(
+  technicalEvidence,
+  new Set(Object.keys(competencyCatalog).filter((id) => competencyCatalog[id].featured)),
 );
 
 export const resumeJson = toResumeJson({
@@ -92,24 +92,24 @@ export const resumeJson = toResumeJson({
   independentProjects,
   education,
   training,
-  skillGroups,
+  competencyGroups,
   recognitions: awards,
-  experienceSkillCoverage,
+  technicalEvidence,
   interests,
 });
 
 const duration = new Intl.DurationFormat('en', { style: 'narrow' });
-export const formatExpertise = (groups: typeof featuredSkillGroups) =>
+export const formatExpertise = (groups: typeof featuredExpertise) =>
   groups.map((group) => ({
     name: group.name,
     skills: group.skills.map((skill) => ({
       ...skill,
-      level: skillLevel(skill.score),
+      level: familiarityLevel(skill.score),
       duration: duration.format({ years: Math.floor(skill.months / 12), months: skill.months % 12 }),
-      relatedServices: experienceSkillCoverage.filter(
+      relatedServices: technicalEvidence.filter(
         (service) =>
-          skillCatalog[skill.id].relatedServices?.includes(service.id) &&
-          !skillCatalog[service.id].featured &&
+          competencyCatalog[skill.id].relatedServices?.includes(service.id) &&
+          !competencyCatalog[service.id].featured &&
           service.roleIds.some((id) => skill.roleIds.includes(id)),
       ),
       references: experienceEntries
@@ -124,7 +124,7 @@ export const formatExpertise = (groups: typeof featuredSkillGroups) =>
     })),
   }));
 
-export const expertise = formatExpertise(featuredSkillGroups);
+export const expertise = formatExpertise(featuredExpertise);
 
 const resumeTextInput = {
   expertise,
@@ -134,7 +134,7 @@ const resumeTextInput = {
   independentProjects,
   education,
   training,
-  skillGroups: additionalCompetencies,
+  competencyGroups: additionalCompetencies,
   recognitions: awards,
   interests,
 };

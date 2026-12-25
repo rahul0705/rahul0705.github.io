@@ -1,4 +1,4 @@
-export const skillCategories = [
+export const competencyCategories = [
   { label: 'Languages and frameworks', value: 'languages-frameworks' },
   { label: 'Cloud and infrastructure', value: 'cloud-infrastructure' },
   { label: 'Data and messaging', value: 'data-messaging' },
@@ -9,4 +9,4 @@ export const skillCategories = [
   { label: 'Leadership and delivery', value: 'leadership' },
 ] as const;
 
-export type SkillCategory = (typeof skillCategories)[number]['value'];
+export type CompetencyCategory = (typeof competencyCategories)[number]['value'];

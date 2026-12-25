@@ -1,4 +1,4 @@
-import type { SkillId } from './skills';
+import type { CompetencyId } from './skills';
 
 export interface EducationEntry {
   title: string;
@@ -6,7 +6,7 @@ export interface EducationEntry {
   subtitle?: string;
   startDate?: string;
   endDate?: string;
-  skills?: SkillId[];
+  skills?: CompetencyId[];
 }
 
 export const education: EducationEntry[] = [

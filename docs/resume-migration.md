@@ -54,3 +54,42 @@ diff -r "$scratch/old" "$scratch/trial"
 For a full rollback, stage the entire baseline in isolation so its CMS, schemas and renderers travel together. Preserve
 subsequent edits separately. Keep legacy flat reads and string highlights until replacement data passes unit, build,
 schema and browser checks. Use the local CMS fixtures only.
+
+## Competency contract (#255)
+
+The Astro `skills` collection reads stable filename IDs from `src/content/skills`. Sveltia uses those slugs in role and
+accomplishment `skills` lists and `skillDetails[].skill`. Its editor and preview call them competencies. Education uses
+the same catalog IDs. Keep these keys and IDs when editing older entries. There is no second field to merge, migrate or
+prefer.
+
+In `experience.ts`, the selected IDs become role `competencies`. Optional details supply involvement and narrower dates
+for `competencyUsage`. Missing details inherit Regular involvement and role dates. Validation rejects duplicate or
+unselected details, invalid intervals and unknown IDs. Badges are derived, never stored. They show up to four eligible
+technologies plus Core entries up to six total. Occasional use still contributes to technical evidence.
+
+Only published roles contribute. Draft and hidden records, hidden or draft parents and unselected independent projects
+stay out. Automatic selection applies to employment. The website, print view, Markdown and plain text share the role
+selection and featured expertise. The homepage takes up to three names per featured group. Engineering practices and
+leadership appear as qualitative work without meters or synthetic zero scores.
+
+### Download compatibility
+
+The JSON exporter maps the same role IDs and month dates to work and projects. Existing clients can use the following
+fields in `/resume.json`.
+
+- Read full competency names from `work[].skills` and `projects[].keywords`, including qualitative work. These lists are
+  independent of badge limits.
+- Read technical names and additional keyword groups from `skills[].keywords`. Join `skillEvidence[].roleIds` to work or
+  project IDs. Each technical row retains its catalog ID, name, category, distinct months, last use month, numeric score
+  and featured flag. Overlapping months use the strongest involvement. Missing evidence means unrated. A low score is
+  still a rating.
+- Use `experienceProjects[].roleIds` for project context and `leadership` for selected highlights. Neither supplies a
+  familiarity score.
+
+Repository checks consume the downloads and validate the official JSON Resume schema. Searches of indexed GitHub code
+for the production download URL and the owner's evidence references identified no external requirement for a
+competencies extension. Clients outside search results may still rely on the current keys. Keep the endpoint unchanged.
+
+For rollback, revert the terminology commit and rebuild. No content rewrite or migration window is needed. To compare
+releases, freeze the clock before importing the resume module as in `exports.test.ts` and compare serialized JSON for
+the same content and month. December 2026 matched byte for byte.

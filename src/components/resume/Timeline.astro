@@ -1,6 +1,6 @@
 ---
 import { BriefcaseBusiness, GraduationCap } from '@lucide/astro';
-import type { SkillId } from '../../data/resume/skills';
+import type { CompetencyId } from '../../data/resume/skills';
 import type { ContentLink } from '../../lib/content-link';
 import { formatPeriod } from './format-period';
 import TimelineItemContent from './TimelineItemContent.astro';
@@ -18,7 +18,7 @@ interface TimelineItem {
   endDate?: string;
   description?: string;
   highlights?: string[];
-  skills?: SkillId[];
+  skills?: CompetencyId[];
 }
 
 interface Props {

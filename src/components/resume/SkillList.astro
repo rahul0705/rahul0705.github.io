@@ -1,10 +1,10 @@
 ---
-import type { SkillCatalogEntry, SkillId } from '../../data/resume/skills';
-import { skillCatalog } from '../../data/resume/skills';
+import type { CompetencyCatalogEntry, CompetencyId } from '../../data/resume/skills';
+import { competencyCatalog } from '../../data/resume/skills';
 import Badge from '../ui/Badge.astro';
 
 interface Props {
-  skills?: SkillId[];
+  skills?: CompetencyId[];
   size?: 'sm' | 'md' | 'lg';
   label?: string;
 }
@@ -15,7 +15,7 @@ const { skills = [], size = 'md', label } = Astro.props;
 {skills.length > 0 && (
   <ul class="flex flex-wrap gap-2" aria-label={label}>
     {skills.map((skillId) => {
-      const skill: SkillCatalogEntry = skillCatalog[skillId];
+      const skill: CompetencyCatalogEntry = competencyCatalog[skillId];
       return (
         <li class="tooltip" data-tip={skill.description} tabindex="0">
           {skill.href ? (

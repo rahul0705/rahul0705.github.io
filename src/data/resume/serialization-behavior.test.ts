@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { siteURL } from '../../lib/site-url';
+import { deriveTechnicalEvidence } from './experience-coverage';
 import { toResumeJson } from './json';
 import { toResumeMarkdown, toResumeText } from './text';
 
@@ -29,7 +30,7 @@ const input = {
     },
   ],
   education: [],
-  skillGroups: [],
+  competencyGroups: [],
   recognitions: [],
   interests: [],
 };
@@ -63,7 +64,7 @@ describe('resume serialization behavior', () => {
   });
 
   it('preserves exact JSON dates and leaves ongoing or undated dates absent on the wire', () => {
-    const output = JSON.parse(JSON.stringify(toResumeJson({ ...input, experienceSkillCoverage: [] })));
+    const output = JSON.parse(JSON.stringify(toResumeJson({ ...input, technicalEvidence: [] })));
 
     expect(output.work).toEqual([
       { name: 'Example Organization', position: 'Current role', startDate: '2024-05' },
@@ -81,7 +82,7 @@ describe('resume serialization behavior', () => {
   it('keeps interest names while omitting empty JSON keyword lists', () => {
     const output = toResumeJson({
       ...input,
-      experienceSkillCoverage: [],
+      technicalEvidence: [],
       interests: [
         { name: 'Outdoors' },
         { name: 'Reading', keywords: [] },
@@ -116,7 +117,7 @@ describe('resume serialization behavior', () => {
     expect(toResumeMarkdown(linked)).toContain(`[Example Project](${siteURL('/').replace(/\/$/, '')}/blog/project/)`);
     expect(toResumeMarkdown(linked)).toContain(`[Poster](${siteURL('/').replace(/\/$/, '')}/assets/poster.pdf)`);
     expect(toResumeText(linked)).toContain(`Poster (${siteURL('/').replace(/\/$/, '')}/assets/poster.pdf)`);
-    expect(toResumeJson({ ...linked, experienceSkillCoverage: [] }).awards[0].url).toBe(
+    expect(toResumeJson({ ...linked, technicalEvidence: [] }).awards[0].url).toBe(
       `${siteURL('/').replace(/\/$/, '')}/blog/example/`,
     );
   });
@@ -125,7 +126,7 @@ it('separates independent projects from professional roles', () => {
   const sample = { ...input, experience: [], independentProjects: input.experience };
   expect(toResumeText(sample)).toContain('SELECTED INDEPENDENT PROJECTS');
   expect(toResumeMarkdown(sample)).toContain('## Selected Independent Projects');
-  const json = toResumeJson({ ...sample, experienceSkillCoverage: [] });
+  const json = toResumeJson({ ...sample, technicalEvidence: [] });
   expect(json.work).toEqual([]);
   expect(json.projects[0].name).toBe('Example Project');
 });
@@ -147,10 +148,42 @@ it('exports standalone work without empty employer or role labels', () => {
       },
     ],
   };
-  const json = JSON.parse(JSON.stringify(toResumeJson({ ...sample, experienceSkillCoverage: [] })));
+  const json = JSON.parse(JSON.stringify(toResumeJson({ ...sample, technicalEvidence: [] })));
   expect(json.projects[0]).not.toHaveProperty('entity');
   expect(json.projects[0]).not.toHaveProperty('roles');
   expect(toResumeMarkdown(sample)).toContain('### [Example Project]');
   expect(toResumeMarkdown(sample)).not.toContain('Organization:');
   expect(toResumeText(sample)).toContain('https://example.org/demo');
+});
+
+it('lets legacy clients join technical evidence without rating qualitative roles', () => {
+  const roles = [
+    { id: 'lead', title: 'Lead', startDate: '2026-12', competencies: ['team-leadership'] },
+    {
+      id: 'mixed',
+      title: 'Engineer',
+      startDate: '2026-01',
+      competencies: ['system-architecture', 'python'],
+      competencyUsage: [{ competency: 'python', involvement: 'Occasional', startDate: '2026-12' }],
+    },
+  ];
+  const experience = [{ name: 'Example', projects: [{ ...input.experience[0].projects[0], roles }] }];
+  const technicalEvidence = deriveTechnicalEvidence(experience, new Date('2026-12-01'));
+  const json = toResumeJson({ ...input, experience, technicalEvidence });
+  const legacy = JSON.parse(JSON.stringify(json)) as typeof json;
+  expect(legacy.work.map(({ skills }) => skills)).toEqual([['Team Leadership'], ['System Architecture', 'Python']]);
+  expect(legacy.skills[0].keywords).toEqual(['Python']);
+  expect(legacy.skillEvidence).toMatchObject([
+    { id: 'python', months: 1, lastUse: '2026-12', roleIds: ['mixed'], featured: expect.any(Boolean) },
+  ]);
+  const ratings = legacy.work.map((role) =>
+    legacy.skillEvidence.filter((row) => role.id && row.roleIds.includes(role.id)).map((row) => row.score),
+  );
+  expect(ratings).toEqual([[], [expect.any(Number)]]);
+  expect(ratings[1][0]).toBeGreaterThan(0);
+  expect(
+    toResumeJson({ ...input, experience: [], independentProjects: experience, technicalEvidence }).projects.map(
+      (project) => project.keywords,
+    ),
+  ).toEqual(legacy.work.map((role) => role.skills));
 });

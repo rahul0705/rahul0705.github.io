@@ -1,31 +1,33 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-import { skillCategories, type SkillCategory } from '../../config/skill-categories';
+import { competencyCategories, type CompetencyCategory } from '../../config/skill-categories';
 
-export type SkillCatalogEntry = Omit<CollectionEntry<'skills'>['data'], 'category'> & { category: SkillCategory };
-export type SkillId = CollectionEntry<'skills'>['id'];
+export type CompetencyCatalogEntry = Omit<CollectionEntry<'skills'>['data'], 'category'> & {
+  category: CompetencyCategory;
+};
+export type CompetencyId = CollectionEntry<'skills'>['id'];
 
-const skillEntries = await getCollection('skills');
+const competencyEntries = await getCollection('skills');
 
-export const skillCatalog: Record<SkillId, SkillCatalogEntry> = Object.fromEntries(
-  skillEntries.map(({ id, data }) => {
-    const category = skillCategories.find(({ value }) => value === data.category)?.value;
+export const competencyCatalog: Record<CompetencyId, CompetencyCatalogEntry> = Object.fromEntries(
+  competencyEntries.map(({ id, data }) => {
+    const category = competencyCategories.find(({ value }) => value === data.category)?.value;
     if (!category) throw new Error(`Unknown skill category in ${id}: ${data.category}`);
     return [id, { ...data, category }];
   }),
 );
 
-export const isTechnical = (id: SkillId) => {
-  const { category } = skillCatalog[id];
+export const isTechnical = (id: CompetencyId) => {
+  const { category } = competencyCatalog[id];
   return category !== 'engineering-practices' && category !== 'leadership';
 };
 
-export const categorizedSkills = skillCategories.map((category) => ({
+export const categorizedCompetencies = competencyCategories.map((category) => ({
   ...category,
-  skills: skillEntries.filter((entry) => entry.data.category === category.value),
+  skills: competencyEntries.filter((entry) => entry.data.category === category.value),
 }));
 
-export const validateSkillIds = (ids: Iterable<string>, context: string): void => {
-  const invalidIds = [...ids].filter((id) => !Object.hasOwn(skillCatalog, id));
+export const validateCompetencyIds = (ids: Iterable<string>, context: string): void => {
+  const invalidIds = [...ids].filter((id) => !Object.hasOwn(competencyCatalog, id));
   if (invalidIds.length > 0) throw new Error(`Unknown skill ID in ${context}: ${[...new Set(invalidIds)].join(', ')}`);
 };
