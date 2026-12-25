@@ -65,7 +65,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     summary: role.description,
     highlights: role.highlights,
-    competencies: role.competencies?.map((competency) => competencyCatalog[competency].name),
+    skills: role.competencies?.map((competency) => competencyCatalog[competency].name),
   })),
   projects: orderedRoles(independentProjects).map(({ organization: org, project, role }) => ({
     id: role.id,
@@ -77,7 +77,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     description: role.description,
     highlights: role.highlights,
-    competencies: role.competencies?.map((competency) => competencyCatalog[competency].name),
+    keywords: role.competencies?.map((competency) => competencyCatalog[competency].name),
   })),
   ...(training.certifications.length
     ? {
@@ -99,7 +99,7 @@ export const toResumeJson = ({
     ...competency,
     featured: Boolean(competencyCatalog[competency.id].featured),
   })),
-  competencies: [
+  skills: [
     { name: 'Programming and tooling', keywords: technicalEvidence.map((competency) => competency.name) },
     ...competencyGroups.map((group) => ({ name: group.name, keywords: group.keywords })),
   ],

@@ -64,6 +64,13 @@ test('the resume has a compact print presentation', async ({ page }) => {
   assert('education' in resume && Array.isArray(resume.education), 'Expected resume education entries');
   assert('awards' in resume && Array.isArray(resume.awards), 'Expected resume award entries');
   assert('projects' in resume && Array.isArray(resume.projects));
+  expect(resume).toMatchObject({
+    skills: expect.arrayContaining([expect.objectContaining({ keywords: expect.arrayContaining(['TypeScript']) })]),
+    work: expect.arrayContaining([expect.objectContaining({ skills: expect.arrayContaining(['TypeScript']) })]),
+    competencyEvidence: expect.arrayContaining([expect.objectContaining({ id: 'typescript' })]),
+  });
+  expect(resume).not.toHaveProperty('skillEvidence');
+  expect(resume).not.toHaveProperty('competencies');
   const printEntryCount = resume.work.length + resume.projects.length + resume.education.length + resume.awards.length;
   await page.emulateMedia({ media: 'print' });
 

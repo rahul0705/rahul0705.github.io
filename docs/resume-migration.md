@@ -74,12 +74,10 @@ leadership appear as qualitative work without meters or synthetic zero scores.
 
 ### Migrating JSON downloads
 
-The path stays `/resume.json`. This is a breaking change with no aliases. The export uses a site-specific format and
-drops the schema metadata in `meta`. Role IDs and month dates are unchanged.
+The download at `/resume.json` passes the official JSON Resume schema check. Role IDs and month dates are unchanged.
 
-- Replace `work[].skills` and `projects[].keywords` with `work[].competencies` and `projects[].competencies`. Both list
-  full names, including qualitative work, independent of badge limits.
-- Replace `skills` with `competencies`. Groups retain `name` and `keywords`. Interest keywords are unchanged.
+- Read full competency names from `work[].skills` and `projects[].keywords`, including qualitative work regardless of
+  badge limits. Read grouped names from `skills[].keywords`. The export omits duplicate `competencies` aliases.
 - Replace `skillEvidence` with `competencyEvidence`. Join each row's `roleIds` to work or project IDs. Only technical
   competencies receive scores. Each row retains its catalog ID, name, category, distinct months, last use month, numeric
   score and featured flag. Overlapping months use the strongest involvement. Missing evidence means unrated.

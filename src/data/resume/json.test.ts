@@ -1,21 +1,32 @@
+import resumeSchema from '@jsonresume/schema';
 import { describe, expect, it } from 'vitest';
 
 import { resumeJson } from './index';
 import { interests } from './interests';
 
-describe('Resume JSON serialization', () => {
+describe('JSON Resume serialization', () => {
   it('includes the configured interests', () => {
     expect(resumeJson.interests).toEqual(interests);
   });
 
+  it('conforms to the official JSON Resume schema', () => {
+    let validation: { errors: unknown; valid: boolean } | undefined;
+
+    resumeSchema.validate(resumeJson, (errors: unknown, valid: boolean) => {
+      validation = { errors, valid };
+    });
+
+    expect(validation).toEqual({ errors: null, valid: true });
+  });
+
   it('exports grouped competencies and omits retired fields throughout the download', () => {
-    expect(resumeJson.competencies[0]).toEqual({
+    expect(resumeJson.skills[0]).toEqual({
       name: 'Programming and tooling',
       keywords: resumeJson.competencyEvidence.map(({ name }) => name),
     });
     expect(resumeJson).not.toHaveProperty('meta');
     JSON.stringify(resumeJson, (key, value) => {
-      expect(key).not.toMatch(/skill/i);
+      expect(['competencies', 'skillEvidence']).not.toContain(key);
       return value;
     });
   });
@@ -25,7 +36,7 @@ it('links featured evidence to exported roles while retaining keyword groups', (
   const roles = [...resumeJson.work, ...resumeJson.projects].map((role) => role.id);
   expect(resumeJson.competencyEvidence.some((skill) => skill.featured)).toBe(true);
   for (const skill of resumeJson.competencyEvidence) {
-    expect(resumeJson.competencies[0].keywords).toContain(skill.name);
+    expect(resumeJson.skills[0].keywords).toContain(skill.name);
     expect(skill.months).toBeGreaterThan(0);
     expect(skill.lastUse).toMatch(/^\d{4}-\d{2}$/);
     expect(skill.roleIds.length).toBeGreaterThan(0);
@@ -57,7 +68,7 @@ it('exports evidence beyond featured competencies and curated badges', () => {
   expect(resumeJson.competencyEvidence.map((skill) => skill.name)).toEqual(
     expect.arrayContaining(['TCP/IP', 'AWS KMS']),
   );
-  expect(gccs?.competencies).toEqual(expect.arrayContaining(['System Architecture', 'Team Leadership']));
+  expect(gccs?.skills).toEqual(expect.arrayContaining(['System Architecture', 'Team Leadership']));
   expect(
     resumeJson.competencyEvidence.some(
       ({ category }) => category === 'engineering-practices' || category === 'leadership',

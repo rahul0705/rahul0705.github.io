@@ -171,11 +171,8 @@ it('lets clients join technical evidence without rating qualitative roles', () =
   const technicalEvidence = deriveTechnicalEvidence(experience, new Date('2026-12-01'));
   const json = toResumeJson({ ...input, experience, technicalEvidence });
   const serialized = JSON.parse(JSON.stringify(json)) as typeof json;
-  expect(serialized.work.map(({ competencies }) => competencies)).toEqual([
-    ['Team Leadership'],
-    ['System Architecture', 'Python'],
-  ]);
-  expect(serialized.competencies[0].keywords).toEqual(['Python']);
+  expect(serialized.work.map(({ skills }) => skills)).toEqual([['Team Leadership'], ['System Architecture', 'Python']]);
+  expect(serialized.skills[0].keywords).toEqual(['Python']);
   expect(serialized.competencyEvidence).toMatchObject([
     { id: 'python', months: 1, lastUse: '2026-12', roleIds: ['mixed'], featured: expect.any(Boolean) },
   ]);
@@ -185,6 +182,6 @@ it('lets clients join technical evidence without rating qualitative roles', () =
   expect(ratings).toEqual([[], [expect.any(Number)]]);
   expect(ratings[1][0]).toBeGreaterThan(0);
   const { projects } = toResumeJson({ ...input, experience: [], independentProjects: experience, technicalEvidence });
-  expect(projects.map((project) => project.competencies)).toEqual(serialized.work.map((role) => role.competencies));
-  for (const project of projects) expect(project).not.toHaveProperty('keywords');
+  expect(projects.map((project) => project.keywords)).toEqual(serialized.work.map((role) => role.skills));
+  for (const project of projects) expect(project).not.toHaveProperty('competencies');
 });
