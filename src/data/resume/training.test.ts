@@ -82,10 +82,6 @@ it('exports published training separately from formal education and work', async
     certificates: [{ name: 'Sample' }, { name: 'Old', expired: true }],
     continuingEducation: training.courses,
   });
-  const { default: schema } = await import('@jsonresume/schema');
-  schema.validate(json, (errors: unknown, valid: boolean) =>
-    expect({ errors, valid }).toEqual({ errors: null, valid: true }),
-  );
 });
 
 it('renders the same published sections for screen and print and hides empty groups', async () => {

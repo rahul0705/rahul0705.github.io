@@ -82,7 +82,7 @@ it('exports only published evidence across formats in December 2026', async () =
         }
       }
     }
-    expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
+    expect(resumeJson.competencyEvidence.find((skill) => skill.id === 'typescript')).toMatchObject({
       featured: true,
       months: 65,
       lastUse: '2026-12',
@@ -109,13 +109,13 @@ it('exports only published evidence across formats in December 2026', async () =
     expect(resumeMarkdown.replace(/\s+/g, ' ')).toContain(`[CloudWatch log query contribution](${contribution})`);
     expect(resumeText).toContain(`CloudWatch log query contribution (${contribution})`);
     const marketing = resumeJson.work.find((role) => role.position === 'Software Development Engineer');
-    expect(marketing?.skills).toContain('TypeScript');
-    expect(resumeJson.skillEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);
+    expect(marketing?.competencies).toContain('TypeScript');
+    expect(resumeJson.competencyEvidence.find((skill) => skill.id === 'typescript')?.roleIds).toContain(marketing?.id);
     for (const output of [print, resumeMarkdown, resumeText]) {
       expect(output).not.toContain('Relevant Coursework');
       expect(output).not.toContain('AWS Step Functions');
     }
-    expect(marketing?.skills).toContain('AWS Step Functions');
+    expect(marketing?.competencies).toContain('AWS Step Functions');
   } finally {
     vi.useRealTimers();
     vi.doUnmock('astro:content');

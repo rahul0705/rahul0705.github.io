@@ -156,7 +156,7 @@ it('exports standalone work without empty employer or role labels', () => {
   expect(toResumeText(sample)).toContain('https://example.org/demo');
 });
 
-it('lets legacy clients join technical evidence without rating qualitative roles', () => {
+it('lets clients join technical evidence without rating qualitative roles', () => {
   const roles = [
     { id: 'lead', title: 'Lead', startDate: '2026-12', competencies: ['team-leadership'] },
     {
@@ -170,20 +170,21 @@ it('lets legacy clients join technical evidence without rating qualitative roles
   const experience = [{ name: 'Example', projects: [{ ...input.experience[0].projects[0], roles }] }];
   const technicalEvidence = deriveTechnicalEvidence(experience, new Date('2026-12-01'));
   const json = toResumeJson({ ...input, experience, technicalEvidence });
-  const legacy = JSON.parse(JSON.stringify(json)) as typeof json;
-  expect(legacy.work.map(({ skills }) => skills)).toEqual([['Team Leadership'], ['System Architecture', 'Python']]);
-  expect(legacy.skills[0].keywords).toEqual(['Python']);
-  expect(legacy.skillEvidence).toMatchObject([
+  const serialized = JSON.parse(JSON.stringify(json)) as typeof json;
+  expect(serialized.work.map(({ competencies }) => competencies)).toEqual([
+    ['Team Leadership'],
+    ['System Architecture', 'Python'],
+  ]);
+  expect(serialized.competencies[0].keywords).toEqual(['Python']);
+  expect(serialized.competencyEvidence).toMatchObject([
     { id: 'python', months: 1, lastUse: '2026-12', roleIds: ['mixed'], featured: expect.any(Boolean) },
   ]);
-  const ratings = legacy.work.map((role) =>
-    legacy.skillEvidence.filter((row) => role.id && row.roleIds.includes(role.id)).map((row) => row.score),
+  const ratings = serialized.work.map((role) =>
+    serialized.competencyEvidence.filter((row) => role.id && row.roleIds.includes(role.id)).map((row) => row.score),
   );
   expect(ratings).toEqual([[], [expect.any(Number)]]);
   expect(ratings[1][0]).toBeGreaterThan(0);
-  expect(
-    toResumeJson({ ...input, experience: [], independentProjects: experience, technicalEvidence }).projects.map(
-      (project) => project.keywords,
-    ),
-  ).toEqual(legacy.work.map((role) => role.skills));
+  const { projects } = toResumeJson({ ...input, experience: [], independentProjects: experience, technicalEvidence });
+  expect(projects.map((project) => project.competencies)).toEqual(serialized.work.map((role) => role.competencies));
+  for (const project of projects) expect(project).not.toHaveProperty('keywords');
 });

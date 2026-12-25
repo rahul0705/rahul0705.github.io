@@ -35,7 +35,6 @@ export default defineConfig({
     'GWSAS',
     'Himawari',
     'iconify',
-    'jsonresume',
     'keepalive',
     'Killian',
     'labelledby',

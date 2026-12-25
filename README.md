@@ -151,7 +151,8 @@ them with the structured data in `src/data/resume/`, and renders the resume and 
 The public resume routes are:
 
 - `/resume/`: HTML resume with print support
-- `/resume.json`: JSON Resume-compatible data
+- `/resume.json`: site-specific JSON with grouped `competencies`, role competency names and technical
+  `competencyEvidence`
 - `/resume.txt`: plain-text resume
 - `/resume.md`: Markdown resume
 

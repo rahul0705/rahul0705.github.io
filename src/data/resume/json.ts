@@ -65,7 +65,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     summary: role.description,
     highlights: role.highlights,
-    skills: role.competencies?.map((skill) => competencyCatalog[skill].name),
+    competencies: role.competencies?.map((competency) => competencyCatalog[competency].name),
   })),
   projects: orderedRoles(independentProjects).map(({ organization: org, project, role }) => ({
     id: role.id,
@@ -77,7 +77,7 @@ export const toResumeJson = ({
     endDate: role.endDate,
     description: role.description,
     highlights: role.highlights,
-    keywords: role.competencies?.map((skill) => competencyCatalog[skill].name),
+    competencies: role.competencies?.map((competency) => competencyCatalog[competency].name),
   })),
   ...(training.certifications.length
     ? {
@@ -95,12 +95,12 @@ export const toResumeJson = ({
     area: entry.subtitle,
     endDate: entry.endDate,
   })),
-  skillEvidence: technicalEvidence.map((skill) => ({
-    ...skill,
-    featured: Boolean(competencyCatalog[skill.id].featured),
+  competencyEvidence: technicalEvidence.map((competency) => ({
+    ...competency,
+    featured: Boolean(competencyCatalog[competency.id].featured),
   })),
-  skills: [
-    { name: 'Programming and tooling', keywords: technicalEvidence.map((skill) => skill.name) },
+  competencies: [
+    { name: 'Programming and tooling', keywords: technicalEvidence.map((competency) => competency.name) },
     ...competencyGroups.map((group) => ({ name: group.name, keywords: group.keywords })),
   ],
   awards: recognitions.map((recognition) => ({
@@ -114,5 +114,4 @@ export const toResumeJson = ({
     name: interest.name,
     ...(interest.keywords && interest.keywords.length > 0 ? { keywords: interest.keywords } : {}),
   })),
-  meta: { canonical: 'https://jsonresume.org/schema', version: '1.0.0', lastModified: '2026-08-12' },
 });

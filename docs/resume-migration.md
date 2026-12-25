@@ -72,24 +72,17 @@ stay out. Automatic selection applies to employment. The website, print view, Ma
 selection and featured expertise. The homepage takes up to three names per featured group. Engineering practices and
 leadership appear as qualitative work without meters or synthetic zero scores.
 
-### Download compatibility
+### Migrating JSON downloads
 
-The JSON exporter maps the same role IDs and month dates to work and projects. Existing clients can use the following
-fields in `/resume.json`.
+The path stays `/resume.json`. This is a breaking change with no aliases. The export uses a site-specific format and
+drops the schema metadata in `meta`. Role IDs and month dates are unchanged.
 
-- Read full competency names from `work[].skills` and `projects[].keywords`, including qualitative work. These lists are
-  independent of badge limits.
-- Read technical names and additional keyword groups from `skills[].keywords`. Join `skillEvidence[].roleIds` to work or
-  project IDs. Each technical row retains its catalog ID, name, category, distinct months, last use month, numeric score
-  and featured flag. Overlapping months use the strongest involvement. Missing evidence means unrated. A low score is
-  still a rating.
-- Use `experienceProjects[].roleIds` for project context and `leadership` for selected highlights. Neither supplies a
-  familiarity score.
+- Replace `work[].skills` and `projects[].keywords` with `work[].competencies` and `projects[].competencies`. Both list
+  full names, including qualitative work, independent of badge limits.
+- Replace `skills` with `competencies`. Groups retain `name` and `keywords`. Interest keywords are unchanged.
+- Replace `skillEvidence` with `competencyEvidence`. Join each row's `roleIds` to work or project IDs. Only technical
+  competencies receive scores. Each row retains its catalog ID, name, category, distinct months, last use month, numeric
+  score and featured flag. Overlapping months use the strongest involvement. Missing evidence means unrated.
+- Use `experienceProjects[].roleIds` for project context and `leadership` for selected highlights.
 
-Repository checks consume the downloads and validate the official JSON Resume schema. Searches of indexed GitHub code
-for the production download URL and the owner's evidence references identified no external requirement for a
-competencies extension. Clients outside search results may still rely on the current keys. Keep the endpoint unchanged.
-
-For rollback, revert the terminology commit and rebuild. No content rewrite or migration window is needed. To compare
-releases, freeze the clock before importing the resume module as in `exports.test.ts` and compare serialized JSON for
-the same content and month. December 2026 matched byte for byte.
+The CMS keys and stored content are unchanged. To roll back the export, revert the JSON change and rebuild.
