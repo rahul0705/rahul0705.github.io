@@ -70,6 +70,7 @@ export default defineConfig({
     'workstream',
     'workstreams',
     'worktree',
+    'WxConnect',
     'Zaccheo',
     'zizmor',
   ],
