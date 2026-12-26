@@ -11,7 +11,7 @@ export const awards: Recognition[] = [
     title: 'Harris Engineering Award for Technology Innovation',
     date: '2018',
     description:
-      'Recognized for engineering achievements as part of a small group selected from more than 15,000 Harris engineers.',
+      'Individually recognized for diagnosing persistent satellite imagery corruption and developing the diagnostic capabilities that enabled the National Weather Service to address signal interference.',
     highlights: ['Root Cause Analysis', 'Customer Engagement'],
     href: 'https://web.archive.org/web/20200919102224/https://www.harris.com/press-releases/2018/02/harris-corporation-eweek-celebration-inspires-wonder-in-engineering',
   },

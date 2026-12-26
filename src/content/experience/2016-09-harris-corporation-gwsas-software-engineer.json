@@ -48,7 +48,7 @@
     },
     {
       "id": "imagery",
-      "text": "Recognized signs of interference in satellite imagery while investigating corrupted weather products."
+      "text": "Led an investigation with National Weather Service engineers into persistent gaps in satellite imagery. Developed diagnostic tooling to analyze packet loss and sequence discontinuities, identified signal interference as the root cause, and implemented packet-level reporting that enabled the customer to address the interference."
     },
     {
       "id": "maintenance",
