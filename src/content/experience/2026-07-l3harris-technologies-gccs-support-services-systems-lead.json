@@ -77,6 +77,13 @@
   ],
   "accomplishments": [
     {
+      "id": "operational-cutover",
+      "text": "Helped deliver the successful transition of NOAA's operational GOES satellite processing from on-premises infrastructure to AWS, meeting the customer-mandated deadline without service interruption.",
+      "skills": [
+        "aws"
+      ]
+    },
+    {
       "id": "maintenance",
       "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
       "skills": [

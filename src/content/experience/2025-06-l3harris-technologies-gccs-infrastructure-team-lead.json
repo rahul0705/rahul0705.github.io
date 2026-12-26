@@ -75,7 +75,7 @@
     },
     {
       "id": "priorities",
-      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
+      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. The program deployed infrastructure changes multiple times a day. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
       "skills": [
         "technical-direction",
         "team-leadership"
