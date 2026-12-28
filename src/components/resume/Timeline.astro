@@ -1,5 +1,6 @@
 ---
 import { BriefcaseBusiness, GraduationCap } from '@lucide/astro';
+
 import type { CompetencyId } from '../../data/resume/skills';
 import type { ContentLink } from '../../lib/content-link';
 import { formatPeriod } from './format-period';
@@ -28,7 +29,6 @@ interface Props {
 
 const { items, type } = Astro.props;
 const MarkerIcon = type === 'work' ? BriefcaseBusiness : GraduationCap;
-
 ---
 
 <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
@@ -36,11 +36,14 @@ const MarkerIcon = type === 'work' ? BriefcaseBusiness : GraduationCap;
     <li class="print-avoid-break">
       {index > 0 && <hr />}
       <div class="timeline-middle">
-        <span class="flex size-9 items-center justify-center rounded-full border-2 border-base-100 bg-primary text-primary-content shadow-sm">
+        <span class="border-base-100 bg-primary text-primary-content flex size-9 items-center justify-center rounded-full border-2 shadow-sm">
           <MarkerIcon class="size-4" aria-hidden="true" />
         </span>
       </div>
-      <article id={item.id} class:list={['timeline-box', 'bg-base-100', 'shadow-sm', index % 2 === 0 ? 'timeline-start' : 'timeline-end']}>
+      <article
+        id={item.id}
+        class:list={['timeline-box', 'bg-base-100', 'shadow-sm', index % 2 === 0 ? 'timeline-start' : 'timeline-end']}
+      >
         <TimelineItemContent {...item} period={formatPeriod(item)} />
       </article>
       {index < items.length - 1 && <hr />}

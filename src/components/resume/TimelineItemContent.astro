@@ -1,8 +1,8 @@
 ---
-import { sitePath } from '../../lib/site-url';
-import type { ContentLink } from '../../lib/content-link';
-import type { CompetencyId } from '../../data/resume/skills';
 import type { FinancialScope } from '../../data/resume/financial-scopes';
+import type { CompetencyId } from '../../data/resume/skills';
+import type { ContentLink } from '../../lib/content-link';
+import { sitePath } from '../../lib/site-url';
 import AdditionalInformationLinks from './AdditionalInformationLinks.astro';
 import FinancialScopeLinks from './FinancialScopeLinks.astro';
 import SkillList from './SkillList.astro';
@@ -29,16 +29,30 @@ const item = Astro.props;
   <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
     <div>
       <h3 class="text-xl font-semibold">
-        {item.href ? <a href={sitePath(item.href)} class="link link-hover">{item.title}</a> : item.title}
+        {item.href ? (
+          <a href={sitePath(item.href)} class="link link-hover">
+            {item.title}
+          </a>
+        ) : (
+          item.title
+        )}
       </h3>
       {item.subtitle && (
         <p class="text-base-content/70">
-          {item.subtitleHref ? <a href={sitePath(item.subtitleHref)} class="link link-hover">{item.subtitle}</a> : item.subtitle}
+          {item.subtitleHref ? (
+            <a href={sitePath(item.subtitleHref)} class="link link-hover">
+              {item.subtitle}
+            </a>
+          ) : (
+            item.subtitle
+          )}
           {item.subtitleDetail && (
             <>
               <span aria-hidden="true"> - </span>
               {item.subtitleDetailHref ? (
-                <a href={sitePath(item.subtitleDetailHref)} class="link link-hover">{item.subtitleDetail}</a>
+                <a href={sitePath(item.subtitleDetailHref)} class="link link-hover">
+                  {item.subtitleDetail}
+                </a>
               ) : (
                 item.subtitleDetail
               )}
@@ -47,18 +61,20 @@ const item = Astro.props;
         </p>
       )}
     </div>
-    {item.period && <p class="shrink-0 text-sm text-base-content/60">{item.period}</p>}
+    {item.period && <p class="text-base-content/60 shrink-0 text-sm">{item.period}</p>}
   </div>
-  {item.description && <p class="leading-relaxed text-base-content/75">{item.description}</p>}
+  {item.description && <p class="text-base-content/75 leading-relaxed">{item.description}</p>}
   {item.highlights && item.highlights.length > 0 && (
-    <ul class="list-disc space-y-1 ps-5 text-base-content/75">
-      {item.highlights.map((highlight) => <li>{highlight}</li>)}
+    <ul class="text-base-content/75 list-disc space-y-1 ps-5">
+      {item.highlights.map((highlight) => (
+        <li>{highlight}</li>
+      ))}
     </ul>
   )}
   {item.skills && item.skills.length > 0 && <SkillList skills={item.skills} label={`${item.title} competencies`} />}
   {((item.financialScopes && item.financialScopes.length > 0) ||
     (item.additionalInformation && item.additionalInformation.length > 0)) && (
-    <div class="border-t border-base-300 pt-3 text-sm text-base-content/70">
+    <div class="border-base-300 text-base-content/70 border-t pt-3 text-sm">
       {item.financialScopes && <FinancialScopeLinks scopes={item.financialScopes} />}
       {item.additionalInformation && <AdditionalInformationLinks links={item.additionalInformation} />}
     </div>

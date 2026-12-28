@@ -1,10 +1,11 @@
 ---
-import { sitePath } from '../../lib/site-url';
 import { Download } from '@lucide/astro';
+
+import { sitePath } from '../../lib/site-url';
 import Container from '../ui/Container.astro';
 ---
 
-<div class="no-print border-b border-base-300 bg-base-100">
+<div class="no-print border-base-300 bg-base-100 border-b">
   <Container>
     <div class="flex justify-end py-2">
       <button
@@ -19,14 +20,30 @@ import Container from '../ui/Container.astro';
 
       <ul
         id="resume-actions-menu"
-        class="dropdown dropdown-end menu mt-2 w-52 rounded-box bg-base-100 p-2 shadow-lg"
+        class="dropdown dropdown-end menu rounded-box bg-base-100 mt-2 w-52 p-2 shadow-lg"
         popover
         style="position-anchor: --resume-actions-menu"
       >
-        <li><button type="button" data-print-resume>Print Resume</button></li>
-        <li><a href={sitePath('/resume.json')} download="rahul-mohandas-resume.json" rel="nofollow">Download JSON</a></li>
-        <li><a href={sitePath('/resume.txt')} download="rahul-mohandas-resume.txt" rel="nofollow">Download TXT</a></li>
-        <li><a href={sitePath('/resume.md')} download="rahul-mohandas-resume.md" rel="nofollow">Download Markdown</a></li>
+        <li>
+          <button type="button" data-print-resume>
+            Print Resume
+          </button>
+        </li>
+        <li>
+          <a href={sitePath('/resume.json')} download="rahul-mohandas-resume.json" rel="nofollow">
+            Download JSON
+          </a>
+        </li>
+        <li>
+          <a href={sitePath('/resume.txt')} download="rahul-mohandas-resume.txt" rel="nofollow">
+            Download TXT
+          </a>
+        </li>
+        <li>
+          <a href={sitePath('/resume.md')} download="rahul-mohandas-resume.md" rel="nofollow">
+            Download Markdown
+          </a>
+        </li>
       </ul>
     </div>
   </Container>

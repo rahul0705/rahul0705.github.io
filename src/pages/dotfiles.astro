@@ -20,7 +20,9 @@ powershell.exe -NoProfile -File ./install.ps1`;
   <article class="mx-auto max-w-3xl px-6 pb-20">
     <h1 class="text-5xl font-bold tracking-tight">Dotfiles</h1>
     <div class:list={[articleContentClasses, 'mt-8']}>
-      <p>I like my development environment to feel like mine, whichever machine I'm using. This is how I take it with me.</p>
+      <p>
+        I like my development environment to feel like mine, whichever machine I'm using. This is how I take it with me.
+      </p>
       <p>
         My terminal and development configuration lives in the
         <a href="https://github.com/rahul0705/dotfiles">dotfiles repository</a>. These commands fetch its installers
@@ -28,14 +30,14 @@ powershell.exe -NoProfile -File ./install.ps1`;
       </p>
       <h2>Before you start</h2>
       <p>
-        Install Git first. Applying a module also requires Python 3.9 or newer: <code>python3</code> on macOS/Linux,
-        or <code>python</code> on Windows. Python is not required with <code>--no-module</code>. The installer does not
+        Install Git first. Applying a module also requires Python 3.9 or newer: <code>python3</code> on macOS/Linux, or{' '}
+        <code>python</code> on Windows. Python is not required with <code>--no-module</code>. The installer does not
         install these prerequisites or elevate privileges.
       </p>
       <p>
-        The quick commands execute code from the repository's current <code>main</code> branch. Only run code you
-        trust. To inspect it first, use the download-and-review alternative and run its final line only after reviewing
-        the downloaded file. Download into a directory where it will not overwrite an existing installer file.
+        The quick commands execute code from the repository's current <code>main</code> branch. Only run code you trust.
+        To inspect it first, use the download-and-review alternative and run its final line only after reviewing the
+        downloaded file. Download into a directory where it will not overwrite an existing installer file.
       </p>
       <h2>macOS and Linux</h2>
       <h3>Download and run</h3>
@@ -46,7 +48,8 @@ powershell.exe -NoProfile -File ./install.ps1`;
       <p>
         Use PowerShell 5.1 or newer. Applying modules that create symbolic links requires Windows Developer Mode or
         appropriate symlink privileges. Your execution policy still applies; these commands do not bypass it or request
-        elevation. Both run the installer in a child PowerShell process so its exit cannot close your interactive session.
+        elevation. Both run the installer in a child PowerShell process so its exit cannot close your interactive
+        session.
       </p>
       <h3>Download and run</h3>
       <pre tabindex="0"><code>{windowsInstall}</code></pre>
@@ -71,18 +74,18 @@ $env:DOTFILES_DIR = Join-Path $HOME 'my dotfiles'
 powershell.exe -NoProfile -File ./install.ps1 --module git`}</code></pre>
       <p>
         The option examples are alternatives, not a sequence: choose one for a fresh destination. Set
-        <code>DOTFILES_DIR</code> to override the checkout location. The PowerShell environment setting remains in effect
-        for the current session. Open a new terminal after setup to pick up any user PATH changes.
+        <code>DOTFILES_DIR</code> to override the checkout location. The PowerShell environment setting remains in
+        effect for the current session. Open a new terminal after setup to pick up any user PATH changes.
       </p>
       <h2>Existing checkouts and recovery</h2>
       <p>
         An existing checkout with a matching origin is a strict no-op: the installer does not pull changes, initialize
-        submodules, or apply modules, even if you pass different options. An unrelated occupied path is refused.
-        This bootstrap is not an updater.
+        submodules, or apply modules, even if you pass different options. An unrelated occupied path is refused. This
+        bootstrap is not an updater.
       </p>
       <p>
-        A failed installation may leave a partial checkout. Do not rely on rerunning the bootstrap to repair it.
-        For recovery, updates, and applying the full developer profile, follow the
+        A failed installation may leave a partial checkout. Do not rely on rerunning the bootstrap to repair it. For
+        recovery, updates, and applying the full developer profile, follow the
         <a href="https://github.com/rahul0705/dotfiles#readme">dotfiles README</a>.
       </p>
     </div>

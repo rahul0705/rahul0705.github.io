@@ -28,14 +28,16 @@ const cardClasses = [
 const bodyClasses = ['card-body', paddingClasses[padding]].join(' ');
 ---
 
-{
-  href ? (
-    <a href={sitePath(href)} class={cardClasses}>
-      <div class={bodyClasses}><slot /></div>
-    </a>
-  ) : (
-    <div class={cardClasses}>
-      <div class={bodyClasses}><slot /></div>
+{href ? (
+  <a href={sitePath(href)} class={cardClasses}>
+    <div class={bodyClasses}>
+      <slot />
     </div>
-  )
-}
+  </a>
+) : (
+  <div class={cardClasses}>
+    <div class={bodyClasses}>
+      <slot />
+    </div>
+  </div>
+)}

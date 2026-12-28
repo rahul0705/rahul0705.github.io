@@ -15,7 +15,7 @@ const { scopes, separator = ' · ' } = Astro.props;
 
 {scopes.length > 0 && (
   <p>
-    <strong class="font-medium text-base-content">Financial context:</strong>{' '}
+    <strong class="text-base-content font-medium">Financial context:</strong>{' '}
     {scopes.map((scope, index) => (
       <>
         {index > 0 && <span aria-hidden="true">{separator}</span>}
@@ -24,7 +24,9 @@ const { scopes, separator = ' · ' } = Astro.props;
             {scope.name} ({formatFinancialScopeDetail(scope)})
           </a>
         ) : (
-          <span>{scope.name} ({formatFinancialScopeDetail(scope)})</span>
+          <span>
+            {scope.name} ({formatFinancialScopeDetail(scope)})
+          </span>
         )}
       </>
     ))}

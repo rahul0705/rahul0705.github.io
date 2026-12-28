@@ -8,15 +8,13 @@ interface Props {
   items: string[];
 }
 
-const {
-  title = 'Toolkit',
-  description = 'Tools and languages used across my engineering work.',
-  items,
-} = Astro.props;
+const { title = 'Toolkit', description = 'Tools and languages used across my engineering work.', items } = Astro.props;
 ---
 
-{items.length > 0 && (<Section title={title} description={description}>
-  <slot name="items">
-    <TagList items={items} variant="skill" size="lg" label="Technical toolkit" />
-  </slot>
-</Section>)}
+{items.length > 0 && (
+  <Section title={title} description={description}>
+    <slot name="items">
+      <TagList items={items} variant="skill" size="lg" label="Technical toolkit" />
+    </slot>
+  </Section>
+)}

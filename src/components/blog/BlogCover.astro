@@ -1,7 +1,7 @@
 ---
 import { BookOpen } from '@lucide/astro';
-import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 
 interface Props {
   image?: ImageMetadata;
@@ -13,23 +13,21 @@ interface Props {
 const { image, alt, priority = false, class: className = 'aspect-video' } = Astro.props;
 ---
 
-{
-  image ? (
-    <figure class={`overflow-hidden bg-base-200 ${className}`}>
-      <Image
-        src={image}
-        {alt}
-        width={1200}
-        height={675}
-        sizes="(min-width: 1024px) 66vw, 100vw"
-        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        loading={priority ? 'eager' : 'lazy'}
-        fetchpriority={priority ? 'high' : undefined}
-      />
-    </figure>
-  ) : (
-    <div class={`flex items-center justify-center bg-base-200 text-base-content/35 ${className}`} aria-hidden="true">
-      <BookOpen class="size-10" />
-    </div>
-  )
-}
+{image ? (
+  <figure class={`bg-base-200 overflow-hidden ${className}`}>
+    <Image
+      src={image}
+      {alt}
+      width={1200}
+      height={675}
+      sizes="(min-width: 1024px) 66vw, 100vw"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+    />
+  </figure>
+) : (
+  <div class={`bg-base-200 text-base-content/35 flex items-center justify-center ${className}`} aria-hidden="true">
+    <BookOpen class="size-10" />
+  </div>
+)}

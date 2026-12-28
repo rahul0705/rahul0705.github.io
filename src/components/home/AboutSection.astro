@@ -18,9 +18,11 @@ const { title, description, intro, highlights, focusAreas } = Astro.props;
   <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
     <Card padding="lg">
       <slot name="body">
-        <p class="text-lg leading-8 text-base-content/80">{intro}</p>
+        <p class="text-base-content/80 text-lg leading-8">{intro}</p>
 
-        <div class="mt-6"><TagList items={focusAreas} variant="skill" label="Focus areas" /></div>
+        <div class="mt-6">
+          <TagList items={focusAreas} variant="skill" label="Focus areas" />
+        </div>
       </slot>
     </Card>
 

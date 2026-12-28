@@ -12,16 +12,7 @@ interface Props {
   contentClass?: string;
 }
 
-const {
-  title,
-  description,
-  eyebrow,
-  id,
-  size = 'md',
-  class: className,
-  headerClass,
-  contentClass,
-} = Astro.props;
+const { title, description, eyebrow, id, size = 'md', class: className, headerClass, contentClass } = Astro.props;
 
 const spacing = {
   sm: 'py-8',
@@ -33,19 +24,19 @@ const spacing = {
 <section id={id} class={`${spacing[size]} ${className ?? ''}`}>
   <Container>
     <slot name="header">
-      {
-        (eyebrow || title || description) && (
-          <div class={`mb-6 max-w-2xl ${headerClass ?? ''}`}>
-            {eyebrow && <p class="mb-3 font-mono text-sm font-medium uppercase tracking-[0.12em] text-primary">{eyebrow}</p>}
+      {(eyebrow || title || description) && (
+        <div class={`mb-6 max-w-2xl ${headerClass ?? ''}`}>
+          {eyebrow && (
+            <p class="text-primary mb-3 font-mono text-sm font-medium tracking-[0.12em] uppercase">{eyebrow}</p>
+          )}
 
-            {title && <h2 class="text-2xl leading-tight font-semibold">{title}</h2>}
+          {title && <h2 class="text-2xl leading-tight font-semibold">{title}</h2>}
 
-            {description && <p class="mt-3 text-base-content/70">{description}</p>}
+          {description && <p class="text-base-content/70 mt-3">{description}</p>}
 
-            <slot name="header-actions" />
-          </div>
-        )
-      }
+          <slot name="header-actions" />
+        </div>
+      )}
     </slot>
 
     <div class={contentClass ?? ''}>

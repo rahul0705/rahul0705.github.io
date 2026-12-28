@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+
+import { getPublishedAt } from '../../lib/blog';
 import ArticleCardShell from '../blog/ArticleCardShell.astro';
 import ContentMeta from '../ui/ContentMeta.astro';
-import { getPublishedAt } from '../../lib/blog';
 
 interface Props {
   post: CollectionEntry<'blog'>;

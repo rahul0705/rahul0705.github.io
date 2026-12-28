@@ -13,7 +13,7 @@ const { role } = Astro.props;
   const item = role.accomplishments?.[index];
   const anchor = item ? `${role.id}--${item.id}` : undefined;
   return (
-    <li id={anchor} tabindex={anchor ? -1 : undefined} class:list={{ 'scroll-mt-20 target:bg-primary/10': anchor }}>
+    <li id={anchor} tabindex={anchor ? -1 : undefined} class:list={{ 'target:bg-primary/10 scroll-mt-20': anchor }}>
       {text}
       {item?.references?.length ? <AdditionalInformationLinks links={item.references} /> : null}
     </li>

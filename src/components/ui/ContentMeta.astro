@@ -14,7 +14,7 @@ const dateText = formattedUpdatedDate ? `Published ${formattedDate} · Updated $
 ---
 
 {(dateText || label) && (
-  <p class:list={['text-sm text-base-content/60', emphasis && 'font-semibold']}>
+  <p class:list={['text-base-content/60 text-sm', emphasis && 'font-semibold']}>
     {[label, dateText].filter(Boolean).join(' - ')}
   </p>
 )}

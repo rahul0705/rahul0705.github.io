@@ -15,14 +15,18 @@ const hasActions = Astro.slots.has('actions');
   <div class="hero-content w-full max-w-none px-0 pt-0 pb-16 md:pb-24">
     <Container>
       <div class="max-w-3xl">
-      {eyebrow && <p class="mb-4 font-mono text-sm font-medium uppercase tracking-[0.12em] text-primary">{eyebrow}</p>}
-      <h1 class="text-4xl leading-tight font-bold tracking-tight md:text-5xl">{title}</h1>
-      {description?.split('\n\n').map((paragraph) => <p class="mt-5 text-lg leading-relaxed text-base-content/70 md:text-xl">{paragraph}</p>)}
-      {hasActions && (
-        <div class="mt-8 flex flex-wrap gap-3">
-          <slot name="actions" />
-        </div>
-      )}
+        {eyebrow && (
+          <p class="text-primary mb-4 font-mono text-sm font-medium tracking-[0.12em] uppercase">{eyebrow}</p>
+        )}
+        <h1 class="text-4xl leading-tight font-bold tracking-tight md:text-5xl">{title}</h1>
+        {description?.split('\n\n').map((paragraph) => (
+          <p class="text-base-content/70 mt-5 text-lg leading-relaxed md:text-xl">{paragraph}</p>
+        ))}
+        {hasActions && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            <slot name="actions" />
+          </div>
+        )}
       </div>
     </Container>
   </div>

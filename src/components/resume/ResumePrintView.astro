@@ -1,8 +1,8 @@
 ---
 import { expertise, resume } from '../../data/resume';
-import ResumeTraining from './ResumeTraining.astro';
 import ExperienceTimeline from './ExperienceTimeline.astro';
 import { formatPeriod } from './format-period';
+import ResumeTraining from './ResumeTraining.astro';
 
 const contacts: Array<{ label: string; href: string }> = [
   ...(resume.basics.email ? [{ label: resume.basics.email, href: `mailto:${resume.basics.email}` }] : []),
@@ -25,10 +25,14 @@ const contacts: Array<{ label: string; href: string }> = [
         ))}
       </ul>
     )}
-    {resume.basics.summary.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+    {resume.basics.summary.split('\n\n').map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
   </header>
   <ExperienceTimeline title="Experience" companies={resume.experience} />
-  {resume.independentProjects.length > 0 && <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />}
+  {resume.independentProjects.length > 0 && (
+    <ExperienceTimeline title="Selected Independent Projects" companies={resume.independentProjects} />
+  )}
 
   {resume.interests.length > 0 && (
     <section class="print-only" aria-labelledby="print-interests-heading">
@@ -47,17 +51,21 @@ const contacts: Array<{ label: string; href: string }> = [
   {resume.leadership.length > 0 && (
     <section class="print-only" aria-labelledby="print-leadership">
       <h2 id="print-leadership">Technical leadership and delivery</h2>
-      <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
+      <ul class="list-disc pl-5">
+        {resume.leadership.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
     </section>
   )}
   {expertise.length > 0 && (
     <section class="print-only" aria-labelledby="print-expertise">
       <h2 id="print-expertise">Technical expertise</h2>
       <div class="print-expertise">
-        {expertise.map(group => (
+        {expertise.map((group) => (
           <div>
             <h3>{group.name}</h3>
-            {group.skills.map(skill => (
+            {group.skills.map((skill) => (
               <div class="print-skill">
                 <strong>{skill.name}</strong>
                 <span>{skill.level}</span>
@@ -71,45 +79,51 @@ const contacts: Array<{ label: string; href: string }> = [
   )}
   {resume.education.length > 0 && (
     <section class="print-only" aria-labelledby="print-education-heading">
-    <h2 id="print-education-heading">Education</h2>
-    {resume.education.map((entry) => (
-      <article class="resume-print-entry print-avoid-break">
-        <h3>{entry.title}</h3>
-        <p class="resume-print-meta">
-          {entry.subtitle}{formatPeriod(entry) && ` | ${formatPeriod(entry)}`}
-        </p>
-      </article>
-    ))}
+      <h2 id="print-education-heading">Education</h2>
+      {resume.education.map((entry) => (
+        <article class="resume-print-entry print-avoid-break">
+          <h3>{entry.title}</h3>
+          <p class="resume-print-meta">
+            {entry.subtitle}
+            {formatPeriod(entry) && ` | ${formatPeriod(entry)}`}
+          </p>
+        </article>
+      ))}
     </section>
   )}
 
   <ResumeTraining training={resume.training} print />
   {resume.competencies.length > 0 && (
     <section class="print-only" aria-labelledby="print-skills-heading">
-    <h2 id="print-skills-heading">Additional competencies</h2>
-    <dl class="resume-print-skills">
-      {resume.competencies.map((group) => (
-        <div>
-          <dt>{group.name}</dt>
-          <dd>{group.keywords.join(', ')}</dd>
-        </div>
-      ))}
-    </dl>
+      <h2 id="print-skills-heading">Additional competencies</h2>
+      <dl class="resume-print-skills">
+        {resume.competencies.map((group) => (
+          <div>
+            <dt>{group.name}</dt>
+            <dd>{group.keywords.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )}
 
   {resume.awards.length > 0 && (
     <section class="print-only" aria-labelledby="print-awards-heading">
-    <h2 id="print-awards-heading">Awards and Activities</h2>
-    {resume.awards.map((award) => (
-      <article class="resume-print-entry print-avoid-break">
-        <h3>{award.title}{award.date && ` | ${award.date}`}</h3>
-        <p>{award.description}</p>
-        {award.highlights && award.highlights.length > 0 && (
-          <p class="resume-print-keywords"><strong>Topics:</strong> {award.highlights.join(', ')}</p>
-        )}
-      </article>
-    ))}
+      <h2 id="print-awards-heading">Awards and Activities</h2>
+      {resume.awards.map((award) => (
+        <article class="resume-print-entry print-avoid-break">
+          <h3>
+            {award.title}
+            {award.date && ` | ${award.date}`}
+          </h3>
+          <p>{award.description}</p>
+          {award.highlights && award.highlights.length > 0 && (
+            <p class="resume-print-keywords">
+              <strong>Topics:</strong> {award.highlights.join(', ')}
+            </p>
+          )}
+        </article>
+      ))}
     </section>
   )}
 </div>

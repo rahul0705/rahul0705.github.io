@@ -19,12 +19,21 @@ const { skills = [], size = 'md', label } = Astro.props;
       return (
         <li class="tooltip" data-tip={skill.description} tabindex="0">
           {skill.href ? (
-            <a href={skill.href} target="_blank" rel="noopener noreferrer" aria-label={`${skill.name}: ${skill.description}`}>
-              <Badge variant="skill" size={size}>{skill.name}</Badge>
+            <a
+              href={skill.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${skill.name}: ${skill.description}`}
+            >
+              <Badge variant="skill" size={size}>
+                {skill.name}
+              </Badge>
             </a>
           ) : (
             <span aria-label={`${skill.name}: ${skill.description}`}>
-              <Badge variant="skill" size={size}>{skill.name}</Badge>
+              <Badge variant="skill" size={size}>
+                {skill.name}
+              </Badge>
             </span>
           )}
         </li>
