@@ -36,8 +36,8 @@
     "@iconify-json/simple-icons": "^1.2.107",
     "@lucide/astro": "^1.94.0",
     "@rm-industries/browser-oxfmt": "^0.1.5",
-    "@rm-industries/content-model": "^1.2.0",
-    "@sveltia/cms": "^5.7.5",
+    "@rm-industries/content-model": "^1.2.1",
+    "@sveltia/cms": "^5.15.1",
     "github-slugger": "^2.0.0"
   },
   "devDependencies": {
@@ -54,7 +54,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@vitest/coverage-v8": "^5.1.2",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "cspell": "^10.7.0",
     "daisyui": "^5.8.3",
     "editorconfig": "^4.0.3",
