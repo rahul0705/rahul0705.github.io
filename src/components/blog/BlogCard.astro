@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import ArticleCardShell from './ArticleCardShell.astro';
+
+import { getPublishedAt } from '../../lib/blog';
 import ContentMeta from '../ui/ContentMeta.astro';
 import TagList from '../ui/TagList.astro';
-import { getPublishedAt } from '../../lib/blog';
+import ArticleCardShell from './ArticleCardShell.astro';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -19,11 +20,9 @@ if (!coverImageAlt) throw new Error(`Missing cover image alt text for ${post.id}
 <ArticleCardShell href={`/blog/${post.id}/`} image={post.data.coverImage} imageAlt={coverImageAlt} {priority}>
   <article class="card-body justify-center gap-4 p-6 md:p-8">
     <div>
-      <h2 class="card-title text-xl leading-snug">
-        {post.data.title}
-      </h2>
+      <h2 class="card-title text-xl leading-snug">{post.data.title}</h2>
 
-      {post.data.description && <p class="mt-2 text-base-content/70">{post.data.description}</p>}
+      {post.data.description && <p class="text-base-content/70 mt-2">{post.data.description}</p>}
     </div>
 
     <ContentMeta date={publishedAt} label={post.data.section} />

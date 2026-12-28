@@ -1,11 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-
 import BlogCard from '../../components/blog/BlogCard.astro';
 import Container from '../../components/ui/Container.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import { articles } from '../../data/articles';
-
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedAt, getPublishedPosts } from '../../lib/blog';
 
 const posts = await getPublishedPosts();
@@ -18,20 +16,27 @@ const { description } = articles;
 ---
 
 <BaseLayout title="Articles" {description} canonicalPath="/blog/">
-  <PageHeader
-    eyebrow="Writing"
-    title="Articles"
-    {description}
-  />
+  <PageHeader eyebrow="Writing" title="Articles" {description} />
   <Container>
     <div class="pb-20">
-      <div class="stats stats-vertical mb-10 w-full shadow-sm sm:stats-horizontal">
-        <div class="stat"><p class="stat-value text-2xl">{posts.length}</p><p class="stat-title">Articles</p></div>
-        <div class="stat"><p class="stat-value text-2xl">{sections}</p><p class="stat-title">Topics</p></div>
-        <div class="stat"><p class="stat-value text-2xl">{latestArticleDate?.getUTCFullYear() ?? '-'}</p><p class="stat-title">Last published or updated</p></div>
+      <div class="stats stats-vertical sm:stats-horizontal mb-10 w-full shadow-sm">
+        <div class="stat">
+          <p class="stat-value text-2xl">{posts.length}</p>
+          <p class="stat-title">Articles</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value text-2xl">{sections}</p>
+          <p class="stat-title">Topics</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value text-2xl">{latestArticleDate?.getUTCFullYear() ?? '-'}</p>
+          <p class="stat-title">Last published or updated</p>
+        </div>
       </div>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post, index) => <BlogCard post={post} priority={index === 0} />)}
+        {posts.map((post, index) => (
+          <BlogCard post={post} priority={index === 0} />
+        ))}
       </div>
     </div>
   </Container>

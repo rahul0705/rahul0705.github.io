@@ -1,6 +1,6 @@
 ---
-import { sitePath } from '../../lib/site-url';
 import type { ContentLink } from '../../lib/content-link';
+import { sitePath } from '../../lib/site-url';
 
 interface Props {
   links: ContentLink[];
@@ -12,11 +12,13 @@ const { links, separator = ' · ' } = Astro.props;
 
 {links.length > 0 && (
   <p>
-    <strong class="font-medium text-base-content">Additional information:</strong>{' '}
+    <strong class="text-base-content font-medium">Additional information:</strong>{' '}
     {links.map((link, index) => (
       <>
         {index > 0 && <span aria-hidden="true">{separator}</span>}
-        <a href={sitePath(link.url)} class="link link-hover">{link.label}</a>
+        <a href={sitePath(link.url)} class="link link-hover">
+          {link.label}
+        </a>
       </>
     ))}
   </p>

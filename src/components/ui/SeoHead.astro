@@ -1,8 +1,8 @@
 ---
-import { structuredData } from '../../lib/structured-data';
-import { sitePath } from '../../lib/site-url';
 import { siteConfig } from '../../config/site';
 import { site } from '../../data/site';
+import { sitePath } from '../../lib/site-url';
+import { structuredData } from '../../lib/structured-data';
 import { siteThemeColor } from '../../themes/site-theme';
 
 interface Props {
@@ -45,8 +45,17 @@ const canonicalUrl = new URL(mountedPath, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const pageTitle = title ? `${title} - ${siteConfig.title}` : siteConfig.title;
 const socialImageAlt = imageAlt ?? pageTitle;
-const graph = structuredData({ canonical: canonicalUrl, title: title ?? pageTitle, description, image: imageUrl,
-  type, publishedAt, updatedAt, draft: Astro.props.draft, noindex });
+const graph = structuredData({
+  canonical: canonicalUrl,
+  title: title ?? pageTitle,
+  description,
+  image: imageUrl,
+  type,
+  publishedAt,
+  updatedAt,
+  draft: Astro.props.draft,
+  noindex,
+});
 ---
 
 <title>{pageTitle}</title>

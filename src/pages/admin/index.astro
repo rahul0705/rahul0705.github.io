@@ -1,18 +1,25 @@
 ---
-import { site } from '../../data/site';
 import SeoHead from '../../components/ui/SeoHead.astro';
+import { site } from '../../data/site';
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <SeoHead title="Content Manager" description={`Content management for ${site.title}.`} canonicalPath="/admin/" noindex />
+    <SeoHead
+      title="Content Manager"
+      description={`Content management for ${site.title}.`}
+      canonicalPath="/admin/"
+      noindex
+    />
     <script>
       import type { ResolvedOptions } from '@rm-industries/browser-oxfmt';
       import { init, registerCustomFormat, registerPreviewStyle } from '@sveltia/cms';
+
       import { sveltiaConfig } from '../../integrations/sveltia/config';
       import { registerSveltiaPreviews } from '../../integrations/sveltia/previews';
+
       import previewStyles from '../../styles/cms-preview.css?inline';
 
       let moduleAttempt = 0;

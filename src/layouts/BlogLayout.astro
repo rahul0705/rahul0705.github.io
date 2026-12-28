@@ -1,12 +1,13 @@
 ---
-import BaseLayout from './BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
-import ContentMeta from '../components/ui/ContentMeta.astro';
-import TagList from '../components/ui/TagList.astro';
+
 import BlogCover from '../components/blog/BlogCover.astro';
 import TableOfContents, { type TableOfContentsHeading } from '../components/blog/TableOfContents.astro';
+import ContentMeta from '../components/ui/ContentMeta.astro';
+import TagList from '../components/ui/TagList.astro';
 import { getPublishedAt } from '../lib/blog';
 import { articleContentClasses } from '../styles/article-classes';
+import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
@@ -35,24 +36,31 @@ const hasTableOfContents = entry.data.tableOfContents;
 >
   <article class="mx-auto max-w-7xl px-6 pb-20" data-pagefind-body>
     <div hidden>
-      <span data-pagefind-filter="Section" data-pagefind-meta="section">{entry.data.section}</span>
+      <span data-pagefind-filter="Section" data-pagefind-meta="section">
+        {entry.data.section}
+      </span>
       <span data-pagefind-meta="tags">{entry.data.tags.join(', ')}</span>
-      {entry.data.tags.map((tag) => <span data-pagefind-filter="Tags">{tag}</span>)}
+      {entry.data.tags.map((tag) => (
+        <span data-pagefind-filter="Tags">{tag}</span>
+      ))}
       {publishedAt && <time datetime={publishedAt.toISOString()} data-pagefind-meta="published[datetime]" />}
-      {entry.data.updatedDate && <time datetime={entry.data.updatedDate.toISOString()} data-pagefind-meta="updated[datetime]" />}
+      {entry.data.updatedDate && (
+        <time datetime={entry.data.updatedDate.toISOString()} data-pagefind-meta="updated[datetime]" />
+      )}
     </div>
     <header class="mx-auto mb-12 max-w-3xl">
       <ContentMeta date={publishedAt} updatedDate={entry.data.updatedDate} label={entry.data.section} />
       <div class="mt-6">
-        <BlogCover image={entry.data.coverImage} alt={coverImageAlt} class="aspect-2/1 rounded-box" />
+        <BlogCover image={entry.data.coverImage} alt={coverImageAlt} class="rounded-box aspect-2/1" />
       </div>
       <h1 class="mt-8 text-5xl font-bold tracking-tight" data-pagefind-meta="title">
         {entry.data.title}
       </h1>
 
-      {entry.data.description && <p class="mt-4 text-xl text-base-content/70">{entry.data.description}</p>}
-      <div class="mt-6"><TagList items={entry.data.tags} label="Article tags" /></div>
-
+      {entry.data.description && <p class="text-base-content/70 mt-4 text-xl">{entry.data.description}</p>}
+      <div class="mt-6">
+        <TagList items={entry.data.tags} label="Article tags" />
+      </div>
     </header>
 
     <div
@@ -65,17 +73,15 @@ const hasTableOfContents = entry.data.tableOfContents;
         <slot />
       </div>
 
-      {
-        hasTableOfContents && (
-          <aside
-            class="order-first mb-10 xl:sticky xl:top-20 xl:order-last xl:mb-0 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto"
-            aria-label="Article navigation"
-            data-pagefind-ignore
-          >
-            <TableOfContents headings={headings} />
-          </aside>
-        )
-      }
+      {hasTableOfContents && (
+        <aside
+          class="order-first mb-10 xl:sticky xl:top-20 xl:order-last xl:mb-0 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto"
+          aria-label="Article navigation"
+          data-pagefind-ignore
+        >
+          <TableOfContents headings={headings} />
+        </aside>
+      )}
     </div>
   </article>
 </BaseLayout>

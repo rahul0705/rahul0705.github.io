@@ -1,34 +1,35 @@
 ---
-import { sitePath } from '../../lib/site-url';
 import { siteConfig } from '../../config/site';
 import { site } from '../../data/site';
+import { sitePath } from '../../lib/site-url';
 ---
 
-<footer class="mt-16 bg-base-200">
+<footer class="bg-base-200 mt-16">
   <div class="footer footer-center mx-auto max-w-6xl px-6 py-12">
     <aside class="max-w-md">
       <h2 class="footer-title">{site.name}</h2>
-      <p class="text-base-content/70">My little corner of the internet. Software, things I've learned, and the occasional opinion.</p>
+      <p class="text-base-content/70">
+        My little corner of the internet. Software, things I've learned, and the occasional opinion.
+      </p>
     </aside>
 
     <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3">
-
-      {
-        [...siteConfig.socialLinks, ...siteConfig.navigation.footer].map((item) => (
-          <a
-            href={sitePath(item.href)}
-            target={item.external ? '_blank' : undefined}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            class="link link-hover"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {[...siteConfig.socialLinks, ...siteConfig.navigation.footer].map((item) => (
+        <a
+          href={sitePath(item.href)}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          class="link link-hover"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
 
-    <aside class="text-sm text-base-content/60 ">
-      <p>© {new Date().getFullYear()} {site.name}</p>
+    <aside class="text-base-content/60 text-sm">
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
     </aside>
   </div>
 </footer>

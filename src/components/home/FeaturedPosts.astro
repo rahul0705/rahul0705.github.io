@@ -1,11 +1,11 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { sitePath } from '../../lib/site-url';
-import FeaturedPostCard from './FeaturedPostCard.astro';
-import Section from '../ui/Section.astro';
 import { ArrowRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
 
 import { getPublishedPosts } from '../../lib/blog';
+import { sitePath } from '../../lib/site-url';
+import Section from '../ui/Section.astro';
+import FeaturedPostCard from './FeaturedPostCard.astro';
 
 interface Props {
   title?: string;
@@ -14,18 +14,26 @@ interface Props {
   posts?: CollectionEntry<'blog'>[];
 }
 
-const { title = 'Recent Articles', description = 'Notes on software engineering, systems, and technical projects.', limit = 3, posts: providedPosts } = Astro.props;
+const {
+  title = 'Recent Articles',
+  description = 'Notes on software engineering, systems, and technical projects.',
+  limit = 3,
+  posts: providedPosts,
+} = Astro.props;
 
 const fallbackPosts = await getPublishedPosts();
 const posts = (providedPosts ?? fallbackPosts).slice(0, limit);
 ---
 
 <Section title={title} description={description}>
-
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {posts.map((post) => <FeaturedPostCard post={post} />)}
+    {posts.map((post) => (
+      <FeaturedPostCard post={post} />
+    ))}
   </div>
   <div class="mt-8 flex justify-center">
-    <a class="btn btn-outline gap-2" href={sitePath('/blog')}>View all articles <ArrowRight class="size-4" aria-hidden="true" /></a>
+    <a class="btn btn-outline gap-2" href={sitePath('/blog')}>
+      View all articles <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
   </div>
 </Section>

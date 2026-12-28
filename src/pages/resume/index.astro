@@ -1,17 +1,18 @@
 ---
-import ResumeTraining from '../../components/resume/ResumeTraining.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ResumeAwards from '../../components/resume/ResumeAwards.astro';
-import ResumeActions from '../../components/resume/ResumeActions.astro';
-import ResumeSkillGroups from '../../components/resume/ResumeSkillGroups.astro';
+import { Mail } from '@lucide/astro';
+
 import ExperienceSkillCoverage from '../../components/resume/ExperienceSkillCoverage.astro';
-import ResumeTimeline from '../../components/resume/ResumeTimeline.astro';
+import ResumeActions from '../../components/resume/ResumeActions.astro';
+import ResumeAwards from '../../components/resume/ResumeAwards.astro';
 import ResumePrintView from '../../components/resume/ResumePrintView.astro';
+import ResumeSkillGroups from '../../components/resume/ResumeSkillGroups.astro';
+import ResumeTimeline from '../../components/resume/ResumeTimeline.astro';
+import ResumeTraining from '../../components/resume/ResumeTraining.astro';
 import Container from '../../components/ui/Container.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import SocialIcon from '../../components/ui/SocialIcon.astro';
 import { expertise, resume } from '../../data/resume';
-import { Mail } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const profiles = resume.basics.profiles.filter((profile) => profile.network && profile.url);
 const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
@@ -25,43 +26,50 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
   <ResumeActions slot="toolbar" />
 
   <div class="no-print">
-    <PageHeader
-      eyebrow={resume.basics.label}
-      title={resume.basics.name}
-      description={resume.basics.summary}
-    />
+    <PageHeader eyebrow={resume.basics.label} title={resume.basics.name} description={resume.basics.summary} />
   </div>
 
   <Container>
     <div class="pb-20 print:pb-0" data-resume-page>
       {hasContactDetails && (
-        <section class="no-print card mb-14 border border-base-300 bg-base-100 shadow-sm" aria-labelledby="contact-heading">
-        <div class="card-body gap-5 p-5 sm:p-6">
-          <div>
-            <p class="mb-1 font-mono text-xs uppercase tracking-[0.2em] text-primary">Contact</p>
-            <h2 id="contact-heading" class="text-xl font-semibold tracking-tight">Get in touch</h2>
-          </div>
+        <section
+          class="no-print card border-base-300 bg-base-100 mb-14 border shadow-sm"
+          aria-labelledby="contact-heading"
+        >
+          <div class="card-body gap-5 p-5 sm:p-6">
+            <div>
+              <p class="text-primary mb-1 font-mono text-xs tracking-[0.2em] uppercase">Contact</p>
+              <h2 id="contact-heading" class="text-xl font-semibold tracking-tight">
+                Get in touch
+              </h2>
+            </div>
 
             <div class="grid gap-2 sm:grid-cols-2">
               {resume.basics.email && (
-                <a href={`mailto:${resume.basics.email}`} class="group flex items-center gap-3 rounded-box p-3 transition-colors hover:bg-base-200">
-                  <span class="flex size-10 shrink-0 items-center justify-center rounded-box bg-primary/10 text-primary">
+                <a
+                  href={`mailto:${resume.basics.email}`}
+                  class="group rounded-box hover:bg-base-200 flex items-center gap-3 p-3 transition-colors"
+                >
+                  <span class="rounded-box bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center">
                     <Mail class="size-4" aria-hidden="true" />
                   </span>
                   <span>
-                    <span class="block text-xs text-base-content/60">Email</span>
-                    <span class="font-medium group-hover:text-primary">{resume.basics.email}</span>
+                    <span class="text-base-content/60 block text-xs">Email</span>
+                    <span class="group-hover:text-primary font-medium">{resume.basics.email}</span>
                   </span>
                 </a>
               )}
               {profiles.map((profile) => (
-                <a href={profile.url} class="group flex items-center gap-3 rounded-box p-3 transition-colors hover:bg-base-200">
-                  <span class="flex size-10 shrink-0 items-center justify-center rounded-box bg-primary/10 text-primary">
+                <a
+                  href={profile.url}
+                  class="group rounded-box hover:bg-base-200 flex items-center gap-3 p-3 transition-colors"
+                >
+                  <span class="rounded-box bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center">
                     <SocialIcon network={profile.network} />
                   </span>
                   <span>
-                    <span class="block text-xs text-base-content/60">Profile</span>
-                    <span class="font-medium group-hover:text-primary">{profile.network}</span>
+                    <span class="text-base-content/60 block text-xs">Profile</span>
+                    <span class="group-hover:text-primary font-medium">{profile.network}</span>
                   </span>
                 </a>
               ))}
@@ -73,8 +81,14 @@ const hasContactDetails = Boolean(resume.basics.email || profiles.length > 0);
       <div class="grid gap-16 print:block">
         {resume.leadership.length > 0 && (
           <section class="no-print" aria-labelledby="leadership">
-            <h2 class="text-2xl font-bold tracking-tight" id="leadership">Technical leadership and delivery</h2>
-            <ul class="list-disc pl-5">{resume.leadership.map((line) => <li>{line}</li>)}</ul>
+            <h2 class="text-2xl font-bold tracking-tight" id="leadership">
+              Technical leadership and delivery
+            </h2>
+            <ul class="list-disc pl-5">
+              {resume.leadership.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
           </section>
         )}
         <ExperienceSkillCoverage groups={expertise} />
