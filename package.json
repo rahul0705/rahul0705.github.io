@@ -35,7 +35,7 @@
     "@fontsource/fira-sans": "^5.3.1",
     "@iconify-json/simple-icons": "^1.2.107",
     "@lucide/astro": "^1.94.0",
-    "@rm-industries/browser-oxfmt": "^0.1.5",
+    "@rm-industries/browser-oxfmt": "^0.1.6",
     "@rm-industries/content-model": "^1.2.0",
     "@sveltia/cms": "^5.7.5",
     "github-slugger": "^2.0.0"
@@ -60,7 +60,7 @@
     "editorconfig": "^4.0.3",
     "knip": "^6.57.0",
     "markdownlint-cli2": "^0.25.0",
-    "oxfmt": "0.82.0",
+    "oxfmt": "0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
     "pagefind": "^1.5.2",
