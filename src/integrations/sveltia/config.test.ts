@@ -11,16 +11,6 @@ import { siteConfig } from '../../config/site';
 import { competencyCategories } from '../../config/skill-categories';
 import { sveltiaConfig } from './config';
 
-function namedFields(collection: (typeof sveltiaConfig.collections)[number] | undefined) {
-  assert(collection && 'fields' in collection && collection.fields, 'Expected collection fields');
-  const { fields } = collection;
-  assert(
-    fields.every((field) => 'name' in field),
-    'Expected individually named fields',
-  );
-  return fields;
-}
-
 describe('Sveltia CMS configuration', () => {
   it('omits undefined values from the configuration passed to Sveltia', () => {
     expect(sveltiaConfig).toStrictEqual(JSON.parse(JSON.stringify(sveltiaConfig)));
@@ -59,7 +49,7 @@ describe('Sveltia CMS configuration', () => {
     });
     const frontmatterFieldNames = Object.keys(blogContentModel.fields);
 
-    expect(namedFields(blog).map((field) => field.name)).toEqual([...frontmatterFieldNames, 'body']);
+    expect(blog.fields.map((field) => field.name)).toEqual([...frontmatterFieldNames, 'body']);
   });
 
   it('keeps CMS transport settings separate from the shared content fields', () => {
@@ -115,7 +105,7 @@ describe('Sveltia CMS configuration', () => {
 
   it('exposes experience entries as individual JSON files', () => {
     const experience = sveltiaConfig.collections.find((collection) => collection.name === experienceContentModel.name);
-    const fields = namedFields(experience);
+    assert(experience && 'fields' in experience, 'Expected the configured content collection');
 
     expect(experience).toMatchObject({
       name: 'experience',
@@ -129,7 +119,7 @@ describe('Sveltia CMS configuration', () => {
         default: { field: 'startDate', direction: 'descending' },
       },
     });
-    expect(fields.map((field) => field.name)).toEqual([
+    expect(experience.fields.map((field) => field.name)).toEqual([
       'title',
       'projectId',
       'organization',
@@ -154,7 +144,7 @@ describe('Sveltia CMS configuration', () => {
       'publication',
       'draft',
     ]);
-    expect(fields.find((field) => field.name === 'skills')).toMatchObject({
+    expect(experience.fields.find((field) => field.name === 'skills')).toMatchObject({
       widget: 'relation',
       collection: 'skills',
       value_field: '{{slug}}',
@@ -162,7 +152,7 @@ describe('Sveltia CMS configuration', () => {
       search_fields: ['name', 'description'],
       multiple: true,
     });
-    expect(fields.find((field) => field.name === 'financialScopeIds')).toMatchObject({
+    expect(experience.fields.find((field) => field.name === 'financialScopeIds')).toMatchObject({
       widget: 'relation',
       collection: 'financial-scopes',
       value_field: '{{slug}}',
@@ -170,13 +160,13 @@ describe('Sveltia CMS configuration', () => {
       search_fields: ['name'],
       multiple: true,
     });
-    expect(fields.find((field) => field.name === 'startDate')).toMatchObject({
+    expect(experience.fields.find((field) => field.name === 'startDate')).toMatchObject({
       widget: 'datetime',
       type: 'date',
       format: 'YYYY-MM-DD',
       required: true,
     });
-    expect(fields.find((field) => field.name === 'endDate')).toMatchObject({
+    expect(experience.fields.find((field) => field.name === 'endDate')).toMatchObject({
       widget: 'datetime',
       type: 'date',
       format: 'YYYY-MM-DD',
@@ -202,7 +192,7 @@ describe('Sveltia CMS configuration', () => {
       });
     }
     expect(skills.folder).toBe('src/content/skills');
-    expect(namedFields(skills).find((field) => field.name === 'category')).toMatchObject({
+    expect(skills.fields.find((field) => field.name === 'category')).toMatchObject({
       widget: 'select',
       required: true,
       options: competencyCategories,
@@ -218,7 +208,7 @@ it('protects shared records from deletion and links by filename', () => {
     ['projects', 'organizationId', 'organizations'],
   ]) {
     const model = sveltiaConfig.collections.find((c) => c.name === name);
-    expect(namedFields(model).find((f) => f.name === field)).toMatchObject({
+    expect(model && 'fields' in model && model.fields.find((f) => f.name === field)).toMatchObject({
       widget: 'relation',
       collection,
       value_field: '{{slug}}',
