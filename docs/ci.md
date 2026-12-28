@@ -109,6 +109,30 @@ issues #11 and #70. CodeQL, dependency review, and automation syntax/security sc
 triggers and policies; they are not reruns of the source spelling, formatting, or type checks. Their advisory versus
 required status is not changed by this pipeline refactor.
 
+## Lighthouse budgets
+
+The blocking floors approved in [#8](https://github.com/rahul0705/rahul0705.github.io/issues/8) use the median of three
+runs per route. Keep accessibility, best practices, and SEO at 95 and performance at 90. The performance floor matches
+Forge. The accessibility floor leaves room for Lighthouse scoring changes, with browser accessibility tests covering
+specific rules.
+
+[The main CI baseline](https://github.com/rahul0705/rahul0705.github.io/actions/runs/51963179186) and a local production
+build informed the initial transfer budgets for [#64](https://github.com/rahul0705/rahul0705.github.io/issues/64).
+Values are decimal KB.
+
+| Route                  | CI median transfer | Total transfer warning |
+| ---------------------- | -----------------: | ---------------------: |
+| Home                   |                612 |                    680 |
+| Blog archive           |                995 |                  1,100 |
+| Representative article |                408 |                    450 |
+| Résumé                 |                394 |                    440 |
+
+Every measured route has a 210 KB script transfer warning against a baseline of about 188 KB. These medians count
+third-party traffic. Analytics accounts for about 186 KB of script transfer, and public features such as search and
+résumé actions also use JavaScript. Analytics alone exceeds Forge's 125 KB total budget, and archive images account for
+much of the blog payload. The warnings give each route roughly 10% headroom above its measured baseline while preserving
+those features. The admin CMS is outside these public-route checks.
+
 ## Evidence and limits
 
 Validated builds and Lighthouse reports are retained for 14 days. Browser and live smoke failures retain screenshots,
@@ -117,8 +141,8 @@ permissions. Only the deployment job has Pages write permission.
 
 CI uses Node 26 and npm 11, matching the package engine ranges. GitHub selects Node 26 explicitly; GitLab uses
 `node:26`. Both install with `npm ci`, and `engine-strict` rejects unsupported runtime or npm majors. No new dependency,
-coverage target, Lighthouse threshold, or security exception is introduced here. Repeating tests on a PR and the
-resulting `main` commit is intentional: the latter is the actual deployment revision.
+coverage target or security exception is introduced here. Repeating tests on a PR and the resulting `main` commit is
+intentional: the latter is the actual deployment revision.
 
 ## Lessons to compare with Forge
 
