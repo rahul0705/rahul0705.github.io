@@ -79,6 +79,7 @@
       "text": "Set release priorities and started a shared AWS CDK library that standardized encryption and failure handling so teams could deploy independently. The program released infrastructure changes multiple times a day.",
       "skills": [
         "cdk",
+        "typescript",
         "technical-direction",
         "team-leadership"
       ]
@@ -88,13 +89,17 @@
       "text": "Built a TypeScript generator for GitLab CI pipelines across approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of failed releases.",
       "skills": [
         "typescript",
-        "continuous-integration"
+        "continuous-integration",
+        "gitlab"
       ]
     },
     {
       "id": "review",
       "text": "Established disaster recovery procedures for rebuilding infrastructure with AWS CDK to meet multi-hour recovery objectives.",
-      "skills": []
+      "skills": [
+        "aws",
+        "cdk"
+      ]
     },
     {
       "id": "security",

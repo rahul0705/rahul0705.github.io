@@ -180,7 +180,7 @@ it('keeps incidental provisioning out of ratings and respects the testing transi
   expect(coverage.find(({ id }) => id === 'vitest')?.months).toBe(4);
 });
 
-it('credits Regular Amazon EKS work only to the GCCS deputy role', () => {
+it('credits Amazon EKS work to the deputy and systems lead roles without counting the gap', () => {
   const deputy = flattenExperienceRoles(recorded).find(
     ({ title }) => title === 'Cloud Infrastructure Engineer and Deputy Lead',
   );
@@ -191,5 +191,9 @@ it('credits Regular Amazon EKS work only to the GCCS deputy role', () => {
     endDate: '2025-06',
   });
   const coverage = deriveTechnicalEvidence(recorded, new Date('2026-12-01'));
-  expect(coverage.find(({ id }) => id === 'amazon-eks')?.roleIds).toEqual([deputy?.id]);
+  const systemsLead = flattenExperienceRoles(recorded).find(({ title }) => title === 'Support Services Systems Lead');
+  const eks = coverage.find(({ id }) => id === 'amazon-eks');
+  expect(eks).toMatchObject({ months: 20, lastUse: '2026-12' });
+  expect(eks?.roleIds).toEqual(expect.arrayContaining([deputy?.id, systemsLead?.id]));
+  expect(eks?.roleIds).toHaveLength(2);
 });

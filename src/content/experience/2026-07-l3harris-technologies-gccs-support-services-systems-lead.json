@@ -54,6 +54,7 @@
     }
   ],
   "skills": [
+    "amazon-eks",
     "amazon-s3",
     "amazon-sns",
     "amazon-sqs",
@@ -102,16 +103,18 @@
     },
     {
       "id": "costs",
-      "text": "Manage Kubernetes upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
-      "skills": []
+      "text": "Manage Amazon EKS version upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
+      "skills": [
+        "amazon-eks",
+        "aws"
+      ]
     },
     {
       "id": "reusable-configuration",
       "text": "Co-developed a type-safe AWS CDK configuration and naming API for multiple projects. Validated compiler changes that cut local full-build times by more than half.",
       "skills": [
         "cdk",
-        "typescript",
-        "continuous-integration"
+        "typescript"
       ]
     }
   ]
