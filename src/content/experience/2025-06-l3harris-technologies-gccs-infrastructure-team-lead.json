@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
+  "description": "I led eight engineers through the transition to operations. We rebuilt the infrastructure to use customer-managed encryption keys, enabling the Level 1 processing team to migrate to AWS with minimal downtime. I verified the cloud and legacy systems in parallel to help meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
   "skillDetails": [
     {
       "skill": "aws",
@@ -66,17 +66,8 @@
   ],
   "accomplishments": [
     {
-      "id": "cmk-encryption",
-      "text": "Led the GCCS cloud infrastructure rebuild for CMK encryption, enabling the L1 processing team to complete its cloud migration with minimal downtime.",
-      "skills": [
-        "aws",
-        "aws-kms",
-        "cdk"
-      ]
-    },
-    {
       "id": "rollout",
-      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1. Created training videos and coordinated documentation for customer onboarding; earned customer recognition as a primary Notifications contributor.",
+      "text": "Launched product subscriptions with download links through S3 Access Points and added real-time SOLAR-1 space weather data. Created training videos and coordinated documentation to help customers use the service.",
       "skills": [
         "amazon-s3",
         "aws",
@@ -85,13 +76,19 @@
     },
     {
       "id": "priorities",
-      "text": "Set release priorities and started a shared AWS CDK library with foundational constructs for encryption and failure handling so teams could deploy independently. The program deployed infrastructure changes multiple times a day. Built a Zod-validated TypeScript generator for GitLab CI pipelines across approximately 100 infrastructure stacks, grouping stacks by deployment risk to limit the impact of a failed release.",
+      "text": "Set release priorities and started a shared AWS CDK library that standardized encryption and failure handling so teams could deploy independently. The program released infrastructure changes multiple times a day.",
       "skills": [
         "cdk",
-        "typescript",
-        "continuous-integration",
         "technical-direction",
         "team-leadership"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "text": "Built a TypeScript generator for GitLab CI pipelines across approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of failed releases.",
+      "skills": [
+        "typescript",
+        "continuous-integration"
       ]
     },
     {

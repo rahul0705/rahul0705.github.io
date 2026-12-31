@@ -2,7 +2,7 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "I set technical priorities for more than 30 engineers across infrastructure, observability, shared services and security, and provide day-to-day guidance to about 12 direct reports, including team leads. I remain hands-on in cloud architecture and development.",
+  "description": "I set technical direction for more than 30 engineers across infrastructure, observability, shared services and security. I directly manage about 12 people, including team leads, and contribute to cloud architecture and development.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
@@ -94,12 +94,10 @@
     },
     {
       "id": "testing",
-      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment, and developed report-only NIST checks during CDK synthesis. Migrated the test suite from Jest to Vitest.",
+      "text": "Added cdk-nag checks to continuous integration to catch infrastructure issues before deployment. Added advisory NIST checks during CDK synthesis to flag findings without blocking builds.",
       "skills": [
         "cdk",
-        "continuous-integration",
-        "jest",
-        "vitest"
+        "continuous-integration"
       ]
     },
     {
@@ -109,7 +107,7 @@
     },
     {
       "id": "reusable-configuration",
-      "text": "Helped develop a reusable, type-safe CDK configuration and naming API for multiple projects. Validated compiler changes that cut full-build time by more than half and contributed to selective deployment generation.",
+      "text": "Co-developed a type-safe AWS CDK configuration and naming API for multiple projects. Validated compiler changes that cut local full-build times by more than half.",
       "skills": [
         "cdk",
         "typescript",
