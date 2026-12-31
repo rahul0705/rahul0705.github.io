@@ -2,8 +2,9 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "I set technical direction and guide engineers and team leads across infrastructure, observability, shared services and security, while remaining hands-on in cloud architecture and development.",
-  "leadershipHighlight": "Set technical direction across GCCS infrastructure, observability, shared services and security teams.",
+  "description": "I set technical priorities for more than 30 engineers across infrastructure, observability, shared services and security, and provide day-to-day guidance to about 12 direct reports, including team leads. I remain hands-on in cloud architecture and development.",
+  "engineersLed": "30+",
+  "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
     {
       "skill": "aws",
@@ -76,6 +77,13 @@
   ],
   "accomplishments": [
     {
+      "id": "operational-cutover",
+      "text": "Helped deliver the successful transition of NOAA's operational GOES satellite processing from on-premises infrastructure to AWS, meeting the customer-mandated deadline without service interruption.",
+      "skills": [
+        "aws"
+      ]
+    },
+    {
       "id": "maintenance",
       "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
       "skills": [
@@ -86,7 +94,7 @@
     },
     {
       "id": "testing",
-      "text": "Added cdk-nag checks to continuous integration and developed report-only NIST checks during CDK synthesis. Established clean type-aware lint results through local validation and migrated the test suite from Jest to Vitest.",
+      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment, and developed report-only NIST checks during CDK synthesis. Established clean type-aware lint results through local validation and migrated the test suite from Jest to Vitest.",
       "skills": [
         "cdk",
         "continuous-integration",
@@ -96,21 +104,14 @@
     },
     {
       "id": "costs",
-      "text": "Manage Kubernetes upgrades to avoid extended support charges and use AWS Cost Explorer to identify compute, storage and network efficiency opportunities.",
+      "text": "Manage Kubernetes upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
       "skills": []
     },
     {
       "id": "reusable-configuration",
-      "text": "Helped develop and validate a reusable, type-safe CDK configuration and naming API for multiple projects, with consumer fixtures and documented build and type checks.",
+      "text": "Helped develop and validate a reusable, type-safe CDK configuration and naming API for multiple projects, with consumer fixtures and documented build and type checks. Repeatable local builds showed compiler changes cut full-build time by more than half; contributed to selective deployment generation to avoid unnecessary jobs and resource use. Documented engineering use cases and results for AI success stories.",
       "skills": [
         "cdk",
-        "typescript"
-      ]
-    },
-    {
-      "id": "engineering-productivity",
-      "text": "Validated compiler changes through repeatable local builds, substantially reducing full-build time. Contributed to selective deployment generation to avoid unnecessary jobs and resource use, and documented engineering use cases and results for AI success stories.",
-      "skills": [
         "typescript",
         "continuous-integration"
       ]

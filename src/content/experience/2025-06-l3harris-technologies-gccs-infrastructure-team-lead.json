@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "I led the infrastructure team through parallel verification of cloud and legacy systems, helping meet NOAA's transition-readiness deadline without service interruption.",
+  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
   "skillDetails": [
     {
       "skill": "aws",
@@ -76,7 +76,7 @@
     },
     {
       "id": "rollout",
-      "text": "Rolled out product-specific subscriptions through S3 Access Points and expanded delivery to include real-time SOLAR-1 space weather data. Created training videos and coordinated documentation for customer onboarding; earned customer recognition as a primary Notifications contributor.",
+      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1. Created training videos and coordinated documentation for customer onboarding; earned customer recognition as a primary Notifications contributor.",
       "skills": [
         "amazon-s3",
         "aws",
@@ -85,7 +85,7 @@
     },
     {
       "id": "priorities",
-      "text": "Set release priorities and established shared CDK constructs for encryption and failure handling. Built a Zod-validated TypeScript generator for GitLab CI pipelines across many infrastructure stacks, grouping deployments by risk so teams could release independently.",
+      "text": "Set release priorities and started a shared AWS CDK library with foundational constructs for encryption and failure handling so teams could deploy independently. The program deployed infrastructure changes multiple times a day. Built a Zod-validated TypeScript generator for GitLab CI pipelines across approximately 100 infrastructure stacks, grouping stacks by deployment risk to limit the impact of a failed release.",
       "skills": [
         "cdk",
         "typescript",
@@ -110,5 +110,6 @@
       ]
     }
   ],
-  "leadershipHighlight": "Led GCCS infrastructure engineering through the transition to cloud operations."
+  "engineersLed": "8",
+  "leadershipHighlight": "Led eight GCCS infrastructure engineers through the transition to operations."
 }
