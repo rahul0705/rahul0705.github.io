@@ -26,9 +26,9 @@ export const home = {
     intro:
       'I lead engineering teams and build cloud platforms for operational systems. I tend to follow a problem past the application, into how we build it, deploy it, and keep it running. Somewhere along the way, I usually find something I want to automate.',
     highlights: [
-      "Lead more than 30 engineers across infrastructure, observability, shared services, and security for NOAA's GEO Cloud Compute Subsystem.",
+      "Lead engineering across infrastructure, observability, shared services, and security for NOAA's GEO Cloud Compute Subsystem.",
       'Developed a self-service marketing platform at Amazon Web Services, leading UI and UX improvements and integrating budget approvals and customer-segment selection.',
-      'Led an eight-person RFIMS software team through security authorization and deployment of embedded collection and AWS GovCloud systems.',
+      'Led the RFIMS software team through security authorization and deployment of embedded collection and AWS GovCloud systems.',
     ],
     focusAreas: ['Engineering leadership', 'Cloud architecture', 'Operational systems'],
   },

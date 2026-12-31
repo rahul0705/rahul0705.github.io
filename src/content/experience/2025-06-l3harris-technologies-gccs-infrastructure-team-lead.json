@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
+  "description": "I led the infrastructure team through parallel verification of cloud and legacy systems, helping meet NOAA's transition-readiness deadline without service interruption.",
   "skillDetails": [
     {
       "skill": "aws",
@@ -66,25 +66,33 @@
   ],
   "accomplishments": [
     {
-      "id": "rollout",
-      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1.",
+      "id": "cmk-encryption",
+      "text": "Led the GCCS cloud infrastructure rebuild for CMK encryption, enabling the L1 processing team to complete its cloud migration with minimal downtime.",
       "skills": [
-        "amazon-s3",
-        "aws"
+        "aws",
+        "aws-kms",
+        "cdk"
       ]
     },
     {
-      "id": "priorities",
-      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. The program deployed infrastructure changes multiple times a day. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
+      "id": "rollout",
+      "text": "Rolled out product-specific subscriptions through S3 Access Points and expanded delivery to include real-time SOLAR-1 space weather data. Created training videos and coordinated documentation for customer onboarding; earned customer recognition as a primary Notifications contributor.",
       "skills": [
-        "technical-direction",
+        "amazon-s3",
+        "aws",
         "team-leadership"
       ]
     },
     {
-      "id": "pipeline",
-      "text": "Built a TypeScript generator that uses Zod to validate GitLab CI pipelines for approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of a failed release.",
-      "skills": []
+      "id": "priorities",
+      "text": "Set release priorities and established shared CDK constructs for encryption and failure handling. Built a Zod-validated TypeScript generator for GitLab CI pipelines across many infrastructure stacks, grouping deployments by risk so teams could release independently.",
+      "skills": [
+        "cdk",
+        "typescript",
+        "continuous-integration",
+        "technical-direction",
+        "team-leadership"
+      ]
     },
     {
       "id": "review",
@@ -102,6 +110,5 @@
       ]
     }
   ],
-  "engineersLed": "8",
-  "leadershipHighlight": "Led eight GCCS infrastructure engineers through the transition to operations."
+  "leadershipHighlight": "Led GCCS infrastructure engineering through the transition to cloud operations."
 }
