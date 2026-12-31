@@ -2,7 +2,7 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "I set technical direction for more than 30 engineers across infrastructure, observability, shared services and security. I directly manage about 12 people, including team leads, and contribute to cloud architecture and development.",
+  "description": "I set technical direction for more than 30 engineers across four teams covering infrastructure, observability, shared services and security. I directly manage about 12 people, including team leads. I also own the weather product subscription service and guide its development so distributors can select Level 1b and Level 2 satellite products.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
@@ -79,18 +79,24 @@
   "accomplishments": [
     {
       "id": "operational-cutover",
-      "text": "Helped deliver the successful transition of NOAA's operational GOES satellite processing from on-premises infrastructure to AWS, meeting the customer-mandated deadline without service interruption.",
+      "text": "Helped move NOAA’s operational GOES satellite processing from on-premises infrastructure to AWS on schedule and without interrupting service.",
       "skills": [
         "aws"
       ]
     },
     {
-      "id": "maintenance",
-      "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
+      "id": "reusable-configuration",
+      "text": "Co-developed a reusable, type-safe AWS CDK API to standardize infrastructure configuration and resource naming across projects.",
       "skills": [
-        "aws",
         "cdk",
-        "aws-lambda"
+        "typescript"
+      ]
+    },
+    {
+      "id": "compiler",
+      "text": "Validated compiler changes that reduced local full-build times by more than 50%.",
+      "skills": [
+        "typescript"
       ]
     },
     {
@@ -103,18 +109,10 @@
     },
     {
       "id": "costs",
-      "text": "Manage Amazon EKS version upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
+      "text": "Manage Amazon EKS upgrades to avoid extended support charges. Used AWS Cost Explorer to assess compute, storage and network costs across the platform.",
       "skills": [
         "amazon-eks",
         "aws"
-      ]
-    },
-    {
-      "id": "reusable-configuration",
-      "text": "Co-developed a type-safe AWS CDK configuration and naming API for multiple projects. Validated compiler changes that cut local full-build times by more than half.",
-      "skills": [
-        "cdk",
-        "typescript"
       ]
     }
   ]
