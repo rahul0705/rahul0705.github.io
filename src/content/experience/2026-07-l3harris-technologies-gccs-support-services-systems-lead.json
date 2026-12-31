@@ -94,7 +94,7 @@
     },
     {
       "id": "testing",
-      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment, and developed report-only NIST checks during CDK synthesis. Established clean type-aware lint results through local validation and migrated the test suite from Jest to Vitest.",
+      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment, and developed report-only NIST checks during CDK synthesis. Migrated the test suite from Jest to Vitest.",
       "skills": [
         "cdk",
         "continuous-integration",
@@ -109,7 +109,7 @@
     },
     {
       "id": "reusable-configuration",
-      "text": "Helped develop and validate a reusable, type-safe CDK configuration and naming API for multiple projects, with consumer fixtures and documented build and type checks. Repeatable local builds showed compiler changes cut full-build time by more than half; contributed to selective deployment generation to avoid unnecessary jobs and resource use. Documented engineering use cases and results for AI success stories.",
+      "text": "Helped develop a reusable, type-safe CDK configuration and naming API for multiple projects. Validated compiler changes that cut full-build time by more than half and contributed to selective deployment generation.",
       "skills": [
         "cdk",
         "typescript",
