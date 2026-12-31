@@ -3,7 +3,7 @@
   "projectId": "gccs",
   "startDate": "2025-06-24",
   "endDate": "2026-07-20",
-  "description": "I led eight engineers through the transition to operations. I verified the infrastructure while the cloud and legacy systems ran in parallel, helping the team meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
+  "description": "I led eight engineers and set release priorities during the transition to operations. We rebuilt the infrastructure to use customer-managed encryption keys, enabling the Level 1 processing team to migrate to AWS with minimal downtime. I verified the cloud and legacy systems in parallel to help meet NOAA’s June 24, 2026 deadline for the Service Transition Readiness Review (SvTRR).",
   "skillDetails": [
     {
       "skill": "aws",
@@ -66,30 +66,40 @@
   ],
   "accomplishments": [
     {
-      "id": "rollout",
-      "text": "Rolled out product-specific subscriptions with download links through S3 Access Points and expanded delivery to include real-time space weather data from SOLAR-1.",
-      "skills": [
-        "amazon-s3",
-        "aws"
-      ]
-    },
-    {
       "id": "priorities",
-      "text": "Set release priorities and started a shared AWS CDK library so teams could deploy independently. The program deployed infrastructure changes multiple times a day. Wrote the foundational constructs to enforce encryption and standardize failure handling.",
+      "text": "Established a shared AWS CDK library that standardized encryption and failure handling so teams could deploy independently. The program released infrastructure changes multiple times a day.",
       "skills": [
+        "cdk",
+        "typescript",
         "technical-direction",
         "team-leadership"
       ]
     },
     {
       "id": "pipeline",
-      "text": "Built a TypeScript generator that uses Zod to validate GitLab CI pipelines for approximately 100 infrastructure stacks. Grouped stacks by deployment risk to limit the impact of a failed release.",
-      "skills": []
+      "text": "Automated GitLab CI pipeline generation for approximately 100 infrastructure stacks using TypeScript. Grouped deployments by risk to limit the impact of a failed release.",
+      "skills": [
+        "typescript",
+        "continuous-integration",
+        "gitlab"
+      ]
+    },
+    {
+      "id": "rollout",
+      "text": "Launched product subscriptions with download links through S3 Access Points and added real-time SOLAR-1 space weather data. Created training videos and coordinated documentation to help customers use the service.",
+      "skills": [
+        "amazon-s3",
+        "aws",
+        "team-leadership"
+      ]
     },
     {
       "id": "review",
       "text": "Established disaster recovery procedures for rebuilding infrastructure with AWS CDK to meet multi-hour recovery objectives.",
-      "skills": []
+      "skills": [
+        "aws",
+        "cdk"
+      ]
     },
     {
       "id": "security",

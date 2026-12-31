@@ -2,7 +2,7 @@
   "title": "Support Services Systems Lead",
   "projectId": "gccs",
   "startDate": "2026-07-20",
-  "description": "I now set technical priorities for more than 30 engineers across infrastructure, observability, shared services and security.",
+  "description": "I set technical direction for more than 30 engineers across four teams covering infrastructure, observability, shared services and security. I directly manage about 12 people, including team leads. I also own the weather product subscription service and guide its development so distributors can select Level 1b and Level 2 satellite products.",
   "engineersLed": "30+",
   "leadershipHighlight": "Set technical direction for over 30 GCCS engineers across four teams.",
   "skillDetails": [
@@ -54,6 +54,7 @@
     }
   ],
   "skills": [
+    "amazon-eks",
     "amazon-s3",
     "amazon-sns",
     "amazon-sqs",
@@ -78,42 +79,41 @@
   "accomplishments": [
     {
       "id": "operational-cutover",
-      "text": "Helped deliver the successful transition of NOAA's operational GOES satellite processing from on-premises infrastructure to AWS, meeting the customer-mandated deadline without service interruption.",
+      "text": "Helped move NOAA’s operational GOES satellite processing from on-premises infrastructure to AWS on schedule and without interrupting service.",
       "skills": [
         "aws"
       ]
     },
     {
-      "id": "maintenance",
-      "text": "Own the subscription service that lets distributors select Level 1b and Level 2 products. Maintain its Lambda notification logic and guide changes to its AWS CDK infrastructure.",
+      "id": "reusable-configuration",
+      "text": "Co-developed a reusable, type-safe AWS CDK API to standardize infrastructure configuration and resource naming across projects.",
       "skills": [
-        "aws",
         "cdk",
-        "aws-lambda"
+        "typescript"
       ]
     },
     {
-      "id": "management",
-      "text": "Provide day-to-day guidance to about 12 direct reports, including team leads.",
+      "id": "compiler",
+      "text": "Validated compiler changes that reduced local full-build times by more than 50%.",
       "skills": [
-        "team-leadership",
-        "technical-direction"
+        "typescript"
       ]
     },
     {
       "id": "testing",
-      "text": "Added cdk-nag checks to continuous integration so engineers could catch infrastructure issues before deployment. Migrated the test suite from Jest to Vitest.",
+      "text": "Added cdk-nag checks to continuous integration to catch infrastructure issues before deployment. Added advisory NIST checks during CDK synthesis to flag findings without blocking builds.",
       "skills": [
         "cdk",
-        "continuous-integration",
-        "jest",
-        "vitest"
+        "continuous-integration"
       ]
     },
     {
       "id": "costs",
-      "text": "Manage Kubernetes upgrades to avoid extended support charges. Used AWS Cost Explorer to identify opportunities to reduce compute, storage and network costs.",
-      "skills": []
+      "text": "Manage Amazon EKS upgrades to avoid extended support charges. Used AWS Cost Explorer to assess compute, storage and network costs across the platform.",
+      "skills": [
+        "amazon-eks",
+        "aws"
+      ]
     }
   ]
 }
